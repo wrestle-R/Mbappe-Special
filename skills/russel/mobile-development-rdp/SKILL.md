@@ -33,6 +33,8 @@ Test the APK from the intended CI run. Exercise the changed flow, including rele
 
 ## Ship or repair a release
 
+Use proper numeric release versions and APK names such as `Expenser-2.0.1.apk`. When delivering a changed app after `2.0.0`, use the next appropriate version rather than reusing `2.0.0` with suffixes such as `email-sign-in` or `kotlin-debug`. Keep the APK filename, app version, release tag, and increasing Android `versionCode` consistent. Internal debug builds may still be used for testing, but do not hand them over as a release. This naming rule does not authorize publishing or replacing an existing tag.
+
 Create a tag or publish only when authorized. Follow the repository’s release checks and use tagged-release when it applies. Pin the intended tag and app commit before any retry. Recover the existing tag if a run is missing, skipped, or failed. When a source fix requires a different commit, get the user’s approval for a replacement version and tag. Verify the required jobs and the actual signed APK on GitHub Releases before calling it published.
 
 ## Report the result
