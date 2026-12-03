@@ -5,10 +5,11 @@ description: Use when creating, rewriting, simplifying or improving a project RE
 
 # README RDP
 
-Read the installed Russelore skill and the repository before writing. Use Russelore for the prose; keep command names and instructions exact. If the voice reference is unavailable, report that limitation and use plain concise wording.
-
-Start with a little backstory supplied by the owner and what the project does. Keep the README small. Add a useful actual screenshot when available, then the simplest working install/use path and material platform limits. Do not invent a personal reason, screenshot, supported platform or tested command.
-
-Treat supplied reference images as direction unless explicitly given as the asset to publish. Capture the actual UI where possible, review it for private information, and label synthetic or edited images honestly. Keep long setup instructions, architecture and replication prompts in linked files instead of expanding the README. Include a copyable prompt fallback when requested; GitHub Markdown cannot run a custom JavaScript copy button.
-
-Preserve essential warnings and recovery facts. Describe fallback behaviour as automatic only if verified. Avoid feature inventories, badges and boilerplate sections unless requested. Finish by checking local links, commands and claims against the implementation.
+- Inspect the repository and load russelore for prose; keep commands exact. Follow project-specific README preferences.
+- Explain what the project does and any owner-supplied backstory. Keep the page small and useful.
+- Include an actual reviewed screenshot, simplest verified use path and material limits where appropriate.
+- Never invent personal motives, screenshots, supported platforms, tested commands or automatic recovery.
+- Treat reference images as direction unless publication was authorized; label edited/synthetic assets honestly and exclude private content.
+- Link detailed setup/architecture elsewhere. Provide a copyable prompt only when requested; GitHub Markdown cannot run custom JavaScript buttons.
+- Preserve essential warnings; avoid boilerplate/badges/feature inventories unless requested.
+- Verify local links, commands and claims.
