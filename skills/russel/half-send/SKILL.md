@@ -55,6 +55,8 @@ When the user requests a change to this skill, update the repository copy at `sk
 
 After approval, complete the approved task end to end. Do not ask routine questions or send progress pings that require a reply. Make reasonable, reversible decisions within the approved scope and note material assumptions in the final report. Keep the work focused on the requested outcome and preserve unrelated user changes.
 
+For long runs or resumed work, keep a concise active-task checkpoint and evidence references in the existing private notes. When eyes-of-render is installed, read its references/context-continuity.md for output filtering, checkpoint contents and evidence-based recovery. Reuse settled decisions and valid verification rather than restarting intake or repeating the task history. Native compaction remains the host's responsibility.
+
 For software changes, use the repository's instructions and workflow. Work from a clean, appropriate branch when needed; implement the smallest complete change; run the relevant checks authorized in the brief; inspect the resulting diff; and report concrete proof. Create, monitor, or merge a PR only if that action was included in the approved brief. If PR monitoring can wake the thread when something changes, use the repository or harness's supported watcher rather than a tight polling loop.
 
 Never infer authorization for production changes, deployment, publication, deleting or overwriting user data, external messages, closing someone else's PR, or changing branches outside this task. If such an action becomes necessary and was not explicitly approved, stop before it and leave the work in the safest useful state.
