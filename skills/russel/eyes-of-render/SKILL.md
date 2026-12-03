@@ -1,67 +1,62 @@
 ---
 name: eyes-of-render
-description: Use for feature, app, website or widget work, UI consistency checks, or requests to wake the owner’s
-  InstaBox.
+description: Use for feature, app, website or widget work, UI consistency checks, or requests to wake the owner's InstaBox.
 ---
 
 # Eyes of Render
 
-Keep the root easy to read. Group substantial platform implementations under clear names such as `next/`, `kotlin/` or `tauri/`; create only folders the project uses. Keep required root configuration where its tools expect it. Inspect imports, builds and deployment paths before moving existing code.
+Carry the approved product direction through implementation and verify the affected user journeys. Keep the workflow proportional to the task.
 
-## Writing
+## Select the needed skills
 
-Use russelore for website copy, blogs, README prose and other text written as Russel. Use pstack’s unslop for assistant chat replies and explanatory text addressed to him. Do not automatically apply unslop’s punctuation and fragment rules to his authored voice. Exact commands, identifiers and facts stay exact.
+Read companion skills only when their instructions are needed for the actual task. Use installed copies and report a material missing capability. A small clear edit can proceed directly to its specialist and verification. Repository-specific recipes apply only to matching projects; use the current project's build, test and PR workflow elsewhere.
 
-## Wake the owner’s InstaBox when requested
+For a substantial feature with unresolved decisions, use grilling, then to-spec for the settled outcome, to-tickets for an agreed work breakdown, and half-send for approved execution. These are stages, not repeated interviews. Reuse existing answers, briefs and tickets. Ask numbered MCQ rounds with recommendations only for unresolved consequential choices. Planning-only requests stay read-only. Configure the tracker with setup-matt-pocock-skills only when publishing specs or tickets through that integration.
 
-When Russel asks to wake his existing InstaBox, or requests work on it while it is asleep, use the installed instabox skill and the official CLI. Confirm the box and use `instabox resume <box>` if it is suspended. Verify that the service needed for the task is reachable before calling it ready.
+For bugs, use diagnosing-bugs: diagnose, reproduce, fix, prove. Use root-cause, behavior-testing, idempotency and verification principles when the task needs them. Do not force a bug fix through feature planning.
 
-## Select only the skills this task needs
+Choose one design lead when a visual direction is needed: design-taste-frontend for marketing, product and portfolio sites, or frontend-design for app UI, dashboards and components. The user's choice and established design win. For tactile React controls, use skeuomorphism-ui with Gavin's registry. Use stitch-design-taste for Google Stitch work and image-to-code when generated design references are part of the requested approach. Do not add image-generation or motion workflows to an unrelated fix.
 
-Read the installed skills’ descriptions and select by the actual request. Companion names refer to installed skills, not just folders in this source repository. Load their instructions before using them. If one is unavailable, report the material gap and use existing equivalent project artifacts rather than inventing a successful invocation.
+Use russelore for text written as Russel, unslop for assistant explanations, readme-rdp for README structure and rdp-commit for commit subjects. Exact commands, identifiers and facts stay exact. Correct, sharpen and in-your-own-words apply to their specific requests.
 
-For a substantial feature with unresolved decisions, use grilling, then to-spec once settled, then to-tickets once the spec is agreed, then half-send for approved execution. These are stages, not four interviews. Do not begin implementation during requested planning-only work. A clear small edit can proceed directly to the relevant specialist and verification.
+For Android, Expo, React Native, APK, device and mobile release work, use mobile-development-rdp. For a requested before/after report, use proof-of-polish early enough to preserve a baseline. Do not add a report-writing delegate to ordinary edits unless a report is requested.
 
-For a skeuomorphic React UI, raised keys, recessed fields or physical controls, use skeuomorphism-ui for Gavin’s Skeuomorphism UI registry and matching additions, unless the user selected another library. Use it as the component and material specialist; do not force a competing generic design direction over it.
+When code review is requested or required, use a fresh read-only T3 delegate_task with role review and gpt-6-luna on the current enabled Codex provider. Keep the coding model unchanged. Report unavailable Luna rather than substituting. This rule does not schedule reviews automatically.
 
-For a marketing, product or portfolio website, default to design-taste-frontend. For app UI, dashboards and components, default to frontend-design. An explicit user choice or established design lead wins. Use eyes-of-render for implementation consistency with either lead; do not load both design leads by default.
+## Interpret ordinary requests
 
-For ordinary assistant replies, use unslop. For text authored as Russel, use russelore. Use readme-rdp for README structure and rdp-commit for commit subjects. An explicit request for a particular voice wins. For testing, retries and completion checks, load the matching pstack principle only when that operation is part of the task. Correct, sharpen and in-your-own-words apply to their specific requests, not every task.
-
-When code review is requested or required, use gpt-6-luna in a dedicated T3 delegate_task with role review on the current enabled Codex provider. Leave the coding model unchanged. Each review or re-check is a fresh read-only review task; report unavailable Luna rather than substituting. This does not add a review to every task.
-
-## Default workflow
-
-For feature work, use grilling → to-spec → to-tickets → half-send. Reuse decisions already settled in the conversation and skip unnecessary planning stages for a small clear change. Use numbered MCQ question rounds with recommended answers when decisions remain open. Confirm intake is complete before implementation; the approved spec and ticket set carry forward as the execution brief.
-
-For UI work, settle the direction with taste or Anthropic frontend-design before the full implementation. Choose one design lead, then use this skill to check implementation against that direction throughout the ticket work.
-
-For bugs, use diagnosing-bugs: diagnose → reproduce → fix → prove. Make the reported symptom observable, test the cause, and rerun the original check after the fix. Use the selected pstack root-cause and verification principles when useful; add a focused regression test when practical.
-
-Commit meaningful verified milestones using rdp-commit when committing is authorized. Tagged-release applies only when a release is authorized; do not infer publication or deployment from implementation approval.
-
-## From questions to implementation
-
-Use `grilling` to settle the important decisions, `to-spec` to capture the agreed outcome, and `to-tickets` to split it into verifiable work with explicit blockers. Configure Matt Pocock’s tracker integration with `setup-matt-pocock-skills` before those publishing steps. Then use `half-send` for autonomous implementation of the approved ticket set. Reuse settled answers; do not restart the interview. Each skill is optional and separately installable, so read existing equivalent specs or tickets when companions are absent.
-
-For frontend work, select a design lead with the user’s brief: `design-taste-frontend` for its website art direction and tooling, or Anthropic’s `frontend-design` for a distinct visual direction. Both can be installed, but choose one lead per task and borrow only compatible guidance from the other. User instructions and the approved project theme take precedence. Use `stitch-design-taste` specifically for Google Stitch DESIGN.md work, rather than treating it as the general taste skill. Use image-to-code when the task calls for a generated visual reference before coding. Do not require every design skill on every UI change.
-
-Keep the layout compact where the task calls for it. Avoid oversized empty headers and padding, preserve readable spacing and comfortable touch targets, and check vertical as well as horizontal resizing.
+- "Make sure everything works", "properly" and "100%" request observable acceptance checks for the affected user journeys. Exercise the changed behavior and relevant failure cases, fix observed defects, and state what passed and what remains unverified. Do not promise universal correctness.
+- "Each and every page" or "all pages" requests an inventory of the relevant routes or screens. Account for their applicable themes, sizes, roles and states as checked, blocked or inapplicable. Respect an explicitly requested full-target audit.
+- "Same theme" or "consistent theme" means carry the project's approved color roles, typography, spacing, corner treatment and component behavior into the changed surfaces. Preserve the established direction instead of starting a redesign.
+- "More compact vertically" means remove wasted height and oversized controls while keeping readable spacing and usable touch targets.
+- "Before and after" or "show me the differences" requests proof-of-polish: meaningful changes, comparable evidence and verification in a Markdown report shown directly in T3.
 
 ## Carry the theme through
 
-Identify the project’s approved theme and tokens before styling. Share colour roles, typography, spacing and corner treatment across the website, app and widgets, adapting to native constraints. Shadcn is a web component system; translate its visual tokens to native UI rather than promising identical components.
+Share design tokens across the website, app and widgets while adapting to native constraints. Shadcn is a web component system; translate its tokens rather than promising identical native components.
 
-Theme every surface, including dropdowns, menus, tooltips, dialogs, checkboxes, radio buttons, disabled states and focus rings. Check text and icons against their actual backgrounds, including gradients and selected states. Do not use colour as the only indication of completion or error.
+Inspect changed dropdowns, menus, tooltips, dialogs, inputs, checkboxes, radio buttons, disabled states and focus rings. Check text and icons against their actual backgrounds, including selected states. Do not use color as the only completion or error signal. Native defaults are not proof of a matching theme; replace clashing platform accents and panel styles when needed. Use actual system-bar insets rather than guessed padding.
 
-Icon-only actions need theme-matched tooltips and accessible names. Keep drag reordering on a clear handle rather than a separate Move button. Do not hide essential instructions in a tooltip or let a long-press tooltip consume a drag gesture.
+Icon-only actions need accessible names and theme-matched tooltips. Keep drag reordering on a clear handle. Do not hide essential instructions in a tooltip or let a tooltip consume a drag gesture. Signed-in dashboards should put the user's activities before promotional copy.
 
-Native defaults are not evidence of a matching theme. Inspect the actual dialog, input, option menu and checkbox surfaces; replace platform accent colours, uppercase actions and default panel shapes when they clash. Use real system-bar insets instead of guessed top padding. Signed-in dashboards should put the user’s activities before promotional copy.
+When creating or reorganizing substantial platform implementations, use clear directories such as next/, kotlin/ or tauri/ only where the project needs them. Keep required root configuration in place and inspect import, build and deployment paths before moving existing code. Do not reorganize an unrelated task's files.
 
-## Inspect the result
+## Verify the affected journeys
 
-Before presenting implementation as finished, inspect narrow, middle and wide layouts. For heatmaps, resize both the container and the cell grid; check gaps and cell bounds rather than assuming a fixed height works with aspect ratios. Rebuild or reload the actual running app after changes so evidence matches the current source.
+For changed layouts, inspect relevant narrow, middle and wide sizes, including vertical resizing. For heatmaps, check the container, grid, cell bounds and gaps together. Reload or rebuild the actual app after changes so evidence matches the current source.
 
-Exercise the changed controls and inspect the rendered UI at relevant sizes and both themes. Check loading, empty, error, offline, long-label and large-text states. For widgets, verify minimum and expanded sizes, launcher resizing, tap targets, app-opening routes and logging actions on a real supported device when available. A browser concept is not proof of native behaviour.
+Exercise changed controls and relevant supported themes. Check loading, empty, error, offline, long-label and large-text states where the change can affect them. For widgets, use the mobile specialist's actual-device checks for minimum and expanded sizes, launcher resizing, configuration, tap actions and background behavior. A browser concept is not proof of native behavior.
 
-Keep a short evidence checklist with what was viewed, exercised and still unverified. Fix observed defects before calling the work polished. Never claim perfect or universal behaviour from one screenshot or one device.
+Keep a short evidence checklist. Reuse valid evidence for unchanged behavior and repeat checks when a new change, failure or unresolved concern justifies it. Once the agreed checks pass, complete the task. Broad wording alone does not request extra review rounds, repeated full builds or an endless polish loop. Requested review counts and explicit coverage still apply.
+
+## Verified milestones
+
+When committing is authorized, make meaningful, verified commits at useful checkpoints. Group a coherent change with its relevant proof so each milestone is easy to review and roll back. Avoid artificial commit counts, empty commits and unrelated cleanup. Follow the project's required checks before committing or opening a PR.
+
+Tagged-release applies only to authorized releases. Implementation or commit approval does not itself authorize publication, deployment or merging.
+
+## Environment files and InstaBox
+
+Keep real environment files ignored and sync authorized edits through Vathavaran / Varte using the confirmed repository, directory and environment filename. Check CLI help and report confirmed success or the specific blocker without secret values. Placeholder examples do not need upload.
+
+When the owner requests a wake or authorized work on a sleeping InstaBox, use the installed instabox skill and configured official CLI. Confirm the existing box, resume it if needed, and verify the required service is reachable before calling it ready. Discussion or edits to this skill do not request a resume. Private machine configuration stays outside the shareable skill.
