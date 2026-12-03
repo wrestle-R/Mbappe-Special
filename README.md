@@ -30,6 +30,14 @@ My project workflow and checks for a consistent UI that holds up on screen.
 npx skills add wrestle-R/Mbappe-Special --skill eyes-of-render
 ```
 
+### [proof-of-polish](skills/russel/proof-of-polish/SKILL.md)
+
+Shows what changed, with before-and-after evidence and verification in a Markdown report prepared by Luna high or Hydrogen on Moiz, shown directly in T3.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill proof-of-polish
+```
+
 ### [rdp-commit](skills/russel/rdp-commit/SKILL.md)
 
 Short casual commit names that sound like something I’d actually write.
