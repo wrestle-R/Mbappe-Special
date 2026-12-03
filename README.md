@@ -78,6 +78,14 @@ Builds tactile React interfaces with raised controls, recessed fields and Gavinâ
 npx skills add wrestle-R/Mbappe-Special --skill skeuomorphism-ui
 ```
 
+### [gemini-call](skills/russel/gemini-call/SKILL.md)
+
+Gemini reviews the UI with annotated screenshots, then Sol applies and verifies the changes. Add a number to run it again on the updated build.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill gemini-call
+```
+
 ## pstack
 
 ### [unslop](skills/pstack/unslop/SKILL.md)

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Gemini Call"
+  short_description: "Review UI with Gemini and hand off to Sol"
+  default_prompt: "Use $gemini-call to review this interface and hand the findings to Sol."
+
+policy:
+  allow_implicit_invocation: true
