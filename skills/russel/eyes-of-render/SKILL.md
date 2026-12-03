@@ -49,6 +49,8 @@ Exercise changed controls and relevant supported themes. Check loading, empty, e
 
 Keep a short evidence checklist. Reuse valid evidence for unchanged behavior and repeat checks when a new change, failure or unresolved concern justifies it. Once the agreed checks pass, complete the task. Broad wording alone does not request extra review rounds, repeated full builds or an endless polish loop. Requested review counts and explicit coverage still apply.
 
+For long runs, large tool results or resumed work, read [context continuity](references/context-continuity.md). Keep recoverable evidence outside the prompt and a concise active-task checkpoint in the existing private notes.
+
 ## Verified milestones
 
 When committing is authorized, make meaningful, verified commits at useful checkpoints. Group a coherent change with its relevant proof so each milestone is easy to review and roll back. Avoid artificial commit counts, empty commits and unrelated cleanup. Follow the project's required checks before committing or opening a PR.
