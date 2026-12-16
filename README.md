@@ -4,11 +4,29 @@ These are the skills I use. Some are mine, some are from other people, and I kee
 
 Skills can run code in your agent session. The examples below leave the installer version and repository revision open. For a reproducible install, use a trusted version of the `skills` CLI and install from a local checkout at a commit you have reviewed. Review updates before installing them too.
 
-## My Skills
+The skills keep their existing names and source folders so installs remain compatible. Supply your own author samples, model/provider choices and project policies. No personal account, fixed model or private project path is required. Companion skills are used when available and relevant; host-specific tools are required only for the workflow that needs them.
+
+## Review cycle
+
+[review-cycle](skills/russel/review-cycle/SKILL.md) coordinates three roles: an orchestrator available for conversation, a standalone implementation worker, and an independent read-only reviewer dispatched by the worker. Threads share one distinct project label, for example `Orchestrator - Spotify`, `Implementer - Spotify` and `Reviewer - Spotify`. Choose each model and reasoning setting separately. It supports fixed rounds, score targets, explicit unbounded runs and optional limits.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill review-cycle
+```
+
+Example requests:
+
+- "Use review-cycle for five rounds with my configured models."
+- "Use review-cycle until 9/10, with a maximum of five rounds. Score correctness and usability equally, with no high-severity findings remaining."
+- "Use review-cycle unbounded with my chosen orchestrator, implementer and reviewer. Disable the stagnation stop and do not push."
+
+Blind scoring hides prior scores and the target from the judge. The worker preserves a shared brief, freezes the candidate during review, and verifies any fixes before the round closes. Unavailable models, missing evidence and exhausted limits are reported as blockers. This is an agent workflow, not an installed background service; automatic continuation needs host support. See the skill for defaults and the [T3 mapping](skills/russel/review-cycle/references/t3.md) for thread mechanics.
+
+## Russel’s skills
 
 ### [russelore](skills/russel/russelore/SKILL.md)
 
-My writing voice for website copy, blogs and text written as me.
+Writes website copy, blogs and captions using the author’s supplied voice samples.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill russelore
@@ -16,7 +34,7 @@ npx skills add wrestle-R/Mbappe-Special --skill russelore
 
 ### [half-send](skills/russel/half-send/SKILL.md)
 
-Asks the important questions first, then finishes the approved work while I’m away.
+Asks the important questions first, then finishes the approved work while you’re away.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill half-send
@@ -24,7 +42,7 @@ npx skills add wrestle-R/Mbappe-Special --skill half-send
 
 ### [eyes-of-render](skills/russel/eyes-of-render/SKILL.md)
 
-My project workflow and checks for a consistent UI that holds up on screen.
+A project workflow and checks for a consistent UI that holds up on screen.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill eyes-of-render
@@ -32,7 +50,7 @@ npx skills add wrestle-R/Mbappe-Special --skill eyes-of-render
 
 ### [proof-of-polish](skills/russel/proof-of-polish/SKILL.md)
 
-Shows what changed, with before-and-after evidence and verification in a Markdown report prepared by Luna high or Hydrogen on Moiz, shown directly in T3.
+Shows what changed with comparable before-and-after evidence and verification. Prepare the report directly or choose a separate author model.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill proof-of-polish
@@ -40,7 +58,7 @@ npx skills add wrestle-R/Mbappe-Special --skill proof-of-polish
 
 ### [rdp-commit](skills/russel/rdp-commit/SKILL.md)
 
-Short casual commit names that sound like something I’d actually write.
+Short, plain-language commit messages that follow your tone and repository conventions.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill rdp-commit
@@ -56,7 +74,7 @@ npx skills add wrestle-R/Mbappe-Special --skill readme-rdp
 
 ### [tagged-release](skills/russel/tagged-release/SKILL.md)
 
-Sol handles the release, Luna waits, and Sol handles the result; needs model delegation.
+Creates authorized tagged releases, verifies artifacts and handles bounded recovery. A separate waiting model is optional.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill tagged-release
@@ -64,7 +82,7 @@ npx skills add wrestle-R/Mbappe-Special --skill tagged-release
 
 ### [mobile-development-rdp](skills/russel/mobile-development-rdp/SKILL.md)
 
-My Android workflow for cloud APK builds, emulator and USB testing, and fixing failed releases on the same tag.
+Android APK builds, emulator and USB testing, and release recovery using the project’s build and device policies.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill mobile-development-rdp
@@ -80,7 +98,7 @@ npx skills add wrestle-R/Mbappe-Special --skill skeuomorphism-ui
 
 ### [gemini-call](skills/russel/gemini-call/SKILL.md)
 
-Gemini reviews the UI with annotated screenshots, then Sol applies and verifies the changes. Add a number to run it again on the updated build.
+A chosen Gemini model reviews the UI with annotated screenshots, then the implementer applies and verifies the findings. Add a number for sequential rounds.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill gemini-call
@@ -90,7 +108,7 @@ npx skills add wrestle-R/Mbappe-Special --skill gemini-call
 
 ### [unslop](skills/pstack/unslop/SKILL.md)
 
-Cuts AI writing patterns from the agent’s replies and explanations to me.
+Cuts AI writing patterns from the agent’s replies and explanations.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill unslop
@@ -230,4 +248,4 @@ Gives a frontend its own visual direction instead of another generic layout.
 npx skills add wrestle-R/Mbappe-Special --skill frontend-design
 ```
 
-Original sources and revisions are recorded in [the source manifest](upstream-sources.json). These copies keep their original names and licenses, with task descriptions and automatic invocation settings customized for my workflow.
+Original sources and revisions are recorded in [the source manifest](upstream-sources.json). These copies keep their original names and licenses, with local adaptations recorded in the manifest.

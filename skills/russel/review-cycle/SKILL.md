@@ -14,6 +14,7 @@ Reuse the current brief, project instructions and existing threads. Read linked 
 | Setting | Meaning and default |
 | --- | --- |
 | Target | Repository/branch or artifact, scope, baseline, acceptance checks and allowed edits. |
+| Project label | One short word identifying this project/run, distinct from unrelated open chats. Reuse the same label for all three roles, such as `Spotify`; use `SpotifyFace` if needed to distinguish another Spotify run. |
 | Models | Independent orchestrator, implementer and reviewer choices, including provider and supported reasoning settings. Inherit project preferences; otherwise keep the current orchestrator/implementer and resolve an available reviewer before launch. |
 | Stop | `rounds: N`, `score: target/scale`, or explicit `unbounded`. If omitted, use one round. |
 | Limits | Optional maximum rounds, elapsed time or cost; stop at the first reached limit. Report a cost limit as unsupported if usage cannot be measured. |
@@ -26,6 +27,8 @@ Accept natural-language settings; no config file or syntax is required. Reject n
 `unbounded` removes the round cap. It does not remove cancellation, access failures, host limits or authorization boundaries. Do not silently invent a cap or promise infinite execution. Default to pausing after two consecutive rounds without meaningful improvement; the user may change or disable this stagnation rule. Score-only runs use the same rule unless overridden.
 
 ## Assign three roles
+
+Name the threads `Orchestrator - <project>`, `Implementer - <project>` and `Reviewer - <project>`. Use the shared project label, not model names or task descriptions. Check open thread titles for collisions when the host supports it; reuse this run's existing threads and choose a distinct label for a separate run. Keep the label through handoffs and fresh review tasks; record round numbers in the shared brief rather than changing the title.
 
 - Orchestrator: owns the brief, dispatch, evidence checks, finding decisions, stop evaluation and user updates. It stays available for conversation: dispatch, return control and handle completion events. It does not edit files, run builds/tests or hold blocking waits. Worker questions go here first; ask the user only when context cannot resolve them.
 - Implementer: standalone execution thread and sole source writer; owns setup, processes, shared brief and checkpoints. It dispatches the read-only reviewer and reports results and blockers to the orchestrator. Receives accepted findings and acceptance checks; returns the exact revision or working-tree snapshot, changes, checks/results and evidence paths.

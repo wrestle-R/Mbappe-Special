@@ -7,7 +7,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
@@ -18,7 +19,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
@@ -29,7 +31,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
@@ -51,7 +54,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
@@ -74,7 +78,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
@@ -151,7 +156,8 @@
     "local_customizations": [
       "Task-specific description for automatic selection",
       "Automatic invocation enabled in agents/openai.yaml",
-      "Removed explicit-only frontmatter where present"
+      "Removed explicit-only frontmatter where present",
+      "Generalized personal defaults and task-specific setup requirements for reuse"
     ]
   },
   {
