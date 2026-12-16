@@ -4,3 +4,6 @@
 /local-docs/
 
 /secrets/
+
+# Python validation artifacts
+__pycache__/

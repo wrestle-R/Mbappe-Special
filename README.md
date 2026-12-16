@@ -6,6 +6,12 @@ Skills can run code in your agent session. The examples below leave the installe
 
 The skills keep their existing names and source folders so installs remain compatible. Supply your own author samples, model/provider choices and project policies. No personal account, fixed model or private project path is required. Companion skills are used when available and relevant; host-specific tools are required only for the workflow that needs them.
 
+## Public and local editions
+
+The repository contains reusable skills. Personal voice samples, account/model choices, device configuration and access references belong in a separate local installation or private notes. Keep existing local customizations when merging updates; do not replace personalized copies wholesale or copy them back into this repository. [AGENTS.md](AGENTS.md) records this boundary for contributors and agents.
+
+Before committing, run `python3 scripts/check-public-content.py`. It checks the Git index for private files, machine paths and chat links. Add `--denylist /path/to/private-identifiers.txt` to check local names without committing that list. Inspect the diff too; the checker cannot identify every kind of personal information. Removing current content does not erase earlier Git history.
+
 ## Review cycle
 
 [review-cycle](skills/russel/review-cycle/SKILL.md) coordinates three roles: an orchestrator available for conversation, a standalone implementation worker, and an independent read-only reviewer dispatched by the worker. Threads share one distinct project label, for example `Orchestrator - Atlas`, `Implementer - Atlas` and `Reviewer - Atlas`. Choose each model and reasoning setting separately. It supports fixed rounds, score targets, explicit unbounded runs and optional limits.
