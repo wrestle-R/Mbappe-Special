@@ -1,6 +1,6 @@
 interface:
   display_name: "Proof of Polish"
-  short_description: "Before-and-after evidence and verification in T3"
+  short_description: "Before-and-after evidence and verification"
   default_prompt: "Use $proof-of-polish to prepare and show a before-and-after report with comparable evidence and verification."
 
 policy:

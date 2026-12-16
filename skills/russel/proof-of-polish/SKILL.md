@@ -1,6 +1,6 @@
 ---
 name: proof-of-polish
-description: Use when asked for a before-and-after report of completed changes, with comparable screenshots and verification shown in T3.
+description: Use when asked for a before-and-after report of completed changes, with comparable screenshots and verification.
 ---
 
 # Proof of Polish
@@ -13,17 +13,15 @@ description: Use when asked for a before-and-after report of completed changes, 
 - Source-only changes use real diffs; missing screenshots are explicitly unavailable. Documentation changes need no manufactured images.
 
 ## Prepare the report
-- Keep the coding model unchanged; discover actual providers/options.
-- Prefer gpt-6-luna with reasoningEffort high on the current enabled Codex provider. Alternative: gemini-4-hydrogen on Moiz, or that choice first when requested.
-- Report model/account failures and use only the other permitted author. Cancel replaced tasks; if neither works, preserve evidence and report the blocker.
-- Use one report-only general delegate: no source edits, new tests or child delegates. Follow completion instructions without polling.
-- Treat Luna as the smaller report-writing model: give an explicit brief with scope, audience, format/length, actual evidence paths, before/after states, verified facts and known gaps.
-- Require source/image inspection for claims; distinguish parent-provided evidence from independently checked facts. A summary, filename or successful build is not visual proof.
-- Verify the executed model, Luna's high setting, evidence links and factual claims. Name the actual author/account/reasoning. This does not replace required code review.
+- Prepare the report directly unless the user requests a separate author or the project requires one. Keep the coding model unchanged.
+- For a separate author, discover supported providers/options and use the requested model. Report unavailable choices; do not silently substitute.
+- Give a report-only delegate the scope, audience, length, evidence paths, revisions, verified facts and gaps. No source edits, new tests or further delegation.
+- Require source/image inspection for claims; distinguish supplied evidence from independently checked facts. A filename or successful build is not visual proof.
+- Verify evidence links and factual claims. Name a separate author/model when used. Report writing does not replace code review.
 
 ## Save and show
 - Include meaningful before/after differences, comparable evidence, verification tied to the build/revision, remaining gaps and "Prepared by".
 - Save Markdown to the agreed location or ignored local-docs/; outside Git use durable task artifacts. Keep reports private unless publication is authorized.
-- Show the complete saved report as rendered Markdown in T3 using send_to_user or the final reply. Include absolute local evidence links and a report-file link.
-- Respect send_to_user's current 4,000-character limit unless the host says otherwise; split at paragraph boundaries into numbered parts, preserve markup and confirm every delivery. Do not ask for continuation.
+- Show the complete saved report as rendered Markdown using the host's supported delivery tool or final reply. Include absolute local evidence links and a report-file link.
+- Respect the delivery tool's current message limit; split at paragraph boundaries into numbered parts, preserve markup and confirm every delivery. Do not ask for continuation.
 - File links, stdout, fenced Markdown and screenshots of a report do not replace in-chat delivery.
