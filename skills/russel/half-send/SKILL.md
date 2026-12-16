@@ -1,6 +1,6 @@
 ---
 name: half-send
-description: Use when Russel says half-send, asks for work while away, or approves implementation after planning.
+description: Use when the user says half-send, asks for work while away, or approves implementation after planning.
 ---
 
 # Half-send
@@ -19,7 +19,7 @@ description: Use when Russel says half-send, asks for work while away, or approv
 - Respect the chosen design lead and use eyes-of-render when needed; follow the brief if a companion is unavailable.
 - Make reversible decisions independently. Preserve unrelated work; do not infer permission for publication, merges, production changes or external messages.
 - Follow project checks. Commit meaningful verified milestones only when authorized.
-- For long/resumed work, keep an active-task checkpoint in private notes; use installed Eyes of Render's context-continuity reference.
+- For long/resumed work, keep an active-task checkpoint in private notes; use the project's existing continuation process, or eyes-of-render's context-continuity reference when available.
 - Use supported event-driven waits, not polling loops; clean up obsolete delegates/watchers.
 
 ## Learn and finish

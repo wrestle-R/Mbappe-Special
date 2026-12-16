@@ -1,6 +1,6 @@
 ---
 name: eyes-of-render
-description: Use for feature, app, website or widget work, UI consistency checks, or requests to wake the owner's InstaBox.
+description: Use for feature, app, website or widget work, UI consistency checks.
 ---
 
 # Eyes of Render
@@ -11,8 +11,8 @@ description: Use for feature, app, website or widget work, UI consistency checks
 - Keep planning-only work read-only. For bugs, use diagnosing-bugs and the relevant testing, root-cause or idempotency principle.
 - Choose one design lead: design-taste-frontend for marketing, product and portfolio sites, or frontend-design for apps and dashboards. Follow the user's choice and established design. Use skeuomorphism-ui for Gavin's components and mobile-development-rdp for Android work.
 - Load companion instructions only when needed. Use project-specific recipes only in their matching repository.
-- Use russelore for authored text, unslop for explanations, readme-rdp for READMEs and rdp-commit for commit names.
-- For requested or required code reviews, start a fresh read-only T3 delegate_task with role review and gpt-6-luna on the current enabled Codex provider. Keep the coding model and report if Luna is unavailable.
+- Follow project voice and documentation conventions; use available companion writing skills when they fit.
+- For requested or required code reviews, use an independent read-only reviewer with the user's chosen model and supported host delegation. Keep the coding model unchanged; report unavailable choices rather than substituting.
 
 ## Interpret the brief
 - "Everything works", "properly", "100%": define observable checks, exercise affected journeys and report gaps.
@@ -33,5 +33,5 @@ description: Use for feature, app, website or widget work, UI consistency checks
 ## Verified milestones
 - When authorized, commit coherent, verified checkpoints that are easy to review and roll back. Avoid artificial counts and unrelated cleanup.
 - Commit approval does not authorize merging, deployment or release; use tagged-release for authorized publication.
-- Keep real environment files ignored; sync authorized edits through Varte to the confirmed destination and report success or blockers without values.
-- For requested InstaBox work, use its skill/configured CLI and verify service reachability. Private access configuration stays local.
+- Keep real environment files ignored; follow the project's configured secrets-sync process for authorized edits and report blockers without values.
+- For requested service work, use the project's configured tooling and verify reachability. Private access configuration stays local.
