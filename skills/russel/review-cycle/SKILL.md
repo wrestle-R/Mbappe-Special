@@ -14,7 +14,7 @@ Reuse the current brief, project instructions and existing threads. Read linked 
 | Setting | Meaning and default |
 | --- | --- |
 | Target | Repository/branch or artifact, scope, baseline, acceptance checks and allowed edits. |
-| Project label | One short word identifying this project/run, distinct from unrelated open chats. Reuse the same label for all three roles, such as `Spotify`; use `SpotifyFace` if needed to distinguish another Spotify run. |
+| Project label | One short word identifying this project/run, distinct from unrelated open chats. Reuse the same label for all three roles, such as `Atlas`; use `AtlasDocs` if needed to distinguish another Atlas run. |
 | Models | Independent orchestrator, implementer and reviewer choices, including provider and supported reasoning settings. Inherit project preferences; otherwise keep the current orchestrator/implementer and resolve an available reviewer before launch. |
 | Stop | `rounds: N`, `score: target/scale`, or explicit `unbounded`. If omitted, use one round. |
 | Limits | Optional maximum rounds, elapsed time or cost; stop at the first reached limit. Report a cost limit as unsupported if usage cannot be measured. |

@@ -8,7 +8,7 @@ The skills keep their existing names and source folders so installs remain compa
 
 ## Review cycle
 
-[review-cycle](skills/russel/review-cycle/SKILL.md) coordinates three roles: an orchestrator available for conversation, a standalone implementation worker, and an independent read-only reviewer dispatched by the worker. Threads share one distinct project label, for example `Orchestrator - Spotify`, `Implementer - Spotify` and `Reviewer - Spotify`. Choose each model and reasoning setting separately. It supports fixed rounds, score targets, explicit unbounded runs and optional limits.
+[review-cycle](skills/russel/review-cycle/SKILL.md) coordinates three roles: an orchestrator available for conversation, a standalone implementation worker, and an independent read-only reviewer dispatched by the worker. Threads share one distinct project label, for example `Orchestrator - Atlas`, `Implementer - Atlas` and `Reviewer - Atlas`. Choose each model and reasoning setting separately. It supports fixed rounds, score targets, explicit unbounded runs and optional limits.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill review-cycle
