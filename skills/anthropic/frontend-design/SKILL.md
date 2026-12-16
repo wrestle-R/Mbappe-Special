@@ -1,12 +1,12 @@
 ---
 name: frontend-design
 description: Use for app UI, dashboards and components, or when Anthropic frontend-design is selected for a website.
-license: Complete terms in LICENSE.txt
+license: Complete terms in LICENSE
 ---
 
 # Frontend Design
 
-Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.
+Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. Make deliberate choices about palette, typography and layout that fit the brief and established design. Take aesthetic risks when the brief supports them.
 
 ## Ground your designs in the subject matter
 
