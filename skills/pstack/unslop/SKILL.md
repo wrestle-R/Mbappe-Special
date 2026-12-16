@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Use for assistant replies, explanations, status updates and technical prose addressed to Russel.
+description: Use for assistant replies, explanations, status updates and technical prose that needs clearer, less formulaic language.
 ---
 
 # Unslop

@@ -5,7 +5,7 @@ description: Use when creating, rewriting, simplifying or improving a project RE
 
 # README RDP
 
-- Inspect the repository and load russelore for prose; keep commands exact. Follow project-specific README preferences.
+- Inspect the repository; keep commands exact and follow project-specific README preferences. Use supplied author samples when a personal voice is requested.
 - Explain what the project does and any owner-supplied backstory. Keep the page small and useful.
 - Include an actual reviewed screenshot, simplest verified use path and material limits where appropriate.
 - Never invent personal motives, screenshots, supported platforms, tested commands or automatic recovery.
