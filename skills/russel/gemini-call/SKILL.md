@@ -13,18 +13,18 @@ description: Use when the user says gemini-call or invokes $gemini-call to revie
 
 ## Delegate
 - Discover supported providers/options under the host's call rules; do not assume stored provider IDs.
-- Reviewer order: gemini-4-hydrogen on Moiz, other eligible Hydrogen accounts in catalog order, then gpt-6.1-sol, preferring the current Codex provider.
+- Honor the requested reviewer model/account; otherwise use an available Gemini model. If none is available, report the blocker and ask before choosing another model.
 - Use a fresh design delegate each round with explicit model/account and requested supported reasoning. Record actual authorship and any fallback; cancel replaced tasks.
 - Keep reviewers source-read-only. Supply scope, target access, approved design, safe fixtures, evidence paths and required output.
-- Reviewers return recommendations and visual artifacts only. GPT-6.2 Sol owns implementation and verification; use it directly or a supported handoff. Report unavailable models rather than claiming success.
+- Reviewers return recommendations and visual artifacts only. The active implementer owns implementation and verification unless the user selects another model; use supported delegation or handoff. Report unavailable models rather than claiming success.
 - If the reviewer or implementer cannot finish, preserve evidence and report the blocker; do not claim a completed round.
 
 ## Review and verify
-- Follow current host browser/device rules. Capture actual screenshots directly or have Sol supply them; DOM/text alone does not prove visual coverage.
+- Follow current host browser/device rules. Capture actual screenshots directly or have the implementer supply them; DOM/text alone does not prove visual coverage.
 - Inventory inspected, blocked and inapplicable screens/states. Include relevant menus, forms, loading/errors, themes, narrow layouts, keyboard/text-scale and accessibility behavior.
 - Preserve originals; annotate separate copies with matching finding IDs. Add sketches only when useful. Remove private content.
 - Update the requested report or use `ui-ux-recommendations.md` in the run's artifact directory. Keep prior decisions and open findings. Include prioritized problems, impact, proposed changes, acceptance checks, evidence links, coverage and gaps.
 - Keep round-specific evidence separate. Verify links, legibility and unexpected source changes before implementation.
-- Sol applies approved findings, builds/reloads, tests interactions and captures comparable after evidence. Preserve data and unrelated edits; publication needs authorization.
+- The implementer applies approved findings, builds/reloads, tests interactions and captures comparable after evidence. Preserve data and unrelated edits; publication needs authorization.
 - Start each next round from the latest verified target and prior findings. Review-only rounds do not edit; a no-change round verifies the current UI.
 - Report completed rounds, implemented/deferred findings, screenshots, coverage and blockers. Leave the verified preview open when supported.
