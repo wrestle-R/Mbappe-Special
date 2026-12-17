@@ -1,34 +1,14 @@
 # The Mbappe Special
 
-These are the skills I use. Some are mine, some are from other people, and I keep my copies here so I can customise them for how I work. Every install below points to this repo.
+## Russel’s skills
 
-Skills can run code in your agent session. The examples below leave the installer version and repository revision open. For a reproducible install, use a trusted version of the `skills` CLI and install from a local checkout at a commit you have reviewed. Review updates before installing them too.
+### [review-cycle](skills/russel/review-cycle/SKILL.md)
 
-The skills keep their existing names and source folders so installs remain compatible. Supply your own author samples, model/provider choices and project policies. No personal account, fixed model or private project path is required. Companion skills are used when available and relevant; host-specific tools are required only for the workflow that needs them.
-
-## Public and local editions
-
-The repository contains reusable skills. Personal voice samples, account/model choices, device configuration and access references belong in a separate local installation or private notes. Keep existing local customizations when merging updates; do not replace personalized copies wholesale or copy them back into this repository. [AGENTS.md](AGENTS.md) records this boundary for contributors and agents.
-
-Before committing, run `python3 scripts/check-public-content.py`. It checks the Git index for private files, machine paths and chat links. Add `--denylist /path/to/private-identifiers.txt` to check local names without committing that list. Inspect the diff too; the checker cannot identify every kind of personal information. Removing current content does not erase earlier Git history.
-
-## Review cycle
-
-[review-cycle](skills/russel/review-cycle/SKILL.md) coordinates three roles: an orchestrator available for conversation, a standalone implementation worker, and an independent read-only reviewer dispatched by the worker. Threads share one distinct project label, for example `Orchestrator - Atlas`, `Implementer - Atlas` and `Reviewer - Atlas`. Choose each model and reasoning setting separately. It supports fixed rounds, score targets, explicit unbounded runs and optional limits.
+Coordinates review and fixes across three threads, with configurable models and stopping rules.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill review-cycle
 ```
-
-Example requests:
-
-- "Use review-cycle for five rounds with my configured models."
-- "Use review-cycle until 9/10, with a maximum of five rounds. Score correctness and usability equally, with no high-severity findings remaining."
-- "Use review-cycle unbounded with my chosen orchestrator, implementer and reviewer. Disable the stagnation stop and do not push."
-
-Blind scoring hides prior scores and the target from the judge. The worker preserves a shared brief, freezes the candidate during review, and verifies any fixes before the round closes. Unavailable models, missing evidence and exhausted limits are reported as blockers. This is an agent workflow, not an installed background service; automatic continuation needs host support. See the skill for defaults and the [T3 mapping](skills/russel/review-cycle/references/t3.md) for thread mechanics.
-
-## Russel’s skills
 
 ### [russelore](skills/russel/russelore/SKILL.md)
 
