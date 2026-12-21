@@ -4,7 +4,7 @@
 
 ### [review-cycle](skills/russel/review-cycle/SKILL.md)
 
-Coordinates review and fixes across three threads, with configurable models and stopping rules.
+Coordinates fixes, code review and visual review in four separate threads with configurable models and stopping rules.
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill review-cycle

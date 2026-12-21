@@ -1,21 +1,21 @@
 ---
 name: review-cycle
-description: Orchestrate repeated independent review and implementation across three role threads, with configurable models, round limits and score targets.
+description: Orchestrate repeated independent review and implementation across four separate threads, with configurable models, round limits and score targets.
 ---
 
 # Review cycle
 
-Run a three-role loop: an orchestrator coordinates, an implementer changes and verifies the target, and an independent reviewer evaluates it without editing. Use for requested iterative improvement, not every ordinary code change. This skill describes a workflow; it does not install a background service.
+Use this workflow when the user requests iterative improvement. Each role must run in a different thread, even when two roles use the same model. Never combine code and visual review in one conversation.
 
 ## Set the run
 
-Reuse the current brief, project instructions and existing threads. Read linked threads before adopting their state. Ask only for unresolved choices that affect execution. Have the worker maintain one shared run brief in the existing private task notes or agreed artifact location, with these settings:
+Reuse the current brief, project instructions and existing threads. Read linked threads before adopting their state. Ask only for unresolved choices that affect execution. Have the implementer maintain one shared run brief in the existing private task notes or agreed artifact location, with these settings:
 
 | Setting | Meaning and default |
 | --- | --- |
 | Target | Repository/branch or artifact, scope, baseline, acceptance checks and allowed edits. |
-| Project label | One short word identifying this project/run, distinct from unrelated open chats. Reuse the same label for all three roles, such as `Atlas`; use `AtlasDocs` if needed to distinguish another Atlas run. |
-| Models | Independent orchestrator, implementer and reviewer choices, including provider and supported reasoning settings. Inherit project preferences; otherwise keep the current orchestrator/implementer and resolve an available reviewer before launch. |
+| Project label | One short word identifying this project/run, distinct from unrelated open chats. Reuse the same label for all four roles, such as `Atlas`; use `AtlasDocs` if needed to distinguish another Atlas run. |
+| Models | Choose a model, provider and supported reasoning settings for each role. Follow project preferences. Otherwise keep the current orchestrator and implementer and resolve both reviewer models before launch. |
 | Stop | `rounds: N`, `score: target/scale`, or explicit `unbounded`. If omitted, use one round. |
 | Limits | Optional maximum rounds, elapsed time or cost; stop at the first reached limit. Report a cost limit as unsupported if usage cannot be measured. |
 | Rubric | Required dimensions, score aggregation and blocking severities. For scoring, agree these before starting. |
@@ -26,31 +26,44 @@ Accept natural-language settings; no config file or syntax is required. Reject n
 
 `unbounded` removes the round cap. It does not remove cancellation, access failures, host limits or authorization boundaries. Do not silently invent a cap or promise infinite execution. Default to pausing after two consecutive rounds without meaningful improvement; the user may change or disable this stagnation rule. Score-only runs use the same rule unless overridden.
 
-## Assign three roles
+## Assign four separate threads
 
-Name the threads `Orchestrator - <project>`, `Implementer - <project>` and `Reviewer - <project>`. Use the shared project label, not model names or task descriptions. Check open thread titles for collisions when the host supports it; reuse this run's existing threads and choose a distinct label for a separate run. Keep the label through handoffs and fresh review tasks; record round numbers in the shared brief rather than changing the title.
+Use these exact titles with the same short project label. Check open titles for collisions and choose a distinct label for a separate run. Keep model names and round numbers in the brief.
 
-- Orchestrator: owns the brief, dispatch, evidence checks, finding decisions, stop evaluation and user updates. It stays available for conversation: dispatch, return control and handle completion events. It does not edit files, run builds/tests or hold blocking waits. Worker questions go here first; ask the user only when context cannot resolve them.
-- Implementer: standalone execution thread and sole source writer; owns setup, processes, shared brief and checkpoints. It dispatches the read-only reviewer and reports results and blockers to the orchestrator. Receives accepted findings and acceptance checks; returns the exact revision or working-tree snapshot, changes, checks/results and evidence paths.
-- Reviewer: read-only. Receives the target snapshot, agreed rubric, scope and original evidence. Returns actionable findings with location/evidence, severity, acceptance check, coverage gaps and scores when requested.
+| Thread | Responsibility |
+| --- | --- |
+| `Orchestrator - <project>` | Own the scope, dispatch, decisions on findings, phase gates, stopping rules and user updates. Stay available for conversation. Leave edits, builds, tests and completion waits to the implementer. |
+| `Implementer - <project>` | Be the sole writer. Analyze the current state before editing. Manage setup, processes, edits, checks, the shared brief and checkpoints. Dispatch both reviewers and return the exact snapshot, results, evidence and blockers to the orchestrator. |
+| `Code Reviewer - <project>` | Review the actual diff, surrounding contracts and tests for correctness, regressions and missing coverage. Stay read-only. |
+| `Visual Reviewer - <project>` | Judge only the rendered experience against the brief and references. Use screenshots, recordings and direct interactions. Never inspect source, diffs or implementation notes. Stay read-only. |
 
-Keep three active role threads, not three new threads per round. Reuse the implementation thread. Use a fresh review task each round when the host or project requires independent review context; retire the previous one first. The worker may dispatch the reviewer; no additional workers unless separately requested. Honor any existing model-specific review policy. Never silently substitute a model or claim a handoff that did not happen.
+Record and verify four distinct thread IDs in the brief. Reuse the orchestrator and implementer across rounds. Keep one current thread per reviewer role. When a fresh review context is required, replace the previous thread for that role after it finishes. Keep completed reviews in history. Never substitute a model or claim a handoff that did not happen.
 
-The worker owns the loop below; the orchestrator decides phase gates and communicates outcomes. Use supported host thread/delegation and completion tools. If the host cannot support the chosen roles or automatic continuation, report that limitation before launch. For T3, read [host mapping](references/t3.md).
+The implementer runs the loop below and brings unresolved questions to the orchestrator. Check that the host supports separate threads and automatic continuation before launch. Report limitations instead of merging roles. For T3, read the [host mapping](references/t3.md).
+
+## Analyze the current state before editing
+
+Have the implementer trace the affected flow end to end on the current revision. Reproduce the reported problem, inspect the relevant code, configuration and tests, and check previous attempts. Identify what already works, what must stay intact and which suspected causes still need evidence. Record a baseline the reviewers can compare against, including timings or resource use for performance work and captures of the actual interaction for visual work.
+
+Summarize the findings, proposed changes and acceptance checks before the first edit. Honor a plan-only request. On later rounds, revisit what changed or remains uncertain. Record new user instructions in the brief and identify the first round they affect.
 
 ## Run and checkpoint
 
 1. Freeze the current target identity and stop writes while testing/reviewing. If work is not yet implemented, have the implementer prepare and verify the first candidate. Preserve a usable baseline and unrelated user edits.
-2. Review that candidate independently. For UI work, inspect actual captures and interactions with matched states, viewports and builds. For experiments, compare anonymous baseline/candidate inputs against the reference; allow a tie and retain the best verified version on ties or losses. After two losses/ties on one hypothesis, change the approach instead of repeating the same tweak. Code review uses the actual diff and surrounding contracts.
-3. Check findings against evidence. Send accepted in-scope findings to the implementer; record rejected or deferred findings with reasons. Ask only for choices that change scope or require authorization.
-4. The implementer fixes and verifies. If it edits after the review, obtain a fresh independent review of the resulting snapshot before closing the round. This confirmation belongs to the same round; unresolved findings carry into the next round. Do not spin through repeated repair/review attempts inside one round.
-5. Count the round complete only when the reviewed snapshot and verification refer to the same target. Evaluate stopping conditions. A target score requires the agreed rubric, required coverage, passing acceptance checks and no disallowed blockers. Missing evidence or a stale score cannot pass.
+2. Review the same frozen snapshot in both threads. Give the code reviewer the diff, contracts and test evidence. Give the visual reviewer a separate, code-free brief with views matched by build settings, viewport and state. Conceal which is the baseline in blind reviews. Include motion evidence for transitions and check the full view at normal size as well as close-ups. For nonvisual work, the visual reviewer reports why visual checks do not apply. Missing required captures count as a coverage gap.
+3. Collect both independent reports before discussion or edits. Each lists locations or evidence, severity, acceptance checks, gaps and requested scores. Then have the reviewers reconcile overlaps and disagreements using observable behavior only. Keep their original scores. Escalate unresolved issues to the orchestrator with both positions and a proposed check. Send accepted fixes to the implementer and record reasons for rejected or deferred findings.
+4. The implementer fixes and verifies. After any edit, have both reviewers independently confirm the new snapshot once within the same round. Carry unresolved findings into the next round.
+5. Count the round complete only when both reports and verification cover the same snapshot. Evaluate stopping conditions. A target score requires the agreed rubric, required coverage, passing acceptance checks and no disallowed blockers. Missing evidence or a stale score cannot pass.
 6. Use focused checks for experiments and complete required coverage at milestones/final acceptance. For complex work, agree phase gates without imposing project-specific phases. Checkpoint completed rounds, snapshot, findings, scores, evidence, limits, thread/task references and exact next action. Continue from that state using event-driven completion, not polling or queued duplicate work.
 
-A review-only round ends after review and available verification. A clean fixed-count round may make no edits; record that honestly. Failed launches, interrupted work and unavailable proof are incomplete rounds. On resume, inspect live task and source state before dispatching replacements.
+For experiments, compare anonymous baseline and candidate inputs against the reference. Allow a tie and retain the best verified version on ties or losses. After two losses or ties on one hypothesis, change the approach.
+
+A review-only round ends after both reports and available verification. A clean fixed-count round may make no edits; record that honestly. Failed launches, interrupted work and unavailable proof are incomplete rounds. On resume, inspect live task and source state before dispatching replacements.
 
 ## Stop and report
 
 Stop on the configured condition, user cancellation, a blocker or exhausted limit. Cancel obsolete work and release only resources owned by this run. Preserve the best verified candidate; never reset unrelated edits to restore a baseline.
 
-Report completed rounds, actual models, final snapshot, scores with their scale, resolved/open findings, verification, evidence and the stop reason. Distinguish target reached, round cap reached, stagnation and blocked execution. Commits, pushes, merges, deployment, release and external messages require their own authorization.
+At each checkpoint, report what changed from the baseline, what remains open and what happens next. Show matched before-and-after evidence. Distinguish local detail gains from improvements to the whole experience. Compare scores only under the same rubric and check each required dimension when the target applies to all of them.
+
+Finish with completed rounds, actual models, final snapshot, scores with their scale, resolved/open findings, verification, evidence and the stop reason. Distinguish target reached, round cap reached, stagnation and blocked execution. Commits, pushes, merges, deployment, release and external messages require their own authorization.

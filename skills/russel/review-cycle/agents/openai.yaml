@@ -1,6 +1,6 @@
 interface:
   display_name: "Review Cycle"
-  short_description: "Coordinate configurable review and fix rounds"
-  default_prompt: "Use $review-cycle to coordinate an implementer and independent reviewer with my chosen models and stopping condition."
+  short_description: "Run code and visual reviews in separate threads"
+  default_prompt: "Use $review-cycle to run the orchestrator, implementer, code reviewer and visual reviewer in four separate threads with my chosen models and stopping condition."
 policy:
   allow_implicit_invocation: true
