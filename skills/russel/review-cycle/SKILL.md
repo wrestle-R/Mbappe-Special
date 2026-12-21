@@ -39,7 +39,17 @@ Use these exact titles with the same short project label. Check open titles for 
 
 Record and verify four distinct thread IDs in the brief. Reuse the orchestrator and implementer across rounds. Keep one current thread per reviewer role. When a fresh review context is required, replace the previous thread for that role after it finishes. Keep completed reviews in history. Never substitute a model or claim a handoff that did not happen.
 
-When sidebar grouping is enabled, keep all four roles in the same project group. Apply it to every new or replacement thread as soon as it appears. Verify membership on launch and resume. Leave the sidebar setting and unrelated threads alone.
+When sidebar grouping is enabled, keep all four threads visible in the project group in this exact top-to-bottom order. Each replacement takes its role's original position.
+
+```text
+Project
+├── Orchestrator - Project
+├── Implementer - Project
+├── Code Reviewer - Project
+└── Visual Reviewer - Project
+```
+
+Keep waiting roles in place, even between rounds. Leave them idle if snoozing would move them to the Snoozed section. Verify visibility and order on launch, replacement and resume. Leave the sidebar setting and unrelated threads alone.
 
 The implementer runs the loop below and brings unresolved questions to the orchestrator. Check that the host supports separate threads and automatic continuation before launch. Report limitations instead of merging roles. For T3, read the [host mapping](references/t3.md).
 
