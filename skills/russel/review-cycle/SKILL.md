@@ -28,6 +28,10 @@ Accept natural-language settings; no config file or syntax is required. Reject n
 
 ## Assign four separate threads
 
+Before creating or replacing a thread, check the run's saved thread IDs and search both active and snoozed threads, even when sidebar grouping is off. A snoozed Implementer still owns the work. Unsnooze and reuse that same thread. Never create another writer because the first disappeared from the sidebar.
+
+If two threads already claim a role, reconcile their assignments and work in progress before sending more work. If ownership is unclear, pause that handoff and report the conflict. For T3, follow the [thread recovery steps](references/t3.md#recover-threads-before-launch) first.
+
 Use these exact titles with the same short project label. Check open titles for collisions and choose a distinct label for a separate run. Keep model names and round numbers in the brief.
 
 | Thread | Responsibility |
@@ -51,7 +55,7 @@ Project
 
 Keep waiting roles in place, even between rounds. Leave them idle if snoozing would move them to the Snoozed section. Verify visibility and order on launch, replacement and resume. Leave the sidebar setting and unrelated threads alone.
 
-The implementer runs the loop below and brings unresolved questions to the orchestrator. Check that the host supports separate threads and automatic continuation before launch. Report limitations instead of merging roles. For T3, read the [host mapping](references/t3.md).
+The implementer runs the loop below and brings unresolved questions to the orchestrator. Check that the host supports separate threads and automatic continuation before launch. Report limitations instead of merging roles.
 
 ## Analyze the current state before editing
 
