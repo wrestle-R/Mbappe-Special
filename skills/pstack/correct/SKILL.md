@@ -1,31 +1,31 @@
 ---
 name: correct
-description: Use when asked to prevent recurring agent mistakes or enforce a repeatedly missed requirement.
+description: Prevent repeated agent mistakes when the user wants a recurring project rule enforced in the repository.
 ---
 
 # Correct
 
-The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
+Read recent fixes, reverts, reviews, instructions and workaround comments. Group
+failures by cause. Look for at least two instances of the same mistake or a
+repeat of a documented rule. Start with the most frequent class.
 
-Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
+## Choose the strongest practical safeguard
 
-## Find the mistake classes
+1. Remove the opportunity for error. Give state one owner, hide internal APIs
+   and remove obsolete examples or duplicate sources of truth.
+2. Make invalid states fail type checking. If they still compile, add a lint or
+   CI check that names the supported alternative. For existing violations, block
+   new ones first.
+3. Test the observable behavior. Check that the test detects a real violation
+   and survives an internal refactor.
+4. Reserve written instructions for decisions that need human judgment.
 
-First, read recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+## Prove the safeguard
 
-## Fix each class at the highest level that works
+Replay a real past mistake against the check. Run the same command locally and
+in CI when available. Put approved exceptions on the affected line with a reason
+and expiry date. When authorized to commit, keep each class of fixes separate.
 
-1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
-2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
-3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
-4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
-
-## Fix and prove
-
-Then fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake. Run the same command locally and in CI. Exceptions go on the offending line with a reason, an expiry date, and a human's approval.
-
-## Keep the rule table
-
-Last, keep a table in the agent instruction file that pairs each rule with what enforces it. When the operator corrects you, fix the mistake and add the rule. If the rule was already there and nothing enforces it, that's a repeat, so fix it at the highest level in the same change. Drop a rule once its mistake can't happen.
-
-**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
+In the agent instructions, list each active rule and what enforces it. Update
+that table after corrections and drop obsolete rules. Report the evidence,
+chosen safeguard and why a stronger option was impractical.

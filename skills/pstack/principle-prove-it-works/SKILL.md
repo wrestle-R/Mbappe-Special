@@ -1,21 +1,28 @@
 ---
 name: principle-prove-it-works
-description: Use before reporting completion of implementation, fixes, builds, installations or releases.
+description: Verify a change, installation, build or release directly before reporting that it works.
 ---
 
 # Prove It Works
 
-Verify every task output by checking the real thing directly. Do not infer from proxies, self-reports, or "it compiles."
+Name the result the user expects. Check it on the exact revision, build or
+environment you intend to report.
 
-**Why:** Unverified work has unknown correctness. Indirect verification (file mtimes, output freshness, agent self-reports, cached screenshots) feels cheaper than direct observation. Acting on a wrong inference costs far more than checking the source.
+## Choose direct evidence
 
-Check the real thing, not a proxy:
-- Check process liveness directly, not indirectly through derived state
-- Read the actual value, not a cached or derived representation
-- When verification fails, suspect the observation method before suspecting the system
+- For a fix, rerun the original failing case.
+- For a service, check the live process and exercise the affected endpoint.
+- For an installation, launch the installed version and use the changed feature.
+- For a release, verify the artifact available from the intended channel.
 
-## Script the check when you can
+If observations disagree, first check that the probe targets the right version
+and reads current data. Treat cached images, timestamps and another agent's
+report as leads.
 
-Use a repeatable executable check when it materially improves confidence. Reuse existing checks; do not add a harness for a small documentation or prose edit. Keep results a reviewer can inspect.
+## Report the result
 
-Keep the artifact visible for the human. Commit it only for large or complex work where the trail has to be auditable later, like a big port or migration.
+Reuse existing checks. Script a repeatable check when it materially improves
+confidence. Small prose edits rarely need a new harness.
+
+Show the result and any gaps. Keep evidence available for inspection. Commit
+evidence only when authorized and the work needs a lasting audit trail.

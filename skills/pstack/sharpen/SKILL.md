@@ -1,15 +1,26 @@
 ---
 name: sharpen
-description: Use when asked to improve, clarify or sharpen a task prompt or brief.
+description: Rewrite a prompt or brief when the user asks to make the task more precise without expanding its scope.
 ---
 
-I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
+# Sharpen
 
-1. Say what a top professional in this field would do here that I'm not asking for.
-2. Name the rawest material they would start from instead of what has already been digested for me.
-3. Name the specific methods and tools they would use.
-4. Say what, other than you or me, would show the result is right.
+Keep the original goal, constraints and deliverable. Improve how the task will
+be done.
 
-Then rewrite my prompt to ask for exactly that.
+## Identify what is missing
 
-Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.
+1. What would an experienced practitioner check that the request leaves
+   implicit?
+2. Which original sources or raw inputs would they start with?
+3. Which methods and tools fit the work?
+4. What independent evidence would show the result is correct?
+
+## Rewrite the prompt
+
+Include the answers that change the work. Ask the future implementer to
+prototype choices an experiment can settle and recommend an option from the
+results. Leave product and preference decisions to the user.
+
+Deliver the rewritten prompt. A request to sharpen it does not authorize
+carrying it out.

@@ -1,2 +1,7 @@
+interface:
+  display_name: "Why"
+  short_description: "Trace a decision through project history"
+  default_prompt: "Use $why to find the original reason for this design and cite the evidence."
+
 policy:
   allow_implicit_invocation: true

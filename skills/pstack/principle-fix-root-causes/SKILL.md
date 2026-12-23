@@ -1,20 +1,26 @@
 ---
 name: principle-fix-root-causes
-description: Use while debugging or fixing broken behaviour to trace the underlying fault.
+description: Trace a reproduced failure to its first incorrect state when deciding where a bug fix belongs.
 ---
 
 # Fix Root Causes
 
-When debugging, fix the fault, not the place where it surfaced. The symptom is where a wrong state became visible. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
+Start at the symptom and follow the data backward. Inspect actual values and
+errors. Add a targeted probe when the evidence runs out.
 
-**Why:** A symptom fix hides the evidence and leaves the fault free to surface somewhere else. Each one makes the system harder to reason about, because the code now carries a workaround for a bug that nobody named.
+## Decide whether the state is valid
 
-**Pattern:**
-- Reproduce first.
-- Ask "why" at each step until the answer is a wrong decision in the code, not a consequence of an earlier one.
-- When stuck, instrument. Read the actual error and the actual state. Do not guess.
-- Ask whether the state that triggered the symptom is legitimate. If the system may be in that state, the code that broke on it is the root cause, and handling the state there is the fix. If the state should never exist, a check where it broke hides the bug. Find what produced the state. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
-- When something fails only after a restart, suspect persisted state first: config files, caches, lock files, serialized state.
-- Check for the pattern, not just the instance. Find every place with the same fault and fix them all.
-- If a workaround needs a paragraph-long comment to justify it, the code is wrong. Fix the code, not the comment.
-- If the deciding fact took a deep dig to find, propose the cheap, always-on signal that would have shown it at first look.
+- **Valid input.** Fix the consumer that mishandles it. An empty search result
+  is legitimate, so the view must handle an empty list.
+- **Invalid input.** Find the producer that broke the contract. If a migration
+  dropped required IDs, skipping those rows in the view hides the loss.
+
+For failures after restart, inspect saved configuration, caches, locks and
+serialized data first. Question any retry, clamp or swallowed error that leaves
+the underlying state unexplained.
+
+## Check the fix
+
+Rerun the original reproduction. Look for other instances of the same cause and
+address those in scope. If the decisive fact was hard to find, suggest a cheap
+signal that would have exposed it earlier.

@@ -1,2 +1,7 @@
+interface:
+  display_name: "Unslop"
+  short_description: "Cut filler from replies and technical prose"
+  default_prompt: "Use $unslop to make this explanation shorter and more specific."
+
 policy:
   allow_implicit_invocation: true

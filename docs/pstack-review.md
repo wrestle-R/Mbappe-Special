@@ -12,7 +12,7 @@ Catalog screened from the pinned backnotprop/pstack revision in upstream-sources
 | bro | Deferred, overlap or specialized process | Restate the last message in plain human language, with no jargon. |
 | correct | Included | Find the mistakes agents keep repeating in this repo and make each one impossible |
 | create-formal-verification-skill | Conditional, deferred | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits |
-| create-verification-skill | Conditional, deferred | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform |
+| create-verification-skill | Conditional, deferred | Generate a project-local verification skill that drives your app the way a user does in any language, framework or platform |
 | figure-it-out | Deferred, overlap or specialized process | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away |
 | how | Conditional, deferred | Use for "how does X work", code walkthroughs before changing something, and placement / ownership / layering questions ("where should this live", "which package owns this", "is this the righ |
 | in-your-own-words | Included | Restate in your own words what you think the user's goals are and what problem they're trying to solve |

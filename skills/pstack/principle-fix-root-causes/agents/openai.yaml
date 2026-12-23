@@ -1,2 +1,7 @@
+interface:
+  display_name: "Fix Root Causes"
+  short_description: "Trace a symptom to the first broken contract"
+  default_prompt: "Use $principle-fix-root-causes to find where this invalid state first appeared."
+
 policy:
   allow_implicit_invocation: true

@@ -1,2 +1,7 @@
+interface:
+  display_name: "Sharpen"
+  short_description: "Make a prompt more precise without adding scope"
+  default_prompt: "Use $sharpen to rewrite this brief with concrete success criteria."
+
 policy:
   allow_implicit_invocation: true

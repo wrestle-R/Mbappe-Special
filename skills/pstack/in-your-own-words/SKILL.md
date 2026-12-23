@@ -1,6 +1,13 @@
 ---
 name: in-your-own-words
-description: Use when asked to restate a request or confirm understanding of a complex brief.
+description: Restate a request when the user asks what you understood or wants to check your interpretation before work starts.
 ---
 
-Restate in your own words what you think the user's goals are and what problem they're trying to solve.
+# In Your Own Words
+
+Describe the problem, who it affects and what a successful result would look
+like. Keep the constraints that change the answer.
+
+Distinguish settled requirements from assumptions. If two readings would lead to
+different outcomes, name the decision that separates them. Stop at the
+restatement when the user only asked for confirmation.

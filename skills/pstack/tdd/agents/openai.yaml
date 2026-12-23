@@ -1,2 +1,7 @@
+interface:
+  display_name: "TDD Bug Fix"
+  short_description: "Write a failing regression test before a fix"
+  default_prompt: "Use $tdd to reproduce this bug in a test before fixing it."
+
 policy:
   allow_implicit_invocation: true

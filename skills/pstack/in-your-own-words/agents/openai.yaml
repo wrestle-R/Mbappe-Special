@@ -1,2 +1,7 @@
+interface:
+  display_name: "In Your Own Words"
+  short_description: "Restate the goal and check your interpretation"
+  default_prompt: "Use $in-your-own-words to summarize what you think I want before making changes."
+
 policy:
   allow_implicit_invocation: true

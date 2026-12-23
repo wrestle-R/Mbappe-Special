@@ -1,2 +1,7 @@
+interface:
+  display_name: "Correct"
+  short_description: "Prevent repeated mistakes with repository checks"
+  default_prompt: "Use $correct to find a safeguard for this recurring mistake."
+
 policy:
   allow_implicit_invocation: true

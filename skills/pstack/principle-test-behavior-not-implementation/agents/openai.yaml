@@ -1,2 +1,7 @@
+interface:
+  display_name: "Test Observable Behavior"
+  short_description: "Test caller-visible outcomes across refactors"
+  default_prompt: "Use $principle-test-behavior-not-implementation to check whether these tests catch broken behavior."
+
 policy:
   allow_implicit_invocation: true

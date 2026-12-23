@@ -1,21 +1,25 @@
 ---
 name: principle-make-operations-idempotent
-description: Use when implementing retries, offline queues, sync, installers or operations that may run repeatedly.
+description: Design safe retries for sync jobs, installers, queues and other operations that can repeat or resume after a crash.
 ---
 
 # Make Operations Idempotent
 
-Design operations so they converge to the correct state regardless of how many times they run or where the previous run stopped. Every state-mutating operation should answer: "What happens if this runs twice? What happens if the previous run crashed halfway?"
+A second run should reach the same intended state without repeating an external
+effect. Check what exists before each step and apply only the missing change.
 
-**Why:** Commands, lifecycle operations, and processing loops run where crashes, restarts, and retries are normal. If partial state changes the next run's outcome, every restart becomes a debugging session.
+## Plan for interruption
 
-**The idea:** derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference. A step written this way is safe to repeat, because a repeat finds nothing left to do.
+- Write complete files to a temporary path before renaming them into place.
+  Compare contents when timestamps cannot establish identity.
+- Give each logical operation a stable identity. If a request may have succeeded
+  before a timeout, reconcile its result before sending another.
+- Make stale locks, claimed jobs and partial records distinguishable from live
+  work. Require evidence of ownership before reclaiming them.
 
-Anything a run leaves behind, such as a lock, a temporary file, a half-written record, or a claimed job, must be recognizable as stale by the next run. Judge staleness by evidence that stays true wherever the previous run could have stopped, not only in the common case. A marker that the next run cannot judge turns every crash into manual cleanup. For example, write to a temporary path and rename it into place, or compare artifacts by content instead of by creation order.
+## Verify recovery
 
-**The test:**
-1. What happens if this runs twice in a row?
-2. What happens if the previous run crashed at every possible point?
-3. Does re-execution converge to the same end state?
-
-If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+Run the operation twice. Then interrupt it at each point where state changes and
+resume. Check the final state and count external effects. If a restart
+duplicates an effect or depends on manual cleanup, fix that step and repeat the
+check.
