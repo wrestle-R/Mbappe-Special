@@ -1,8 +1,9 @@
 # Sections
 
 A page is built from its kind's plan; a deal changes the parts a template would fix. Every id has a
-recipe in `sections-library.md`. The kind and what it may carry: `SKILL.md` sections 1 to 3 and
-`effects-usage.md`. Heights and edges: `layout-v4.md`.
+recipe in `sections-library.md`. Classify the site using [section 1](../SKILL.md#1-classify-the-site).
+Check [page plans](page-plans.md) and [effects](effects-usage.md) for allowed assets.
+Use [layout](layout-v4.md) for heights and edges.
 
 ## 1. Plan in screens
 

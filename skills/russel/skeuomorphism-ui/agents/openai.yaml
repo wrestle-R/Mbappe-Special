@@ -1,7 +1,7 @@
 interface:
-  display_name: Skeuomorphism UI
-  short_description: Build and extend tactile React components
-  default_prompt: Use $skeuomorphism-ui to build a responsive interface with the library's
-    tactile React components.
+  display_name: "Skeuomorphism UI"
+  short_description: "Build tactile React controls with Skeuomorphism UI"
+  default_prompt: "Use $skeuomorphism-ui to build a tactile form with raised buttons and recessed inputs."
+
 policy:
   allow_implicit_invocation: true

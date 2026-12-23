@@ -1,37 +1,55 @@
 ---
 name: eyes-of-render
-description: Use for feature, app, website or widget work, UI consistency checks.
+description: Coordinate multi-screen feature builds or check UI consistency across screens, themes and devices in an app, website or widget.
 ---
 
 # Eyes of Render
 
-## Route the work
-- Keep small edits direct. For unresolved features, use grilling → to-spec → to-tickets → half-send; reuse settled answers and existing artifacts. Configure a tracker only when needed.
-- Ask numbered MCQs with recommended answers only for unresolved consequential decisions.
-- Keep planning-only work read-only. For bugs, use diagnosing-bugs and the relevant testing, root-cause or idempotency principle.
-- Choose one design lead: design-taste-frontend for marketing, product and portfolio sites, or frontend-design for apps and dashboards. Follow the user's choice and established design. Use skeuomorphism-ui for Gavin's components and mobile-development-rdp for Android work.
-- Load companion instructions only when needed. Use project-specific recipes only in their matching repository.
-- Follow project voice and documentation conventions; use available companion writing skills when they fit.
-- For requested or required code reviews, use an independent read-only reviewer with the user's chosen model and supported host delegation. Keep the coding model unchanged; report unavailable choices rather than substituting.
+Use the existing brief and approved design. Keep small edits direct. Load
+companion skills only for the decisions they cover. Follow the project's own
+tools, writing conventions and repository-specific instructions.
 
-## Interpret the brief
-- "Everything works", "properly", "100%": define observable checks, exercise affected journeys and report gaps.
-- "Each and every page": inventory relevant screens, themes, sizes, roles and states; respect full-target scope.
-- "Same theme", "consistent theme": preserve approved tokens and component behavior.
-- "More compact vertically": remove wasted height without shrinking readable text or usable targets.
-- "Before and after", "show me the differences": use proof-of-polish and capture a baseline when still possible.
+## Choose the workflow
+
+- **Feature planning.** Use `grilling` for consequential unknowns, `to-spec` for
+  agreed decisions and `to-tickets` for a breakdown. Reuse existing answers and
+  tracker settings. Ask numbered questions with recommendations. Keep planning
+  read-only. Use `half-send` for approved unattended work.
+- **Bugs.** Use `diagnosing-bugs` to reproduce the fault and verify the fix.
+  Check the root cause, regression coverage and retry behavior where relevant.
+- **Design.** Follow the user's selected lead. Otherwise use
+  `design-taste-frontend` for marketing, product, company and portfolio sites or
+  `frontend-design` for apps and dashboards. Use `skeuomorphism-ui` for Gavin's
+  Skeuomorphism UI components and `mobile-development-rdp` for Android.
+- **Code review.** When requested or required, use an independent read-only
+  reviewer with the chosen model. Keep the coding model unchanged and report
+  unsupported choices.
+
+## Define the checks before editing
+
+Translate broad requests into observable results. For "every page", inventory
+the screens, roles, states, sizes and themes. For "same theme", preserve
+approved tokens and behavior. For "more compact", remove excess space while
+keeping text readable and targets usable.
+
+For before-and-after evidence, capture a baseline with `proof-of-polish`. For
+long or resumed work, read [context
+continuity](references/context-continuity.md).
 
 ## Build and verify
-- Theme changed controls, menus, dialogs, disabled/focus states and tooltips; check real text/icon contrast and non-color status cues.
-- Give icon actions accessible names; keep drag handles usable. Use real native insets and translate web tokens to native controls.
-- Check affected sizes, themes and relevant loading/error/offline/long-text states. Reload the current build; verify native widgets on actual supported devices.
-- Keep heatmap cells, gaps and container bounds consistent during resizing.
-- Reuse valid evidence; rerun checks for new changes, failures or uncertainty. Respect requested review rounds, then stop when agreed checks pass.
-- For long/resumed work or large results, read [context continuity](references/context-continuity.md).
-- Organize platform folders only when needed; check imports/build paths before moving code.
 
-## Verified milestones
-- When authorized, commit coherent, verified checkpoints that are easy to review and roll back. Avoid artificial counts and unrelated cleanup.
-- Commit approval does not authorize merging, deployment or release; use tagged-release for authorized publication.
-- Keep real environment files ignored; follow the project's configured secrets-sync process for authorized edits and report blockers without values.
-- For requested service work, use the project's configured tooling and verify reachability. Private access configuration stays local.
+1. Check imports and build paths before moving platform files. Apply the theme
+   to controls, menus, dialogs, tooltips, focus and disabled states.
+2. Check text and icon contrast, accessible action names, drag handles and
+   status cues beyond color. Use native insets and controls. Keep charts and grids
+   inside their containers during resizing.
+3. Reload the current build. Exercise affected journeys across relevant sizes,
+   themes, loading, offline, error and long-text states. Verify native widgets
+   on supported devices and service changes against the configured endpoint.
+4. Reuse valid evidence. Rerun affected checks after changes, failures or
+   uncertainty. Complete the requested review rounds and report gaps.
+
+Keep access details local and real environment files ignored. Follow the
+project's authorized secrets sync process and report failures without values.
+Commit verified milestones only when authorized. Merges, deployments and
+releases require their own approval.

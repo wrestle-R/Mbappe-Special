@@ -1,2 +1,7 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Design app screens, dashboards and components"
+  default_prompt: "Use $frontend-design to design this dashboard around the main user task."
+
 policy:
   allow_implicit_invocation: true

@@ -1,2 +1,7 @@
+interface:
+  display_name: "Design Taste Frontend"
+  short_description: "Build and verify a public website with Taste"
+  default_prompt: "Use $design-taste-frontend to build a product website using the supplied assets."
+
 policy:
   allow_implicit_invocation: true

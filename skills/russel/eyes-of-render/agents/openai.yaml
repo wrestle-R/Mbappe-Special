@@ -1,2 +1,7 @@
+interface:
+  display_name: "Eyes of Render"
+  short_description: "Plan and verify UI changes across screens"
+  default_prompt: "Use $eyes-of-render to check the app for theme and layout inconsistencies."
+
 policy:
   allow_implicit_invocation: true
