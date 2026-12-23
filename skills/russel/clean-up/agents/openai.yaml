@@ -1,0 +1,7 @@
+interface:
+  display_name: "Clean Up"
+  short_description: "Audit disk usage and identify safe cleanup targets"
+  default_prompt: "Use $clean-up to preview which local caches can be removed safely."
+
+policy:
+  allow_implicit_invocation: true

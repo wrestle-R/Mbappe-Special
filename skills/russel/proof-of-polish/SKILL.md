@@ -12,8 +12,8 @@ deploy to recreate evidence or invent screenshots.
 ## Match the evidence
 
 Compare the same screen, state, theme, viewport or device and fixture. Follow
-host capture rules. Keep originals private, annotate copies and remove sensitive
-content from the handoff.
+host capture rules. Preserve unmodified originals privately. Annotate copies
+and remove sensitive content from the handoff.
 
 Record both revisions and the checks performed on each build. Separate
 compilation, installation and exercised behavior. For source or documentation

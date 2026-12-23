@@ -55,7 +55,8 @@ captures a decision better than prose.
   ticket. Use native dependencies or list real issue IDs under "Blocked by".
   Follow the configured ready label and sub-issue convention. Leave the parent
   issue's text and status alone. Omit "Blocked by" when the tracker stores
-  dependencies directly.
+  dependencies directly. Otherwise use the headings "Parent" (if applicable),
+  "What to build", "Acceptance criteria" and "Blocked by".
 
 Use this format for each local file.
 

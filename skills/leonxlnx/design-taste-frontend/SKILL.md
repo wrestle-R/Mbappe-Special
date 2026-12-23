@@ -69,8 +69,8 @@ plan. Give each section one idea and a visual.
 3. Give the hero the first screen. At 1440 by 900, each later section fills one
    or two screens. Live `photo-chapters` can use three or four.
 4. Align content to shared left and right edges.
-5. Keep the kit's hover, press and focus behavior. Enter the hero once. Use one
-   selected motion sequence, or two on long pages. Keep card loops at 2.5 to 4
+5. Keep the kit's hover, press and focus behavior. Use `data-enter` once on the hero.
+   Use one moment selected by the kit, or two on long pages. Loop cards for 2.5 to 4
    seconds and restart them on hover. Avoid tilt, carousels and timed tabs.
 6. Use real, distinct photographs where they fit. Identify stand-ins in the
    report. Never invent reviews, customer names, quotes or figures.

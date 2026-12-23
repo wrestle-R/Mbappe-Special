@@ -1,6 +1,6 @@
 ---
 name: gemini-call
-description: Run a Gemini UI review when the user invokes "gemini-call". A following number sets the number of sequential rounds.
+description: Review a website, mobile app or desktop app with Gemini when the user invokes "$gemini-call". A following number sets the round count.
 ---
 
 # Gemini Call
@@ -8,6 +8,8 @@ description: Run a Gemini UI review when the user invokes "gemini-call". A follo
 Default to one round. Accept a positive whole number, as in `$gemini-call 2`.
 Clarify invalid counts or an unclear target. Cover all reachable screens and
 significant states unless the user narrows the scope.
+
+One round includes review, authorized fixes and verification.
 
 ## Set up each round
 

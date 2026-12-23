@@ -1,18 +1,48 @@
 ---
 name: mobile-development-rdp
-description: Use for Android app work in Kotlin, Java, Expo, or React Native, including APK and EAS builds, emulator or USB testing, and skipped or failed Android releases.
+description: Build, test or recover Android releases for Kotlin, Java, React Native or Expo apps using APKs, Gradle, EAS, emulators or USB devices.
 ---
 
-# Mobile development RDP
+# Mobile Development RDP
 
-- Use for Android changes, APK/EAS builds, emulator/USB testing and release recovery.
-- Read [device rules](references/devices.md) before reserving/opening a device and [release recovery](references/releases.md) before tagging, dispatching or retrying.
-- Identify repository, variant, package and source SHA; inspect existing CI/config first. Reuse a matching CI artifact for installation/preview.
-- Follow the project's build policy: CI, remote EAS or local builds as configured. Use the Gradle wrapper and pinned toolchain for native projects, with relevant tests and lint. Do not bypass a cloud-only policy when access or quota is blocked.
-- Verify EAS project, APK profile, signing and authorized Actions access without exposing credentials. Use native development builds for custom modules.
-- Respect configured device capacity and ownership across projects. Use host-supported device tools and an available authorized device without taking another session.
-- Install the exact built APK and verify changed flows, permissions and background or widget behavior as applicable. For relevant releases, test an in-place upgrade from the previous compatible public APK. Standalone React Native must open without Metro.
-- Use semantic release increments, increasing versionCode and clean app-name/version APK filenames aligned with metadata/tag. Debug builds are testing artifacts, not releases.
-- Publish only when authorized. Preserve the intended tag/commit through recovery; get explicit approval for a replacement version/tag when app source must change.
-- Verify required jobs and the signed APK on the actual release/update channel; a skipped publisher or green run alone is incomplete.
-- Report commit, run/attempt, APK, device evidence and gaps; add tag, release and EAS build ID where applicable.
+Identify the repository, source commit, package and build variant. Follow the
+project's CI, remote EAS or local build policy. Reuse an exact matching artifact
+for installation or preview.
+
+## Build the APK
+
+- **Kotlin or Java.** Use the Gradle wrapper and pinned toolchain. Run the
+  affected tests and lint.
+- **Expo or React Native.** Check the EAS project, APK profile, signing and
+  authorized CI access without printing credentials. Use a native development
+  build for custom modules.
+
+Report access or quota limits. Do not bypass a cloud-only policy.
+
+## Test the installed build
+
+Read the [device rules](references/devices.md) before reserving or opening an
+emulator or USB device. Check capacity and ownership across projects. Use the
+host's supported tools and a free, authorized device.
+
+Install the exact APK. Exercise changed flows, permissions, background behavior
+and widgets as applicable. Launch standalone React Native builds without Metro.
+For release upgrades, install over the previous compatible public version and
+check that user data survives.
+
+## Publish or recover a release
+
+Use `tagged-release` for the shared tag and publication checks.
+
+Read [release recovery](references/releases.md) before tagging, dispatching or
+retrying. Require publication authorization. Match the semantic version,
+increasing `versionCode`, APK filename and tag. Keep debug artifacts for
+testing.
+
+Preserve the intended tag and commit during recovery. If app source must change,
+get explicit approval for a replacement version and tag. Verify required jobs
+and the signed APK on the actual update channel. A skipped publisher leaves the
+release incomplete.
+
+Report the commit, run and attempt, APK, device checks and gaps. Include the
+tag, release link and EAS build ID when applicable.

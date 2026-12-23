@@ -35,6 +35,11 @@ Use the product's own visual vocabulary. Avoid defaulting to identical cards,
 decorative gradients or a single highlighted word in every headline. Use numbers
 only for real sequences. Give borders, labels and dividers a job.
 
+Check for borrowed defaults. Cream, terracotta and a high-contrast serif need
+a reason, as do near-black backgrounds with acid green or vermilion. Reconsider
+hairline grids, rows of soft-shadow cards, spaced all-caps labels, metadata
+separated by dots, monospace labels and arrows on every button.
+
 Keep selector specificity predictable. Check that shared section and component
 styles preserve the intended spacing. Use motion to show the effect of a user
 action. If the page needs an entrance, focus it on one element and respect

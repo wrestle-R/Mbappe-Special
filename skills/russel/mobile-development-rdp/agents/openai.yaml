@@ -1,7 +1,7 @@
 interface:
   display_name: "Mobile Development RDP"
-  short_description: "Build Android APKs, test devices, and fix releases"
-  default_prompt: "Use $mobile-development-rdp to build this Android app using its configured workflow, test the APK, or recover its existing release tag."
+  short_description: "Build Android APKs, test devices and recover releases"
+  default_prompt: "Use $mobile-development-rdp to build this Android app and test the APK on a free device."
 
 policy:
   allow_implicit_invocation: true

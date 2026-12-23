@@ -1,2 +1,7 @@
+interface:
+  display_name: "Half Send"
+  short_description: "Complete approved work while the user is away"
+  default_prompt: "Use $half-send to finish the approved tasks while I am away."
+
 policy:
   allow_implicit_invocation: true

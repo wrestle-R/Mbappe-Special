@@ -5,7 +5,7 @@
     "source": "skills/productivity/grilling",
     "destination": "skills/mattpocock/grilling",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -17,7 +17,7 @@
     "source": "skills/engineering/to-spec",
     "destination": "skills/mattpocock/to-spec",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -29,7 +29,7 @@
     "source": "skills/engineering/to-tickets",
     "destination": "skills/mattpocock/to-tickets",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -41,7 +41,7 @@
     "source": "skills/engineering/setup-matt-pocock-skills",
     "destination": "skills/mattpocock/setup-matt-pocock-skills",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -52,7 +52,7 @@
     "source": "skills/unslop",
     "destination": "skills/pstack/unslop",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -64,9 +64,10 @@
     "source": "skills/taste-skill",
     "destination": "skills/leonxlnx/design-taste-frontend",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
+      "Moved page plans, build commands and visual checks into linked references",
       "Restricted automatic gate execution and bounded preview files and browser profiles"
     ]
   },
@@ -76,7 +77,7 @@
     "source": "skills/frontend-design",
     "destination": "skills/anthropic/frontend-design",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -88,7 +89,7 @@
     "source": "skills/sharpen",
     "destination": "skills/pstack/sharpen",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -99,7 +100,7 @@
     "source": "skills/in-your-own-words",
     "destination": "skills/pstack/in-your-own-words",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -110,7 +111,7 @@
     "source": "skills/why",
     "destination": "skills/pstack/why",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -121,7 +122,7 @@
     "source": "skills/correct",
     "destination": "skills/pstack/correct",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -132,7 +133,7 @@
     "source": "skills/tdd",
     "destination": "skills/pstack/tdd",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -143,7 +144,7 @@
     "source": "skills/principle-fix-root-causes",
     "destination": "skills/pstack/principle-fix-root-causes",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -154,7 +155,7 @@
     "source": "skills/principle-prove-it-works",
     "destination": "skills/pstack/principle-prove-it-works",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present",
       "Generalized personal defaults and task-specific setup requirements for reuse"
@@ -166,7 +167,7 @@
     "source": "skills/principle-test-behavior-not-implementation",
     "destination": "skills/pstack/principle-test-behavior-not-implementation",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -177,7 +178,7 @@
     "source": "skills/principle-make-operations-idempotent",
     "destination": "skills/pstack/principle-make-operations-idempotent",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -188,7 +189,7 @@
     "source": "skills/engineering/diagnosing-bugs",
     "destination": "skills/mattpocock/diagnosing-bugs",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Removed explicit-only frontmatter where present"
     ]
@@ -199,7 +200,7 @@
     "source": "skills/skeuomorphism-ui",
     "destination": "skills/russel/skeuomorphism-ui",
     "local_customizations": [
-      "Task-specific description for automatic selection",
+      "Revised trigger descriptions, interface prompts and task instructions",
       "Automatic invocation enabled in agents/openai.yaml",
       "Grouped under My Skills at the owner\u2019s request; original source and license retained"
     ]

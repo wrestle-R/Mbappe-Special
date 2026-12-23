@@ -1,17 +1,38 @@
 ---
 name: tagged-release
-description: Use when asked to create a tagged release or publish a version.
+description: Create, verify or recover a tagged release when the user asks to publish a version or repair an existing release.
 ---
 
 # Tagged Release
 
-- Require release authorization; record repository, target SHA, tag, run IDs, required checks and expected artifacts. Preserve signing material and existing tags.
-- The active implementer owns publication, verification and repairs. Use a separate read-only waiter only when requested or useful and supported by the host.
-- Honor chosen implementer/waiter models; discover actual capabilities and report unavailable choices. Markdown cannot perform a model handoff.
-- Give any waiter the exact run and a finite deadline. Allow status/log reads only: no edits, retries, retags, merges, publication or settings changes.
-- Use host-supported event-driven waits and completion delivery, not polling loops. Parent-only PR watchers remain with the parent; cancel obsolete delegates.
-- Return terminal status, run links, artifact evidence and sanitized failure excerpts to the implementer. Timeout is incomplete.
-- The implementer independently verifies artifact identity and terminal status. A pushed tag or delegate report alone is not a successful release.
-- Diagnose failures and retry only within authorization, at most two automatic repairs unless the user sets another limit.
-- Never overwrite published tags or duplicate releases to hide failure. Stop for missing access, external configuration or consequential unapproved decisions.
-- Report release link, commit, artifact checks and gaps; distinguish skill validation from a successful live handoff.
+For Android builds and device checks, also follow `mobile-development-rdp`.
+
+Confirm publication authority before creating a tag or publishing. Record the
+repository, target commit, tag, required checks, expected artifacts and any
+existing run IDs. Protect signing material and existing tags.
+
+## Publish and follow the run
+
+The implementer owns publication, verification and repair. Follow the project's
+release process. Check for an existing release or active run before starting
+another attempt. Use host-supported events to wait.
+
+If a separate waiter is requested or useful, check model and host support first.
+Report unavailable choices. Give the waiter the exact run and a finite deadline.
+Limit it to reading status and logs. It returns run links, artifact evidence,
+terminal status and sanitized errors. A timeout leaves the release pending.
+
+Keep parent-only PR watchers with the parent. Cancel obsolete delegates. The
+waiter must never edit, retry, retag, merge, publish or change settings.
+
+## Verify or recover
+
+1. Check the run's final status and each required job yourself. Match the
+   released artifacts to the intended tag and commit on the actual download
+   channel.
+2. Diagnose failures before retrying. Allow at most two automatic repairs within
+   the approved scope unless the user sets another limit. Preserve existing tags
+   and published releases.
+3. Stop for missing access, external configuration or an unapproved decision.
+   Report the release link, commit, run, verified artifacts and remaining gaps.
+   Distinguish an actual handoff from a configuration check.

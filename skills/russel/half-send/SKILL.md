@@ -1,30 +1,49 @@
 ---
 name: half-send
-description: Use when the user says half-send, asks for work while away, or approves implementation after planning.
+description: Complete approved work unattended when the user says "half-send" or asks you to keep working while they are away.
 ---
 
-# Half-send
+# Half Send
 
-## Settle intake
-- Use this for work the user expects to continue while away. Do not start task-changing work until intake and execution scope are approved.
-- Keep intake read-only. Read project instructions and `local-docs/half-send-preferences.md` and `local-docs/half-send-events.md` when present. Turn relevant past misses into questions or checks.
-- Reuse settled decisions, specs and tickets; ask only material unresolved questions. Recommend defaults and use the host's question tool.
-- Establish outcome, scope, acceptance checks, likely blockers and authorized side effects. Do not ask routine implementation questions.
-- If the user requested skills or planning first, finish that phase and report its status before implementation.
-- Confirm the execution brief and intake completion. An existing explicit go-ahead for that brief is enough; do not ask again.
+Resolve decisions that need the user before they leave. Keep intake read-only
+until the user approves the execution brief. An existing go-ahead for that brief
+is enough.
 
-## Execute
-- Finish approved tickets whose blockers are complete. Verify each result and record progress before moving on.
-- For features, reuse grilling/spec/tickets artifacts. For bugs, diagnose → reproduce → fix → prove.
-- Respect the chosen design lead and use eyes-of-render when needed; follow the brief if a companion is unavailable.
-- Make reversible decisions independently. Preserve unrelated work; do not infer permission for publication, merges, production changes or external messages.
-- Follow project checks. Commit meaningful verified milestones only when authorized.
-- For long/resumed work, keep an active-task checkpoint in private notes; use the project's existing continuation process, or eyes-of-render's context-continuity reference when available.
-- Use supported event-driven waits, not polling loops; clean up obsolete delegates/watchers.
+## Before the user leaves
 
-## Learn and finish
-- Record corrections as concise dated lessons in half-send-events.md; merge reusable preferences into half-send-preferences.md. Preserve useful history without transcripts or secrets.
-- Keep /local-docs/ ignored; never stage, upload or publish private notes.
-- Resolve ordinary in-scope failures. If access, proof or an unapproved consequential choice blocks progress, stop safely with completed work, evidence and the exact missing prerequisite.
-- Report outcome, decisions, verified checks, artifacts and remaining gaps.
-- Skill edits target the repository copy; update installed copies and commit/push only when authorized.
+1. Read project instructions, existing specs and tickets. Check
+   `local-docs/half-send-preferences.md` and `local-docs/half-send-events.md`
+   when present.
+2. Identify the outcome, boundaries, acceptance checks, likely blockers and
+   authorized side effects. Ask only about consequential gaps. Recommend answers
+   through the host's question tool.
+3. Finish and report any requested planning or skill selection first. Confirm
+   what the approval covers.
+
+## While the user is away
+
+Work through tickets whose blockers are complete. Make reversible choices
+independently. Follow the selected design direction and project checks. For
+bugs, reproduce the symptom, diagnose the cause and rerun the original check
+after the fix.
+
+Verify each result and record progress. Use the project's private continuation
+process for long runs. If none exists, consult the context continuity guide
+from `eyes-of-render` when available.
+Use event-driven waits and retire obsolete delegates and
+watchers.
+
+Preserve unrelated edits. Only commit verified milestones when authorized. Treat
+installed skill updates, pushes, merges, publication, production changes and
+external messages as separate permissions.
+
+## Hand back the work
+
+Resolve ordinary failures yourself. If access, missing evidence or an unapproved
+decision prevents further progress, state the exact prerequisite. Report
+completed work, decisions, checks, artifacts and remaining gaps.
+
+Keep `/local-docs/` ignored. Record dated corrections in
+`local-docs/half-send-events.md` and merge reusable lessons into
+`local-docs/half-send-preferences.md`. Never stage or
+upload private notes, transcripts or secrets.

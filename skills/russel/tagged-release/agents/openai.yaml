@@ -1,2 +1,7 @@
+interface:
+  display_name: "Tagged Release"
+  short_description: "Publish, verify or recover a tagged release"
+  default_prompt: "Use $tagged-release to check the release for this tag and identify missing artifacts."
+
 policy:
   allow_implicit_invocation: true
