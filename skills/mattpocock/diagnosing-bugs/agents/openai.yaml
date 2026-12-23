@@ -1,5 +1,7 @@
 interface:
-  display_name: Diagnosing Bugs
-  short_description: Diagnose hard bugs and regressions
+  display_name: "Diagnosing Bugs"
+  short_description: "Reproduce a bug and verify its cause"
+  default_prompt: "Use $diagnosing-bugs to isolate this regression and verify the fix."
+
 policy:
   allow_implicit_invocation: true

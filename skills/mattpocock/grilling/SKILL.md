@@ -1,17 +1,27 @@
 ---
 name: grilling
-description: Use when planning a feature, clarifying consequential decisions, stress-testing an idea or asking pre-implementation
-  questions.
+description: Clarify an idea before implementation when the user wants a planning interview or a decision would change the scope.
 ---
 
-Ask only material unresolved questions until you reach a shared understanding. Reuse settled answers and scale the interview to the task. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+# Grilling
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Read the brief, earlier answers and project configuration. Check facts yourself.
+Use independent research help only when permitted and useful.
 
-Use numbered questions with recommended answers, preferably through the host's question tool. Group independent questions; keep dependent questions for the next round.
+## Ask in rounds
 
-Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
+1. Identify the choices that change scope, behavior or acceptance criteria. Note
+   which answers depend on earlier decisions.
+2. Ask all independent questions in one numbered round. Use the host's question
+   tool when available and recommend an answer for each.
+3. Wait for the answers. Drop questions they resolve and ask the next set of
+   newly independent questions.
 
-Find environment facts yourself using available tools. Delegate independent research only when supported and appropriate; otherwise inspect directly. Ask the user for decisions, not facts you can retrieve.
+For example, settle whether guests can check out before asking how long to keep
+a guest cart. A question about supported currencies can go in the first round.
 
-Finish when scope, consequential decisions and acceptance criteria are settled. Existing authorization is sufficient to proceed; planning-only requests end with the agreed brief.
+## Finish the brief
+
+Stop when the outcome, scope and acceptance criteria are clear. For planning
+only, return the agreed brief. If the user already approved implementation,
+continue within that scope without asking again.

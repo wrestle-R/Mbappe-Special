@@ -1,104 +1,74 @@
 ---
 name: to-tickets
-description: Use when breaking an agreed spec or plan into implementation tickets, issues or a work breakdown.
+description: Split an agreed plan or specification into implementation tickets when the user asks for issues, dependencies or a work breakdown.
 ---
 
 # To Tickets
 
-Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
+Read the plan and any linked issue, including its comments. Check the project
+glossary, architecture decisions and existing tracker settings. Draft in chat or
+locally if no tracker is configured. If the idea is still rough, list decisions
+that block the breakdown and resolve them before saving affected tickets.
 
-Use existing tracker and label configuration when present. Without it, draft locally or in chat; use setup-matt-pocock-skills only when persistent tracker setup is requested. Publish externally only when authorized.
+## 1. Split by behavior
 
-## Process
+Give each ticket one independently verifiable outcome that fits a fresh agent
+session. Include every layer needed to demonstrate it, plus acceptance checks.
+Put necessary preparatory changes first. List only dependencies that actually
+prevent work from starting.
 
-### 1. Gather context
+For example, "Save a delivery address and show it after reload" can cover
+storage, the API and the form in one ticket.
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+## 2. Handle changes that span the codebase
 
-### 2. Explore the codebase (optional)
+When a rename or migration would break all callers at once, use an expand and
+contract sequence.
 
-If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+1. Add the new form alongside the old one.
+2. Migrate callers in manageable batches. Each batch depends on the first
+   ticket.
+3. Remove the old form after every batch passes and no callers remain.
 
-Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+If individual batches cannot pass alone, plan a shared integration branch and a
+final verification ticket blocked by every batch. Be clear about where checks
+can pass.
 
-### 3. Draft vertical slices
+## 3. Confirm the breakdown
 
-Break the work into **tracer bullet** tickets.
+Show a numbered list with each title, delivered behavior and blockers. Ask about
+size, missing dependencies and any splits or merges. Incorporate corrections
+until approved. Reuse an existing approval for the same breakdown.
 
-<vertical-slice-rules>
+## 4. Save each ticket
 
-- Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
-- A completed slice is demoable or verifiable on its own
-- Each slice is sized to fit in a single fresh context window
-- Any prefactoring should be done first
+Write in dependency order. Include the parent when applicable, the outcome,
+acceptance checkboxes, status and blockers. Mark independent tickets as ready to
+start. Avoid file paths and code unless a short, labeled prototype excerpt
+captures a decision better than prose.
 
-</vertical-slice-rules>
+- **Local files.** Write one file per ticket at
+  `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, starting at `01`. Use numbers
+  and titles under "Blocked by", or "None". Use `ready-for-agent` as the default
+  status.
+- **External tracker.** Publish only when authorized. Create one issue per
+  ticket. Use native dependencies or list real issue IDs under "Blocked by".
+  Follow the configured ready label and sub-issue convention. Leave the parent
+  issue's text and status alone. Omit "Blocked by" when the tracker stores
+  dependencies directly.
 
-Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+Use this format for each local file.
 
-**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
-
-### 4. Quiz the user
-
-Present the proposed breakdown as a numbered list. For each ticket, show:
-
-- **Title**: short descriptive name
-- **Blocked by**: which other tickets (if any) must complete first
-- **What it delivers**: the end-to-end behaviour this ticket makes work
-
-Ask the user:
-
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
-- Should any tickets be merged or split further?
-
-Iterate until the user approves the breakdown.
-
-### 5. Publish the tickets to the configured tracker
-
-Save the approved tickets locally unless external publication is authorized. **How** depends on the configured tracker; the tickets are the same either way, only the shape of the blocking edges changes:
-
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
-
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
-
-Do NOT close or modify any parent issue.
-
-<local-ticket-template>
-
+```markdown
 # <NN>: <Ticket title>
 
-**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
+**What to build:** <Observable outcome>
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+**Blocked by:** None (can start immediately)
 
 **Status:** ready-for-agent
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+- [ ] <Acceptance criterion>
+```
 
-</local-ticket-template>
-
-<issue-template>
-
-## Parent
-
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
-
-## What to build
-
-The end-to-end behaviour this ticket makes work, from the user's perspective, not layer-by-layer implementation.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
-</issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Return the paths or issue links and identify which tickets can start now.

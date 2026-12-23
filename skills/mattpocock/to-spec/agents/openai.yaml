@@ -1,5 +1,7 @@
 interface:
-  display_name: To Spec
-  short_description: Turn a conversation into a spec
+  display_name: "To Spec"
+  short_description: "Turn agreed decisions into a feature spec"
+  default_prompt: "Use $to-spec to draft a spec from our decisions without publishing it."
+
 policy:
   allow_implicit_invocation: true

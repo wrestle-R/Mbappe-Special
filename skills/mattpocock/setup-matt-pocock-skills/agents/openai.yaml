@@ -1,5 +1,7 @@
 interface:
-  display_name: Setup Matt Pocock Skills
-  short_description: Configure a repo for the skills
+  display_name: "Setup Matt Pocock's Skills"
+  short_description: "Configure the tracker, labels and domain docs"
+  default_prompt: "Use $setup-matt-pocock-skills to set up this project's issue tracker and domain docs."
+
 policy:
   allow_implicit_invocation: true
