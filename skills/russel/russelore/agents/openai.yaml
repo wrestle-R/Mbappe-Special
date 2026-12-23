@@ -1,2 +1,7 @@
+interface:
+  display_name: "Russelore"
+  short_description: "Write posts and copy in the author's voice"
+  default_prompt: "Use $russelore to edit this post in the voice of my samples."
+
 policy:
   allow_implicit_invocation: true

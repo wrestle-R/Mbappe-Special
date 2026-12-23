@@ -1,2 +1,7 @@
+interface:
+  display_name: "README RDP"
+  short_description: "Write a README with a verified quick start"
+  default_prompt: "Use $readme-rdp to simplify this README and check its setup commands."
+
 policy:
   allow_implicit_invocation: true

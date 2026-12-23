@@ -1,2 +1,7 @@
+interface:
+  display_name: "RDP Commit"
+  short_description: "Write a short subject from the staged diff"
+  default_prompt: "Use $rdp-commit to suggest a commit message for these staged changes."
+
 policy:
   allow_implicit_invocation: true

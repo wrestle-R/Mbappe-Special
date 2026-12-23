@@ -1,27 +1,50 @@
 ---
 name: proof-of-polish
-description: Use when asked for a before-and-after report of completed changes, with comparable screenshots and verification.
+description: Prepare a before-and-after evidence report with matched screenshots, diffs and verification results when the user wants a record of changes.
 ---
 
 # Proof of Polish
 
-## Gather evidence
-- Capture the baseline before editing when requested early; compare the same screen, state, theme, viewport/device and fixture on the changed build.
-- Use genuine existing evidence or an isolated baseline after completed work. Never reset user edits, deploy to recreate evidence or fabricate screenshots.
-- Preserve originals and annotate copies. Follow host browser/device rules and remove private content before handoff.
-- Record revisions, meaningful changes, exact checks/results and gaps. Separate build, installation and exercised behavior.
-- Source-only changes use real diffs; missing screenshots are explicitly unavailable. Documentation changes need no manufactured images.
+Capture the baseline before editing when possible. If work is complete, use
+genuine earlier evidence or an isolated baseline. Never reset user changes,
+deploy to recreate evidence or invent screenshots.
 
-## Prepare the report
-- Prepare the report directly unless the user requests a separate author or the project requires one. Keep the coding model unchanged.
-- For a separate author, discover supported providers/options and use the requested model. Report unavailable choices; do not silently substitute.
-- Give a report-only delegate the scope, audience, length, evidence paths, revisions, verified facts and gaps. No source edits, new tests or further delegation.
-- Require source/image inspection for claims; distinguish supplied evidence from independently checked facts. A filename or successful build is not visual proof.
-- Verify evidence links and factual claims. Name a separate author/model when used. Report writing does not replace code review.
+## Match the evidence
 
-## Save and show
-- Include meaningful before/after differences, comparable evidence, verification tied to the build/revision, remaining gaps and "Prepared by".
-- Save Markdown to the agreed location or ignored local-docs/; outside Git use durable task artifacts. Keep reports private unless publication is authorized.
-- Show the complete saved report as rendered Markdown using the host's supported delivery tool or final reply. Include absolute local evidence links and a report-file link.
-- Respect the delivery tool's current message limit; split at paragraph boundaries into numbered parts, preserve markup and confirm every delivery. Do not ask for continuation.
-- File links, stdout, fenced Markdown and screenshots of a report do not replace in-chat delivery.
+Compare the same screen, state, theme, viewport or device and fixture. Follow
+host capture rules. Keep originals private, annotate copies and remove sensitive
+content from the handoff.
+
+Record both revisions and the checks performed on each build. Separate
+compilation, installation and exercised behavior. For source or documentation
+changes, use actual diffs. Mark unavailable visual evidence explicitly.
+
+## Write the report
+
+Keep code review separate from reporting. A passing build or filename alone
+cannot confirm how a screen looks.
+
+Write it yourself unless the user or project requires a separate author. For a
+handoff, verify the requested model is available and keep the coding model
+unchanged. Report unavailable choices.
+
+Give the author the scope, audience, length, evidence paths, revisions, verified
+facts and gaps. Limit the task to reporting. Exclude source edits, new tests and
+further delegation.
+
+Inspect the actual images or source behind each claim and verify the links.
+Identify supplied evidence and independent checks. Include the meaningful
+differences, matched evidence, verification, gaps and a "Prepared by" line
+naming any separate author and model.
+
+## Deliver the report
+
+Save Markdown at the agreed location or in ignored `local-docs/`. Outside Git,
+use the host's artifact directory. Keep the report private unless publication is
+authorized.
+
+Show the complete rendered report in chat with absolute local links to evidence
+and the saved file. A link, screenshot or code block alone is insufficient.
+For delivery limits, split at paragraph boundaries into
+numbered parts and confirm every part was delivered. Preserve formatting and
+send all parts without waiting for a continuation request.

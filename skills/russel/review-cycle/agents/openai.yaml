@@ -1,6 +1,7 @@
 interface:
   display_name: "Review Cycle"
-  short_description: "Run code and visual reviews in separate threads"
-  default_prompt: "Use $review-cycle to run the orchestrator, implementer, code reviewer and visual reviewer in four separate threads with my chosen models and stopping condition."
+  short_description: "Run independent code and visual reviews in four threads"
+  default_prompt: "Use $review-cycle to run one round of code and visual review in four threads."
+
 policy:
   allow_implicit_invocation: true

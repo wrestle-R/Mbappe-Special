@@ -1,18 +1,32 @@
 ---
 name: russelore
-description: Write or edit blogs, website copy and captions in an author's supplied voice.
+description: Write or edit blog posts, website copy and captions when the user wants text in an author's voice.
 metadata:
   version: 0.3.0
 ---
 
 # Russelore
 
-- Use the author's supplied drafts, published samples or explicit tone preferences as the voice reference. If none are available, ask for a sample when voice matching matters; otherwise use clear conversational prose. Follow explicit voice requests, use unslop for ordinary replies and use rdp-commit for commit names.
-- Identify authoring versus editing versus replying. Keep the author's voice separate from the assistant's own replies.
-- Use supplied facts, experiences and opinions only. Ask when missing context would materially change the piece; never invent personal history.
-- Start with a concrete moment or opinion; let the reasoning unfold conversationally. Keep specific observations, useful roughness and natural changes of mind.
-- Match the piece's tone. Allow bluntness, sincerity, a dry aside or self-mockery where earned; do not force jokes, slang, Hinglish, typos or catchphrases.
-- Blogs may wander or reflect; use headings when useful without forcing a formal introduction or lesson.
-- Website/portfolio copy stays clear and conversational, with capitalized first-person I and exact product facts/actions.
-- Captions keep the actual observation; editing preserves meaning and attitude at the requested cleanup level.
-- Return authored drafts directly unless commentary was requested. Remove generic filler and unsupported claims.
+Use the author's drafts, published samples or explicit tone preferences. When
+the voice matters and you have no sample, ask for one. Otherwise write
+conversationally. Reserve the author's voice for the draft.
+
+## Find the point
+
+Start with a specific observation, opinion or moment the author supplied.
+Preserve their facts, attitude and changes of mind. Ask about missing context
+only if it would change the piece. Never invent personal history.
+
+## Fit the format
+
+- **Blog posts.** Let the reasoning unfold. Keep a useful aside or a rough edge
+  when it sounds like the author. Skip a formal introduction or closing lesson
+  unless the piece needs one.
+- **Websites and portfolios.** Name the product and the action readers can take.
+  Check product claims and capitalize the first-person "I".
+- **Captions.** Keep the observation that prompted the caption. Cut any
+  explanation the image already supplies.
+
+When editing, match the requested level of cleanup. Avoid adding slang, jokes,
+typos or catchphrases to imitate a voice. Return the draft directly unless the
+user asked for commentary.
