@@ -2,6 +2,14 @@
 
 ## Russel’s skills
 
+### [keyring](skills/russel/keyring/SKILL.md)
+
+Opens the personal access token dashboard and verifies which account a token belongs to. Requires the Keyring MCP server or CLI.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill keyring
+```
+
 ### [review-cycle](skills/russel/review-cycle/SKILL.md)
 
 Coordinates fixes, code review and visual review in four separate threads with configurable models and stopping rules.
