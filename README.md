@@ -2,6 +2,14 @@
 
 ## Russel’s skills
 
+### [limits](skills/russel/limits/SKILL.md)
+
+Shows how much usage each T3 Code account has left and when it resets. Runs on request. Requires the [Limits MCP server or CLI](https://github.com/wrestle-R/Agent-Tools/tree/main/Limits).
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill limits
+```
+
 ### [keyring](skills/russel/keyring/SKILL.md)
 
 Opens the personal access token dashboard and verifies which account a token belongs to. Requires the Keyring MCP server or CLI.

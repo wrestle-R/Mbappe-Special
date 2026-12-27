@@ -1,0 +1,7 @@
+interface:
+  display_name: "Limits"
+  short_description: "Check T3 Code account limits and reset times"
+  default_prompt: "Use $limits to open my T3 Code usage dashboard."
+
+policy:
+  allow_implicit_invocation: true
