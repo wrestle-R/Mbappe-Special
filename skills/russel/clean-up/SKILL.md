@@ -1,6 +1,6 @@
 ---
 name: clean-up
-description: Audit disk usage or reclaim storage from caches, unused dependencies and Trash when the user requests cleanup or a scheduled cache cleanup runs.
+description: Audit disk usage or reclaim storage from build artifacts, caches, unused dependencies and Trash when the user requests cleanup or a scheduled cache cleanup runs.
 ---
 
 # Clean Up
@@ -46,6 +46,15 @@ depend on missing evidence.
 - **Trash.** Inspect each original location and its payload. Keep unresolved
   entries. Remove only eligible payloads and matching metadata. After
   interruption, enumerate again.
+
+## When more space is needed
+
+Use the [second-pass checklist](second-pass.md) to inspect Android, Next.js
+and Vite compiler output, versioned package stores and app caches. Run
+`python3 -B scripts/audit_build_caches.py /path/to/project` for a read-only
+Linux report. It accepts multiple explicit project roots. Review candidates
+individually before deleting anything. Existing scheduled cleanup stays
+within its original scope.
 
 ## Verify the result
 
