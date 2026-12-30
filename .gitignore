@@ -7,3 +7,7 @@
 
 # Python validation artifacts
 __pycache__/
+
+/website/node_modules/
+/website/dist/
+/website/.vercel/
