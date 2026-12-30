@@ -26,6 +26,14 @@ Opens the personal access token dashboard and verifies which account a token bel
 npx skills add wrestle-R/Mbappe-Special --skill keyring
 ```
 
+### [thread-monitor](skills/russel/thread-monitor/SKILL.md)
+
+Checks a T3 worker on a schedule and asks its coordinator for the next step. [Set up accounts, messages and timing](skills/russel/thread-monitor/references/setup.md).
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill thread-monitor
+```
+
 ### [review-cycle](skills/russel/review-cycle/SKILL.md)
 
 Coordinates fixes, code review and visual review in four separate threads with configurable models and stopping rules.

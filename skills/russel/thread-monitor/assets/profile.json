@@ -1,0 +1,34 @@
+{
+  "cli": "t3",
+  "owner": "standalone",
+  "environment": "example-environment",
+  "project": "example-project",
+  "coordinator": {
+    "thread": "planning-room",
+    "provider": "planner",
+    "model": "example-planning-model",
+    "options": {},
+    "reserve": 10
+  },
+  "worker": {
+    "thread": "existing-build-room",
+    "model": "example-build-model",
+    "options": {},
+    "pool": [
+      {"provider": "work-a", "reserve": 15},
+      {"provider": "work-b", "reserve": 5}
+    ]
+  },
+  "helper": null,
+  "goal": "Make report exports faster while preserving row order.",
+  "message": "Compare against the previous timings. Pick one slow case and ask for a regression test.",
+  "policy": {
+    "instructions": "Use sample files only. Ask before modifying shared resources.",
+    "assign": true,
+    "switch": false,
+    "follow_manual": true
+  },
+  "minutes": {"idle": 15, "busy": 4, "small": 2, "blocked": 5, "reset_buffer": 3},
+  "fresh_seconds": 180,
+  "alerts": {"enabled": false, "after_minutes": 15}
+}

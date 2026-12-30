@@ -1,0 +1,7 @@
+interface:
+  display_name: "Thread Monitor"
+  short_description: "Check a T3 worker and coordinate its next task"
+  default_prompt: "Use $thread-monitor to set up a T3 coordinator and preview its first check."
+
+policy:
+  allow_implicit_invocation: true
