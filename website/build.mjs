@@ -23,6 +23,7 @@ function asset(name, data = readFileSync("public/" + name)) {
   return path;
 }
 
+copyFileSync("public/share.png", "dist/share.png");
 let html = read("index.html").replaceAll("mark.svg", asset("mark.svg"));
 let css = read("style.css");
 for (const font of ["geist", "geist-mono"]) {
