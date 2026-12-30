@@ -54,7 +54,11 @@ def validate(cfg):
         "profile",
     )
     c, w, policy = cfg["coordinator"], cfg["worker"], cfg["policy"]
-    fields(c, "thread provider model options reserve", "coordinator")
+    coordinator_fields = "thread provider model options reserve"
+    if isinstance(c, dict) and "weekly_only" in c:
+        coordinator_fields += " weekly_only"
+        require(type(c["weekly_only"]) is bool, "coordinator weekly_only")
+    fields(c, coordinator_fields, "coordinator")
     fields(w, "thread model options pool", "worker")
     fields(policy, "instructions assign switch follow_manual", "policy")
     fields(cfg["alerts"], "enabled after_minutes", "alerts")

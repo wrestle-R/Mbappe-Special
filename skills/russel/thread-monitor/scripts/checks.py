@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import weekly
 from profiles import identifier
 
 
@@ -179,14 +180,80 @@ def classify(data, worker):
     return "done"
 
 
-def capacity(cfg, rows, account, now, waits):
+def weekly_window(row, provider, now, fresh_seconds, proof):
+    # A T3 cache entry locates the account, never authorizes a missing session.
+    limits = row["limits"]
+    window = limits["windows"][0]
+    checked = stamp(limits["checkedAt"])
+    if (
+        row.get("driver") != "codex"
+        or window.get("id") != "primary"
+        or window.get("windowDurationMins") != 10080
+        or checked > now
+    ):
+        raise Wait("Unverified weekly-only account")
+    label = row.get("displayName")
+    key = (provider, label)
+    if key not in proof:
+        try:
+            proof[key] = (now, *weekly.read(provider, label))
+        except (
+            LookupError,
+            TypeError,
+            AttributeError,
+            ValueError,
+            OSError,
+            EOFError,
+            subprocess.SubprocessError,
+        ):
+            raise Wait("Direct weekly-only verification failed") from None
+    observed, percent, reset = proof[key]
+    if now - checked <= fresh_seconds:
+        cached = window["remainingPercent"]
+        if (
+            type(cached) not in (float, int)
+            or not 0 <= cached <= 100
+            or stamp(window["resetsAt"]) != reset
+        ):
+            raise Wait("Conflicting weekly quota")
+        percent = min(percent, cached)
+    return {
+        "checkedAt": utc(observed),
+        "windows": [
+            {"kind": "weekly", "remainingPercent": percent, "resetsAt": utc(reset)}
+        ],
+    }
+
+
+def capacity(cfg, rows, account, now, waits, proof):
     provider = account["provider"]
     found = [r for r in rows if r["id"] == cfg["environment"] + ":" + provider]
     if len(found) != 1 or not found[0].get("limits"):
         raise Wait("Missing account quota")
     limits = found[0]["limits"]
-    checked = stamp(limits["checkedAt"])
     windows = limits["windows"]
+    sole_week = (
+        account is cfg["coordinator"]
+        and account.get("weekly_only", False)
+        and len(windows) == 1
+        and windows[0]["kind"] == "weekly"
+    )
+    buffer = 60 * cfg["minutes"]["reset_buffer"]
+    if sole_week:
+        # Preserve a known reset even if the independent read is unavailable.
+        cached = windows[0]
+        balance = cached["remainingPercent"]
+        reset = stamp(cached["resetsAt"])
+        if (
+            0 <= now - stamp(limits["checkedAt"]) <= cfg["fresh_seconds"]
+            and type(balance) in (int, float)
+            and 0 <= balance <= account["reserve"]
+            and reset > now
+        ):
+            waits[provider] = max(waits.get(provider, 0), reset + buffer)
+        limits = weekly_window(found[0], provider, now, cfg["fresh_seconds"], proof)
+        windows = limits["windows"]
+    checked = stamp(limits["checkedAt"])
     if not 0 <= now - checked <= cfg["fresh_seconds"]:
         raise Wait("Stale or incomplete quota")
     blocked = []
@@ -195,16 +262,19 @@ def capacity(cfg, rows, account, now, waits):
         reset = stamp(w["resetsAt"])
         if type(percent) not in (float, int) or not 0 <= percent <= 100 or reset <= now:
             raise Wait("Invalid or expired quota")
-        if percent <= (account["reserve"] if w["kind"] == "session" else 0):
+        if percent <= (
+            account["reserve"] if sole_week or w["kind"] == "session" else 0
+        ):
             blocked.append(reset)
-    buffer = 60 * cfg["minutes"]["reset_buffer"]
     until = waits.get(provider, 0)
     if now >= until and checked < until - buffer:
         raise Wait("Reading predates the observed reset")
     if blocked:
         waits[provider] = max(waits.get(provider, 0), max(blocked) + buffer)
-    # A missing window forbids a send, but an observed low balance still counts.
-    if any(sum(w["kind"] == k for w in windows) != 1 for k in ("session", "weekly")):
+    # Partial data still imposes a reset buffer when a low balance is known.
+    if not sole_week and any(
+        sum(w["kind"] == k for w in windows) != 1 for k in ("session", "weekly")
+    ):
         raise Wait("Incomplete quota")
     return {
         "provider": provider,
@@ -213,10 +283,15 @@ def capacity(cfg, rows, account, now, waits):
         "windows": [(w["kind"], w["remainingPercent"], w["resetsAt"]) for w in windows],
         "until": waits.get(provider, 0),
         "depleted": bool(blocked),
+        "direct_weekly_only": sole_week,
     }
 
 
-def choose(cfg, state, rows, w, busy, now, failed, coordinator_failure=None):
+def choose(
+    cfg, state, rows, w, busy, now, failed, coordinator_failure=None, proof=None
+):
+    if proof is None:
+        proof = {}
     pool = cfg["worker"]["pool"]
     current = w["providerInstanceId"]
     waits = state.setdefault("waits", {})
@@ -228,7 +303,7 @@ def choose(cfg, state, rows, w, busy, now, failed, coordinator_failure=None):
     for account in accounts:
         provider = account["provider"]
         try:
-            readings[provider] = capacity(cfg, rows, account, now, waits)
+            readings[provider] = capacity(cfg, rows, account, now, waits, proof)
         except Wait as exc:
             errors[provider] = exc
 

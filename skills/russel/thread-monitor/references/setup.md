@@ -38,7 +38,8 @@ t3 usage limits
 
 - Set `cli` to `t3` or the absolute path to the matching executable.
   Check `t3 usage limits --help` for cached subscription limits. Unsupported
-  builds, missing session or weekly windows and stale data block dispatch.
+  builds and unverified quotas block dispatch. Both windows are required
+  unless the coordinator has the explicit exception below.
   The loop rereads the T3 cache on each eligible check. Refresh through the
   trusted provider if T3 stops updating it. There is no login or reset action.
 - Keep `owner` set to `standalone` for new monitors. Set both thread IDs,
@@ -58,9 +59,31 @@ t3 usage limits
   handoff puts work on hold.
 - Choose whole minutes from 1 to 1440 for `busy`, `small`, `idle`, `blocked`,
   `reset_buffer` and alert delay. Choose 30 to 300 for `fresh_seconds`.
-  Alerts use optional `notify-send` with generic text. A continuous data
-  failure triggers one local alert and the next acknowledged check triggers
-  one recovery. Notifications may appear on a shared screen.
+  Optional `notify-send` alerts give a short reason for persistent delays
+  such as stale readings or a quota reset. They omit names, chat text and
+  raw errors. The next acknowledged check triggers one recovery alert.
+  Notifications may appear on a shared screen.
+
+## Weekly-only coordinators
+
+Leave `coordinator.weekly_only` false unless the user explicitly allows
+this for a local Codex coordinator. Set it to true only when the coordinator
+can use a single seven-day window. Its reserve applies to that window.
+Workers always require fresh session and weekly readings.
+
+This option requires the trusted local T3 installation with its
+`userdata/settings.json` under `T3CODE_HOME` (default `~/.t3`). Verify
+that the coordinator entry points to its own account directory and the
+absolute path of `codex` on PATH. The provider must allow usage reads.
+When T3 lists only a primary seven-day window, preview and eligible checks
+verify the account mapping and ask the local Codex app server for
+`account/rateLimits/read`. This reads usage without invoking a model.
+A cached weekly reading alone cannot authorize a check.
+
+Both Codex quota records must agree, permit ordinary usage and explicitly
+show no secondary window. When the cache is fresh, the lower balance wins
+and the reset times must agree. If a session limit returns, the standard
+checks apply. Missing evidence or unsupported versions block the check.
 
 ## Preview and control
 

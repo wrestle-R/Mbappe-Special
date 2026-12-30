@@ -8,7 +8,8 @@
     "provider": "planner",
     "model": "example-planning-model",
     "options": {},
-    "reserve": 10
+    "reserve": 10,
+    "weekly_only": false
   },
   "worker": {
     "thread": "existing-build-room",

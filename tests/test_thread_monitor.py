@@ -101,7 +101,7 @@ class Replay(unittest.TestCase):
                 lambda s: setattr(self, "persisted", deepcopy(s)),
                 lambda: True,
                 lambda: self.now,
-                lambda flag: self.alerts.append(flag) or True,
+                lambda flag, reason: self.alerts.append(flag) or True,
             )
         self.state = json.loads(json.dumps(self.persisted))
 
@@ -309,6 +309,168 @@ class Replay(unittest.TestCase):
         self.tick()
         self.assertFalse(self.sent)
         self.assertTrue(self.state.get("hold"))
+
+    def weekly(self):
+        self.c["weekly_only"] = True
+        self.rows[0].update(driver="codex", displayName="Plan")
+        limits = self.rows[0]["limits"]
+        limits["windows"].pop(0)
+        limits["windows"][0].update(id="primary", windowDurationMins=10080)
+        return limits
+
+    def test_direct_weekly_coordinator_only(self):
+        self.weekly()
+        with patch("weekly.read", return_value=(80, self.now + 7200)) as read:
+            self.tick()
+            read.assert_called_once_with("planner", "Plan")
+            self.assertIn("only a weekly window", self.sent[0])
+            self.reply()
+            self.tick()
+            self.worker = snapshot(self.cfg, self.w, "work-a", "next")
+            self.rows[1]["limits"]["windows"].pop(0)
+            self.tick()
+            self.assertEqual(len(self.sent), 1)
+            self.assertEqual(read.call_count, 2)
+            self.rows[1] = self.quota("work-a")
+            read.side_effect = TimeoutError
+            self.tick()
+            self.assertEqual(len(self.sent), 1)
+            self.assertEqual(
+                self.state["reason"], "Direct weekly-only verification failed"
+            )
+
+    def test_weekly_guards(self):
+        for case in (
+            "disabled",
+            "wrong driver",
+            "extra window",
+            "reserve",
+            "expired",
+            "cached low",
+            "returned session",
+            "duplicate",
+            "future",
+            "missing",
+        ):
+            with (
+                self.subTest(case=case),
+                patch("weekly.read", return_value=(80, self.now + 7200)) as read,
+            ):
+                self.setUp()
+                limits = self.weekly()
+                if case == "disabled":
+                    self.c.pop("weekly_only")
+                elif case == "wrong driver":
+                    self.rows[0]["driver"] = "other"
+                elif case == "extra window":
+                    limits["windows"].append(
+                        {
+                            "kind": "burst",
+                            "remainingPercent": 0,
+                            "resetsAt": m.utc(self.now + 500),
+                        }
+                    )
+                elif case == "reserve":
+                    read.return_value = (10, self.now + 7200)
+                elif case == "expired":
+                    read.return_value = (80, self.now - 1)
+                elif case == "cached low":
+                    limits["windows"][0]["remainingPercent"] = 8
+                elif case == "returned session":
+                    self.rows[0] = self.quota("planner")
+                    self.rows[0]["limits"]["windows"][0]["remainingPercent"] = 0
+                elif case == "duplicate":
+                    self.rows.append(deepcopy(self.rows[0]))
+                elif case == "future":
+                    limits["checkedAt"] = m.utc(self.now + 10)
+                else:
+                    limits["windows"].clear()
+                self.tick()
+                self.assertFalse(self.sent)
+                if case in ("reserve", "cached low"):
+                    self.assertEqual(self.state["next"], self.now + 7380)
+                if case in (
+                    "disabled",
+                    "wrong driver",
+                    "returned session",
+                    "duplicate",
+                    "future",
+                ):
+                    read.assert_not_called()
+
+    def test_weekly_explicit_response(self):
+        import weekly
+
+        snap = {
+            "limitId": "codex",
+            "primary": {
+                "windowDurationMins": 10080,
+                "usedPercent": 2,
+                "resetsAt": self.now + 500,
+            },
+            "secondary": None,
+            "spendControlReached": False,
+            "individualLimit": None,
+            "rateLimitReachedType": None,
+        }
+        data = {
+            "ordinaryUsageAllowed": True,
+            "rateLimits": snap,
+            "rateLimitsByLimitId": {"codex": snap},
+        }
+        with (
+            patch("weekly.account", return_value=("binary", "folder")),
+            patch("weekly.request", return_value=data) as request,
+        ):
+            self.assertEqual(weekly.read("planner", "Plan"), (98, self.now + 500))
+            for problem in (
+                "missing",
+                "denied",
+                "spent",
+                "secondary",
+                "conflict",
+                "individual",
+                "malformed",
+            ):
+                value = deepcopy(data)
+                record = value["rateLimits"]
+                if problem == "missing":
+                    record.pop("secondary")
+                elif problem == "denied":
+                    value["ordinaryUsageAllowed"] = False
+                elif problem == "spent":
+                    record["spendControlReached"] = True
+                elif problem == "secondary":
+                    record["secondary"] = {
+                        "windowDurationMins": 300,
+                        "usedPercent": 100,
+                    }
+                elif problem == "conflict":
+                    value["rateLimits"] = {}
+                elif problem == "individual":
+                    record["individualLimit"] = {"remainingPercent": 0}
+                else:
+                    record["primary"]["usedPercent"] = True
+                request.return_value = value
+                with self.assertRaises((KeyError, ValueError)):
+                    weekly.read("planner", "Plan")
+
+    def test_private_reason_and_recovery(self):
+        with patch("monitor.subprocess.run") as send:
+            m.alert(False, "Incomplete quota")
+            m.alert(False, "private details")
+            m.alert(True, "private details")
+        messages = [c.args[0][-1] for c in send.call_args_list]
+        self.assertIn("Incomplete quota", messages[0])
+        self.assertNotIn("private details", str(messages))
+        self.assertEqual(messages[2], "Checks resumed")
+        self.cfg["alerts"].update(enabled=True, after_minutes=1)
+        self.rows[0]["limits"]["windows"][0]["remainingPercent"] = 0
+        self.tick()
+        self.assertEqual(self.state["next"], self.now + 60)
+        self.now += 60
+        self.tick()
+        self.assertEqual(self.alerts, [False])
 
     def test_earliest_reset_and_persistent_buffer(self):
         self.cfg["policy"]["switch"] = True

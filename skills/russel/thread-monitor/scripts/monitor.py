@@ -31,14 +31,46 @@ def write(path, obj):
         os.close(fd)
 
 
-def alert(recovered):
+def delay_reason(reason):
+    # Never display provider output, user text, paths or account names.
+    if reason in {
+        "Missing account quota",
+        "Stale or incomplete quota",
+        "Invalid or expired quota",
+        "Incomplete quota",
+        "Direct weekly-only verification failed",
+        "Conflicting weekly quota",
+        "Unverified weekly-only account",
+        "Reading predates the observed reset",
+        "Coordinator at reserve",
+        "Worker at reserve or within buffer",
+        "Waiting for first available account",
+        "Waiting for verified exhaustion or reset",
+        "Alternatives busy or unverified",
+        "Evidence about to expire",
+        "Changed during preflight",
+        "Thread identity, mode or selection changed",
+        "Changed or inconsistent configuration",
+        "Thread changed during check",
+        "Coordinator, deadline or local controls changed",
+        "Incomplete T3 response",
+        "T3 request unavailable or unreadable",
+        "Unrelated error",
+    }:
+        return reason
+    return "Could not verify the next check"
+
+
+def alert(recovered, reason):
     try:
         subprocess.run(
             [
                 "notify-send",
                 "--hint=boolean:transient:true",
                 "Thread monitor",
-                "Checks resumed" if recovered else "Checks delayed",
+                "Checks resumed"
+                if recovered
+                else f"Checks delayed. {delay_reason(reason)}. Retrying automatically.",
             ],
             check=True,
             capture_output=True,
@@ -56,10 +88,10 @@ def update(state, cfg, now, reason, kind, until=None):
     )
     if kind == "hold":
         state["hold"] = True
-    if kind != "blocked":
+    if kind not in ("blocked", "reset"):
         state.pop("since", None)
     if cfg["alerts"]["enabled"]:
-        if kind == "blocked" and not state.get("alert"):
+        if kind in ("blocked", "reset") and not state.get("alert"):
             due = state.setdefault("since", now) + cfg["alerts"]["after_minutes"] * 60
             if now < due:
                 state["next"] = min(state["next"], due)
@@ -76,7 +108,10 @@ def digest(value):
 
 
 def prompt(cfg, marker, w, kind, quotas, deadline):
-    _c, source, target = quotas
+    coordinator, source, target = quotas
+    quota_rule = "Require fresh session and weekly readings for both roles."
+    if coordinator["direct_weekly_only"]:
+        quota_rule = "Codex directly confirmed only a weekly window for the coordinator. Apply its reserve to that window. Honor any reported session limit. Workers always need both windows."
     run = w["latestRunId"]
     key = digest([cfg["environment"], w["threadId"], run])
     action = "STATUS ONLY. No assignment, change or worker message."
@@ -103,7 +138,7 @@ Focus: {cfg["message"]}
 Worker constraints to relay: {cfg["policy"]["instructions"]}
 Optional worker helper for isolated tests or discovery only: {json.dumps(cfg["helper"])}. Do not delegate here.
 {action}
-Mandatory guards override the brief. Only a switch explicitly described above is authorized. Before any change or send, re-read both threads and worker configuration, project peers and usage limits. Require the exact observed run, source (or your verified switch), project, environment, worker model {cfg["worker"]["model"]} and options {json.dumps(cfg["worker"]["options"])}. Verify the coordinator still uses provider {cfg["coordinator"]["provider"]}, model {cfg["coordinator"]["model"]} and options {json.dumps(cfg["coordinator"]["options"])}. Require unchanged reset windows and fresh readings within {cfg["fresh_seconds"]} seconds with available accounts above session reserves and positive other windows. Evidence [coordinator, source, target] with [kind, remaining %, reset] windows: {json.dumps(quotas)}
+Mandatory guards override the brief. Only a switch explicitly described above is authorized. Before any change or send, re-read both threads and worker configuration, project peers and usage limits. Require the exact observed run, source (or your verified switch), project, environment, worker model {cfg["worker"]["model"]} and options {json.dumps(cfg["worker"]["options"])}. Verify the coordinator still uses provider {cfg["coordinator"]["provider"]}, model {cfg["coordinator"]["model"]} and options {json.dumps(cfg["coordinator"]["options"])}. Require unchanged reset windows and fresh readings within {cfg["fresh_seconds"]} seconds with available accounts above session reserves and positive other windows. {quota_rule} Evidence [coordinator, source, target] with [kind, remaining %, reset] windows: {json.dumps(quotas)}
 Stop on expired deadline, unverified data, conflicts, active or queued worker work, shared busy accounts, prior assignment, pending input, approval, manual stop or snooze. Never switch the coordinator, change authentication, spend resets, infer permission or create another worker. Ask the user only for a genuine decision. Give a short progress report. End with [small] for a short check, [idle] for normal cadence, or [hold] for completion, cancellation, ambiguity or a human decision."""
 
 
@@ -135,7 +170,7 @@ def receipt(state, coord, cfg):
     raise Wait("Coordinator replied", "receipt", state["sent"] + 60 * delay)
 
 
-def plan(cfg, state, clock):
+def plan(cfg, state, clock, proof=None):
     worker, coord, busy = observe(cfg)
     coordinator_kind = classify(coord, False)
     receipt(state, coord, cfg)
@@ -158,7 +193,7 @@ def plan(cfg, state, clock):
         raise Wait("Already reviewed this worker run", "idle")
     rows = call(cfg, "usage", "limits")["accounts"]
     failure = coord["thread"]["latestRunId"] if coordinator_kind == "quota" else None
-    quotas = choose(cfg, state, rows, w, busy, clock(), kind == "quota", failure)
+    quotas = choose(cfg, state, rows, w, busy, clock(), kind == "quota", failure, proof)
     return worker, coord, kind, quotas
 
 
@@ -180,8 +215,10 @@ def expiry(cfg, quotas, now):
 
 def tick(cfg, state, save, allowed, clock=time.time, notify=alert):
     try:
-        a = plan(cfg, state, clock)
-        b = plan(cfg, state, clock)
+        # Only reuse direct evidence within this check, never across ticks.
+        proof = {}
+        a = plan(cfg, state, clock, proof)
+        b = plan(cfg, state, clock, proof)
         if a != b:
             raise Wait("Changed during preflight")
         worker, coord, kind, quotas = b
@@ -224,7 +261,7 @@ def tick(cfg, state, save, allowed, clock=time.time, notify=alert):
     # Journal before external effects, including local notifications.
     save(state)
     if notice is not None and allowed():
-        delivered = notify(notice)
+        delivered = notify(notice, state["reason"])
         if not delivered and not notice:
             state.pop("alert", None)
             save(state)

@@ -20,7 +20,9 @@ keep 15% in reserve, and ask for one measured improvement at a time.”
 2. Agree on the goal, message, stopping rule, permissions, ordered accounts,
    reserves, optional helper and whether the coordinator may switch the worker.
    Offer status only or one tailored next step. Confirm check intervals and
-   local alerts. Ask only for missing decisions.
+   local alerts. Require both quota windows by default. Only enable the
+   [weekly-only exception](references/setup.md#weekly-only-coordinators)
+   for an approved Codex coordinator. Ask only for missing decisions.
 3. Follow the [setup guide](references/setup.md) to create a private profile
    from the [example](assets/profile.json). Validate and preview. Report the
    destination, proposed behavior, remaining limits and any blockers without
