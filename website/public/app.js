@@ -22,7 +22,7 @@ const escapeText = (text) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const external = (url, label) =>
-  `<a href="${url}" target="_blank" rel="noopener">${label} ${icon("arrow-up-right", 16)}</a>`;
+  `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 const tool = (s) => s.category === "Agent Tools";
 const setup = (s) =>
   external(toolsRepo + "/tree/main/" + s.title, "Set up " + s.title);

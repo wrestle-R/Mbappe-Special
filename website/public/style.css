@@ -765,14 +765,13 @@ h3 {
 }
 .needs a:hover,
 .setups a:hover,
-.references a:hover,
+.credits a:hover,
 .references button:hover,
 #threshold:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .needs a {
-  gap: 3px;
   font-weight: 500;
 }
 .short-label,
