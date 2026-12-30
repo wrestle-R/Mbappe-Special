@@ -2,6 +2,14 @@
 
 ## Russel’s skills
 
+### [varte](skills/russel/varte/SKILL.md)
+
+Finds saved `.env` files and variable names without showing their values. [Set up Varte](https://github.com/wrestle-R/Agent-Tools/tree/main/Varte).
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill varte
+```
+
 ### [limits](skills/russel/limits/SKILL.md)
 
 Shows how much usage each T3 Code account has left and when it resets. Runs on request. Requires the [Limits MCP server or CLI](https://github.com/wrestle-R/Agent-Tools/tree/main/Limits).
