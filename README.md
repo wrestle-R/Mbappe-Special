@@ -238,14 +238,6 @@ Splits a spec into complete pieces of work with clear blockers.
 npx skills add wrestle-R/Mbappe-Special --skill to-tickets
 ```
 
-### [setup-matt-pocock-skills](skills/mattpocock/setup-matt-pocock-skills/SKILL.md)
-
-Configures the project tracker used by the spec and ticket skills.
-
-```sh
-npx skills add wrestle-R/Mbappe-Special --skill setup-matt-pocock-skills
-```
-
 ### [diagnosing-bugs](skills/mattpocock/diagnosing-bugs/SKILL.md)
 
 Reproduces the reported bug, tests the cause and verifies the fix.

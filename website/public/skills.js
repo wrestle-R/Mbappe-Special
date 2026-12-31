@@ -334,17 +334,6 @@ add(
   "mattpocock",
 );
 add(
-  "setup-matt-pocock-skills",
-  "Set Up Matt Pocock Skills",
-  "Workflow",
-  "settings-2",
-  "Configure project tracking",
-  "Configure where the planning skills save specs and tickets.",
-  "Keep the spec and tickets in this repo. We don’t use an external tracker.",
-  "I configured local Markdown files for specs and tickets. The planning skills can now use that choice without asking each time.",
-  "mattpocock",
-);
-add(
   "diagnosing-bugs",
   "Diagnosing Bugs",
   "Testing",

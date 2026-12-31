@@ -10,7 +10,7 @@ const { skills, authors, shapes } = runInNewContext(
     load("public/icons.js") +
     "\n;({skills, authors, shapes})",
 );
-test("every skill in the project has one listing under the correct author", () => {
+test("every user-facing skill in the project has one listing under the correct author", () => {
   const root = new URL("../skills/", import.meta.url);
   const paths = readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -23,7 +23,9 @@ test("every skill in the project has one listing under the correct author", () =
     );
   assert.deepEqual(
     Array.from(skills, (s) => s.author + "/" + s.id).sort(),
-    paths.sort(),
+    paths
+      .filter((path) => path !== "mattpocock/setup-matt-pocock-skills")
+      .sort(),
   );
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
 });
