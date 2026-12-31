@@ -42,7 +42,10 @@ function asset(name, data = readFileSync("public/" + name)) {
 }
 
 copyFileSync("public/share.png", "dist/share.png");
-let html = read("index.html").replaceAll("mark.svg", asset("mark.svg"));
+copyFileSync("public/favicon.ico", "dist/favicon.ico");
+let html = read("index.html")
+  .replaceAll("mbappe.png", asset("mbappe.png"))
+  .replaceAll("favicon.ico", asset("favicon.ico"));
 let css = read("style.css");
 for (const font of ["geist", "geist-mono"]) {
   const name = "fonts/" + font + ".woff2";

@@ -160,8 +160,8 @@ summary,
   justify-content: space-between;
   gap: 20px;
 }
-.light .brand img {
-  filter: invert(1);
+.brand img {
+  height: auto;
 }
 .brand {
   font-size: 19px;
