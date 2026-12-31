@@ -122,6 +122,14 @@ A chosen Gemini model reviews the UI with annotated screenshots, then the implem
 npx skills add wrestle-R/Mbappe-Special --skill gemini-call
 ```
 
+### [clean-up](skills/russel/clean-up/SKILL.md)
+
+Finds removable caches and build files and previews how much space you could reclaim.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill clean-up
+```
+
 ## pstack
 
 ### [unslop](skills/pstack/unslop/SKILL.md)
