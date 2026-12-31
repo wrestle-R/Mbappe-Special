@@ -20,7 +20,7 @@ npx skills add wrestle-R/Mbappe-Special --skill limits
 
 ### [keyring](skills/russel/keyring/SKILL.md)
 
-Opens the personal access token dashboard and verifies which account a token belongs to. Requires the Keyring MCP server or CLI.
+Finds saved credentials and reuses them for approved operations. Requires the [Keyring MCP server or CLI](https://github.com/wrestle-R/Agent-Tools/tree/main/Keyring).
 
 ```sh
 npx skills add wrestle-R/Mbappe-Special --skill keyring

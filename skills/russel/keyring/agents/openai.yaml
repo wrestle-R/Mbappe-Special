@@ -1,7 +1,7 @@
 interface:
   display_name: "Keyring"
-  short_description: "Manage personal access tokens by account and type"
-  default_prompt: "Use $keyring to open my personal access token dashboard."
+  short_description: "Reuse saved keys for authorized operations without re-entry"
+  default_prompt: "Use $keyring to find the matching saved credential and check available operations before requesting any new secret."
 
 policy:
   allow_implicit_invocation: true
