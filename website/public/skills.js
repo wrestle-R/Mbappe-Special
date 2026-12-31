@@ -90,6 +90,16 @@ add(
   "On a 360px screen, the coupon field pushed Apply off the edge. I moved the button below the field on narrow screens and checked both themes again.",
 );
 add(
+  "widget",
+  "Widget",
+  "Design",
+  "layout-grid",
+  "Build resizable home screen widgets",
+  "Fit the most useful information and actions into each widget size.",
+  "My reading widget looks fine at 2×2. Can you fix the other sizes and let me log a page from the home screen?",
+  "At 1×1 you get the page count and a tap to log. Wider layouts add the book title. Taller ones show your weekly progress. I checked that logging updates both copies with the app closed.",
+);
+add(
   "russelore",
   "Russelore",
   "Writing",

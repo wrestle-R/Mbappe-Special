@@ -66,6 +66,14 @@ A project workflow and checks for a consistent UI that holds up on screen.
 npx skills add wrestle-R/Mbappe-Special --skill eyes-of-render
 ```
 
+### [widget](skills/russel/widget/SKILL.md)
+
+Builds home screen widgets that adapt as you resize them and work without opening the app.
+
+```sh
+npx skills add wrestle-R/Mbappe-Special --skill widget
+```
+
 ### [proof-of-polish](skills/russel/proof-of-polish/SKILL.md)
 
 Shows what changed with comparable before-and-after evidence and verification. Prepare the report directly or choose a separate author model.

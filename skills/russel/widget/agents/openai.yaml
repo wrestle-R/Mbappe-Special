@@ -1,0 +1,7 @@
+interface:
+  display_name: "Widget"
+  short_description: "Build and test resizable home screen widgets"
+  default_prompt: "Use $widget to fix the spacing and tap actions on my Android widget at every size."
+
+policy:
+  allow_implicit_invocation: true
