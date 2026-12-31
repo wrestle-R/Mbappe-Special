@@ -43,10 +43,13 @@ continuity](references/context-continuity.md).
 2. Check text and icon contrast, accessible action names, drag handles and
    status cues beyond color. Use native insets and controls. Keep charts and grids
    inside their containers during resizing.
-3. Reload the current build. Exercise affected journeys across relevant sizes,
+3. Omit decorative arrows beside text links, including external-link icons (↗)
+   and arrows that appear on hover. Keep underlines and visible keyboard focus.
+   Keep arrows on directional controls such as Back and Next.
+4. Reload the current build. Exercise affected journeys across relevant sizes,
    themes, loading, offline, error and long-text states. Verify native widgets
    on supported devices and service changes against the configured endpoint.
-4. Reuse valid evidence. Rerun affected checks after changes, failures or
+5. Reuse valid evidence. Rerun affected checks after changes, failures or
    uncertainty. Complete the requested review rounds and report gaps.
 
 Keep access details local and real environment files ignored. Follow the
