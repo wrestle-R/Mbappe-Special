@@ -219,7 +219,7 @@ npx skills add wrestle-R/Mbappe-Special --skill principle-make-operations-idempo
 Works through the important decisions in question rounds with recommended answers.
 
 ```sh
-npx skills add wrestle-R/Mbappe-Special --skill grilling
+npx skills add mattpocock/skills --skill grilling
 ```
 
 ### [to-spec](skills/mattpocock/to-spec/SKILL.md)
@@ -227,7 +227,7 @@ npx skills add wrestle-R/Mbappe-Special --skill grilling
 Turns the conversation into a spec of what we agreed to build.
 
 ```sh
-npx skills add wrestle-R/Mbappe-Special --skill to-spec
+npx skills add mattpocock/skills --skill to-spec
 ```
 
 ### [to-tickets](skills/mattpocock/to-tickets/SKILL.md)
@@ -235,7 +235,7 @@ npx skills add wrestle-R/Mbappe-Special --skill to-spec
 Splits a spec into complete pieces of work with clear blockers.
 
 ```sh
-npx skills add wrestle-R/Mbappe-Special --skill to-tickets
+npx skills add mattpocock/skills --skill to-tickets
 ```
 
 ### [diagnosing-bugs](skills/mattpocock/diagnosing-bugs/SKILL.md)
@@ -243,7 +243,7 @@ npx skills add wrestle-R/Mbappe-Special --skill to-tickets
 Reproduces the reported bug, tests the cause and verifies the fix.
 
 ```sh
-npx skills add wrestle-R/Mbappe-Special --skill diagnosing-bugs
+npx skills add mattpocock/skills --skill diagnosing-bugs
 ```
 
 ## Leonxlnx

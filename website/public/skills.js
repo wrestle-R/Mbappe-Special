@@ -6,6 +6,15 @@ const authors = {
   anthropic: "Anthropic",
   leonxlnx: "Leonxlnx",
 };
+
+function installCommand(skill) {
+  const source =
+    skill.author === "mattpocock"
+      ? "mattpocock/skills"
+      : "wrestle-R/Mbappe-Special";
+  return `npx skills add ${source} --skill ${skill.id}`;
+}
+
 const skills = [];
 function add(
   id,

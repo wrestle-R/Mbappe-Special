@@ -4,11 +4,11 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const load = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
-const { skills, authors, shapes } = runInNewContext(
+const { skills, authors, shapes, installCommand } = runInNewContext(
   load("public/skills.js") +
     "\n" +
     load("public/icons.js") +
-    "\n;({skills, authors, shapes})",
+    "\n;({skills, authors, shapes, installCommand})",
 );
 test("every user-facing skill in the project has one listing under the correct author", () => {
   const root = new URL("../skills/", import.meta.url);
@@ -41,5 +41,24 @@ test("each example includes a prompt, a reply and an installable skill", () => {
         const file = "public/tools/" + id + variant + ".webp";
         assert.ok(existsSync(new URL(file, import.meta.url)), file);
       }
+  }
+});
+
+test("only Matt Pocock's skills install from mattpocock/skills", () => {
+  const readme = load("../README.md").split("\n");
+  const bundle = "npx skills add wrestle-R/Mbappe-Special";
+  assert.deepEqual(
+    Array.from(
+      skills.filter((s) => s.author === "mattpocock"),
+      (s) => s.id,
+    ).sort(),
+    ["diagnosing-bugs", "grilling", "to-spec", "to-tickets"],
+  );
+  for (const skill of skills) {
+    const upstream = skill.author === "mattpocock";
+    const base = upstream ? "npx skills add mattpocock/skills" : bundle;
+    const expected = `${base} --skill ${skill.id}`;
+    assert.equal(installCommand(skill), expected);
+    assert.ok(readme.includes(expected), skill.id);
   }
 });

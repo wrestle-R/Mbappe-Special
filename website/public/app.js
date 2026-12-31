@@ -13,8 +13,6 @@ let active = skills[0],
   category = "All skills",
   visible = skills;
 const mobile = matchMedia("(max-width: 760px)");
-const install = (id) =>
-  "npx skills add wrestle-R/Mbappe-Special" + (id ? " --skill " + id : "");
 const escapeText = (text) =>
   text
     .replaceAll("&", "&amp;")
@@ -29,9 +27,14 @@ const setup = (s) =>
 
 for (const target of document.querySelectorAll("[data-icon]"))
   target.innerHTML = icon(target.dataset.icon);
-function command(id) {
-  return `<button class="command" data-copy="${install(id)}" aria-label="Copy install command" title="Copy install command">
-    ${icon("terminal")}<code>${install()}${id ? " <span>--skill " + id + "</span>" : ""}</code><span class="short-label">Copy install command</span><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
+function command(skill) {
+  const text = installCommand(skill);
+  // Keep the repository and skill flag intact when the command wraps.
+  const code = text
+    .replace(/(\S+\/\S+)/, "<span>$1</span>")
+    .replace(/(--skill .+)$/, '<span class="option">$1</span>');
+  return `<button class="command" data-copy="${text}" aria-label="Copy install command" title="Copy install command">
+    ${icon("terminal")}<code>${code}</code><span class="short-label">Copy install command</span><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
 }
 function mount(content) {
   panel.innerHTML =
@@ -140,14 +143,38 @@ $("#theme").onclick = () => {
 $("#all-count").textContent = skills.length;
 $("#tool-count").textContent = tools.length;
 
+function download(skill) {
+  const label = `Download ${skill.title} ZIP from this collection`;
+  return `<a class="download" href="downloads/${skill.id}.zip" download aria-label="${label}" title="${label}">${icon("download", 15)} Download ZIP</a>`;
+}
+
 function howTo() {
-  mount(`<h2 id="dialog-title">Install skills</h2><p>Open a terminal in your project. With Node.js and npm installed, run this command to choose skills and a coding agent.</p>
-    ${command()}
-    <p>For a single skill, open it and copy the install command. Then start a new chat and paste the sample prompt.</p>
-    <h3>Agent Tools</h3>
-    <p>Keyring, Limits and Varte also need their local CLI or MCP server. Set one up before trying its prompt.</p>
-    <div class="setups">${tools.map(setup).join("")}</div>
+  const choices = section === "tools" ? tools : skills;
+  const selected = active || visible[0] || choices[0];
+  const options = choices
+    .map(
+      (s) =>
+        `<option value="${s.id}" ${selected === s ? "selected" : ""}>${s.title}</option>`,
+    )
+    .join("");
+  mount(`<h2 id="dialog-title">Install a skill</h2>
+    <label for="install-skill">Choose a skill</label>
+    <select id="install-skill">${options}</select>
+    <div id="install-options"></div>
     <div class="credits">${external(repo, "Skills on GitHub")}${external(repo + "/blob/main/upstream-sources.json", "Credits")}</div>`);
+  const picker = $("#install-skill");
+  const update = () => {
+    const skill = choices.find((s) => s.id === picker.value);
+    $("#install-options").innerHTML = `
+      <p>Run this command in your project’s terminal with Node.js and npm installed. Choose your coding agent when prompted.</p>
+      ${command(skill)}
+      ${tool(skill) ? `<p>${setup(skill)}.</p>` : ""}
+      <div class="install-title"><h3>Manual install</h3>${download(skill)}</div>
+      <p>${skill.author === "mattpocock" ? "The command installs Matt Pocock’s original. The ZIP includes this collection’s changes. " : ""}Extract the <code>${skill.id}</code> folder into your agent’s skills directory.</p>
+      <p>Start a new chat and type <code>$${skill.id}</code> to use the skill.</p>`;
+  };
+  picker.onchange = update;
+  update();
 }
 $("#install").onclick = howTo;
 $(".skip").onclick = (event) => {
@@ -411,7 +438,7 @@ function display() {
     <h1 tabindex="-1">${s.title}</h1>
     <p>${s.description}</p>${fileArt(s)}
   </div>
-  <div class="quick-install">${command(s.id)}
+  <div class="quick-install">${command(s)}
     ${tool(s) ? `<div class="needs">${setup(s)}<span>Requires the CLI or MCP server</span></div>` : ""}
   </div>
   <div class="switcher">
