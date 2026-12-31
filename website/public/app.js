@@ -3,16 +3,17 @@ const repo = "https://github.com/wrestle-R/Mbappe-Special";
 const toolsRepo = "https://github.com/wrestle-R/Agent-Tools";
 
 const query = $("#query"),
-  dialog = $("dialog"),
+  dialog = $("#guide"),
+  reducedMotion = matchMedia("(prefers-reduced-motion: reduce)"),
   panel = $("#panel"),
   results = $("#results"),
-  detail = $("#detail");
+  detail = document.createElement("section");
+detail.id = "detail";
 const tools = skills.filter((s) => s.category === "Agent Tools");
-let active = skills[0],
+let active,
   section = "skills",
   category = "All skills",
   visible = skills;
-const mobile = matchMedia("(max-width: 760px)");
 const escapeText = (text) =>
   text
     .replaceAll("&", "&amp;")
@@ -23,7 +24,10 @@ const external = (url, label) =>
   `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 const tool = (s) => s.category === "Agent Tools";
 const setup = (s) =>
-  external(toolsRepo + "/tree/main/" + s.title, "Set up " + s.title);
+  external(
+    toolsRepo + "/tree/main/" + s.title,
+    `Set up the ${s.title} CLI or MCP server`,
+  );
 
 for (const target of document.querySelectorAll("[data-icon]"))
   target.innerHTML = icon(target.dataset.icon);
@@ -34,7 +38,7 @@ function command(skill) {
     .replace(/(\S+\/\S+)/, "<span>$1</span>")
     .replace(/(--skill .+)$/, '<span class="option">$1</span>');
   return `<button class="command" data-copy="${text}" aria-label="Copy install command" title="Copy install command">
-    ${icon("terminal")}<code>${code}</code><span class="short-label">Copy install command</span><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
+    ${icon("terminal")}<code>${code}</code><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
 }
 function mount(content) {
   panel.innerHTML =
@@ -55,7 +59,11 @@ async function copy(button) {
     await navigator.clipboard.writeText(button.dataset.copy);
     feedback.innerHTML =
       icon("check", 16) +
-      (link ? "Copied" : feedback === button ? "" : "<span>Copied</span>");
+      (link
+        ? "Copied"
+        : button.matches(".command")
+          ? "<span>Copied</span>"
+          : "");
     const toast = document.createElement("span");
     toast.className = "toast";
     toast.setAttribute("role", "status");
@@ -116,6 +124,12 @@ function demo(id) {
   return "";
 }
 
+function syncThemeButton(button) {
+  button.innerHTML = icon(light ? "moon" : "sun", 18);
+  button.title = light ? "Use dark theme" : "Use light theme";
+  button.setAttribute("aria-label", button.title);
+}
+
 const colorMode = (light) => {
   document.documentElement.classList.toggle("light", light);
   $('meta[name="theme-color"]').content = getComputedStyle(
@@ -123,23 +137,22 @@ const colorMode = (light) => {
   )
     .getPropertyValue("--bg")
     .trim();
-  if (!detail.hidden && $("#dashboard") && !$("#dashboard").hidden)
-    updatePreview();
-  $("#theme").innerHTML = icon(light ? "moon" : "sun", 18);
-  $("#theme").setAttribute(
-    "aria-label",
-    light ? "Use dark theme" : "Use light theme",
-  );
+  if (active && $("#dashboard") && !$("#dashboard").hidden) updatePreview();
+  syncThemeButton($("#theme"));
+  $("#sun").title = light ? "Switch to sunset" : "Switch to sunrise";
+  $("#sun").setAttribute("aria-label", $("#sun").title);
 };
 let light = document.documentElement.classList.contains("light");
 colorMode(light);
-$("#theme").onclick = () => {
+function switchTheme() {
   light = !light;
   colorMode(light);
   try {
     localStorage.setItem("theme", light ? "light" : "dark");
   } catch {}
-};
+}
+
+$("#sun").onclick = $("#theme").onclick = switchTheme;
 $("#all-count").textContent = skills.length;
 $("#tool-count").textContent = tools.length;
 
@@ -177,19 +190,84 @@ function howTo() {
   update();
 }
 $("#install").onclick = howTo;
+$("#tool-setup").onclick = () =>
+  mount(`<h2 id="dialog-title">Set up Agent Tools</h2>
+  <p>Choose a tool and follow its setup instructions to connect the CLI or MCP server to T3 Code.</p>
+  <div class="tool-links">${tools.map((s) => external(toolsRepo + "/tree/main/" + s.title, `<strong>${s.title}</strong><span>${s.summary}</span>`)).join("")}</div>
+  <p>Then install the matching skill so you can use the tool in a chat.</p>`);
 $(".skip").onclick = (event) => {
   event.preventDefault();
-  detail.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  query.focus({ preventScroll: true });
+  $(".finder").scrollIntoView();
 };
 const categories = ["All skills", ...new Set(skills.map((s) => s.category))];
 const filter = $("#category");
-const isDetail = () => location.hash === "#" + section + "/" + active?.id;
-filter.innerHTML = categories.map((c) => `<option>${c}</option>`).join("");
+filter.innerHTML = categories
+  .map(
+    (c) =>
+      `<option value="${c}">${c === "All skills" ? "All categories" : c}</option>`,
+  )
+  .join("");
+
+// Use the rendered catalog boundary, including its top margin and border.
+function directoryTop() {
+  return (
+    window.scrollY +
+    $(".hero").getBoundingClientRect().bottom -
+    $("header").offsetHeight
+  );
+}
+
+function listTop() {
+  return Math.max(
+    $("header").offsetHeight,
+    $(".finder").getBoundingClientRect().bottom,
+  );
+}
+
+function setView(view) {
+  results.dataset.view = view;
+  for (const button of document.querySelectorAll("button[data-view]"))
+    button.setAttribute("aria-pressed", button.dataset.view === view);
+}
+setView("list");
+try {
+  if (localStorage.getItem("view") === "grid") setView("grid");
+} catch {}
+$(".views").onclick = (e) => {
+  const view = e.target.closest("button")?.dataset.view;
+  if (!view || results.dataset.view === view) return;
+  const top = listTop();
+  const anchor = [...results.querySelectorAll(".entry")].find(
+    (el) => el.getBoundingClientRect().bottom > top,
+  );
+  const before = anchor?.getBoundingClientRect().top;
+  const preserve = window.scrollY > directoryTop();
+  setView(view);
+  if (active && detailInView) revealDetail(false);
+  else if (anchor && preserve)
+    window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  if (e.detail && !reducedMotion.matches) {
+    results.animate(
+      [
+        { opacity: 0.6, transform: "translateY(6px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      {
+        duration: 200,
+        easing: getComputedStyle(results).getPropertyValue("--ease-out"),
+      },
+    );
+  }
+  try {
+    localStorage.setItem("view", view);
+  } catch {}
+};
 
 function filteredSkills() {
   const words = query.value
     .trim()
+    .replace(/^\$/, "")
     .toLowerCase()
     .split(/[\s-]+/);
   return skills.filter((s) => {
@@ -209,26 +287,11 @@ function filteredSkills() {
   });
 }
 
-function layout() {
-  const reading = mobile.matches && isDetail();
-  document.body.classList.toggle("reading", !!reading);
-  detail.hidden = mobile.matches && !reading;
-  $("#index").hidden = !!reading;
-  $(".skip").hidden = mobile.matches;
-  document.title =
-    !detail.hidden && active
-      ? active.title + " · The Mbappe Special"
-      : "The Mbappe Special · " +
-        (section === "tools" ? "Agent Tools" : "Skills");
-}
-
-function render(preferredId) {
-  visible = filteredSkills();
-  active = visible.find((s) => s.id === preferredId) || visible[0];
+function render(entering = false) {
+  results.classList.toggle("entering", entering);
   const narrowed =
     (section === "skills" && category !== "All skills") || !!query.value.trim();
   $(".result-line").hidden = !narrowed;
-  const label = section === "tools" ? "tools" : category.toLowerCase();
   $("#result-count").textContent =
     (category !== "All skills" && section === "skills"
       ? category + " · "
@@ -236,117 +299,188 @@ function render(preferredId) {
     visible.length +
     (visible.length === 1 ? " match" : " matches");
   $(".filter").classList.toggle("applied", category !== "All skills");
-  query.placeholder =
-    section === "tools"
-      ? "Search tools"
-      : category === "All skills"
-        ? "Search skills"
-        : "Search " + label;
-  query.setAttribute("aria-label", query.placeholder);
+  $("#category-label").textContent = filter.selectedOptions[0].text;
   results.innerHTML =
     visible
       .map(
-        (s) =>
-          `<a class="entry" href="#${section}/${s.id}" data-id="${s.id}" aria-current="${s === active}">
-    <span class="glyph">${icon(s.symbol, 19)}</span><span><b>${s.title}</b><small>${s.summary}</small></span>${icon("chevron-right", 16)}</a>`,
+        (s, index) =>
+          `<article class="entry" style="--order:${Math.min(index, 5)}">
+      <a href="#${section}/${s.id}" data-id="${s.id}" aria-expanded="false">
+        <h2>${s.title}</h2>
+        <p class="summary">${s.summary}</p><p class="description">${s.description}</p>
+        <span class="category" data-category="${s.category}">${s.category}</span>
+      </a>
+      <button class="quick-copy" data-copy="${installCommand(s)}" data-hint="Copy install command" aria-label="Copy install command for ${s.title}">${icon("copy", 17)}</button>
+    </article>`,
       )
-      .join("") || '<p class="empty">No matches. Try another name or task.</p>';
-  results.scrollTop = 0;
-  layout();
-  display();
+      .join("") ||
+    '<div class="empty"><h2>No results</h2><p>Try a different skill, task or author.</p></div>';
 }
 
-function keepVisible() {
-  if (mobile.matches) return;
-  const item = results.querySelector("[aria-current=true]");
-  if (!item) return;
-  const rect = item.getBoundingClientRect(),
-    box = results.getBoundingClientRect();
-  if (rect.bottom > box.bottom)
-    results.scrollTop += rect.bottom - box.bottom + 4;
-  if (rect.top < box.top) results.scrollTop += rect.top - box.top - 4;
-}
-
-// Keep the search private to the current history entry. Shared URLs need only the skill ID.
 history.scrollRestoration = "manual";
 function savePosition(returnTo) {
-  const state = {
-    ...history.state,
-    term: query.value,
-    category,
-    scroll: window.scrollY,
-    list: results.scrollTop,
-    returnTo,
-  };
-  history.replaceState(state, "");
-}
-function select(id) {
-  const next = visible.find((s) => s.id === id);
-  if (!next) return;
-  const url = "#" + section + "/" + id;
-  if (location.hash !== url) {
-    const fromList = mobile.matches && !isDetail();
-    savePosition(id);
-    const state = {
+  history.replaceState(
+    {
+      ...history.state,
       term: query.value,
       category,
-      scroll: 0,
-      list: results.scrollTop,
-      fromList: fromList || history.state?.fromList,
-    };
-    if (mobile.matches && !fromList) history.replaceState(state, "", url);
-    else history.pushState(state, "", url);
-  }
-  active = next;
-  for (const entry of results.children)
-    entry.setAttribute("aria-current", entry.dataset.id === id);
-  layout();
-  display();
-  keepVisible();
-  window.scrollTo(0, 0);
-  if (mobile.matches) $("h1").focus({ preventScroll: true });
+      scroll: window.scrollY,
+      returnTo,
+    },
+    "",
+  );
 }
+function select(id) {
+  if (!visible.some((s) => s.id === id)) return;
+  if (!active) savePosition(id);
+  const state = {
+    term: query.value,
+    category,
+    fromList: !active || history.state?.fromList,
+  };
+  const url = "#" + section + "/" + id;
+  if (active) history.replaceState(state, "", url);
+  else history.pushState(state, "", url);
+  expand(id, true);
+}
+
+function collapse() {
+  const open = results.querySelector("[aria-expanded=true][data-id]");
+  open?.setAttribute("aria-expanded", "false");
+  open?.removeAttribute("aria-controls");
+  detail.remove();
+  detail.replaceChildren();
+  active = null;
+  document.title = $("#headline").textContent + " · The Mbappe Special";
+}
+
+function expand(id, interactive = false) {
+  const trigger = results.querySelector(`[data-id="${id}"]`);
+  const entry = trigger.closest(".entry");
+  const pager = detail.querySelector("[data-step]:focus")?.dataset.step;
+  if (active) collapse();
+  active = visible.find((s) => s.id === id);
+  document.title = active.title + " · The Mbappe Special";
+  trigger.setAttribute("aria-expanded", "true");
+  trigger.setAttribute("aria-controls", detail.id);
+  detail.setAttribute("aria-label", active.title + " details");
+  entry.after(detail);
+  display();
+  const focus = pager && detail.querySelector(`[data-step="${pager}"]`);
+  if (interactive) (focus || trigger).focus({ preventScroll: true });
+
+  revealDetail(interactive, !interactive || !!pager);
+}
+
+// Follow a visible example when a phone rotates or the grid changes columns.
+let detailInView = false;
+let viewportWidth = innerWidth;
+new IntersectionObserver(([entry]) => {
+  detailInView = entry.isIntersecting;
+}).observe(detail);
+window.addEventListener("resize", () => {
+  if (viewportWidth === innerWidth) return;
+  viewportWidth = innerWidth;
+  if (active && detailInView) revealDetail(false);
+});
+
+function revealDetail(interactive, alignTop = false) {
+  const entry = detail.previousElementSibling;
+  const finder = $(".finder");
+  const top =
+    $("header").offsetHeight +
+    (getComputedStyle(finder).position === "sticky" ? finder.offsetHeight : 0);
+  const offset = entry.getBoundingClientRect().top - top;
+  const margin = 24;
+  const clipped = detail.getBoundingClientRect().bottom + margin - innerHeight;
+  const dy = alignTop ? offset : Math.min(offset, Math.max(0, clipped));
+  if (dy)
+    window.scrollBy({
+      top: dy,
+      behavior:
+        interactive && !reducedMotion.matches && dy > 0 && dy < innerHeight
+          ? "smooth"
+          : "instant",
+    });
+}
+
 function route() {
   const [scope, id] = location.hash.slice(1).split("/");
   const state = history.state || {};
-  section = scope === "tools" ? "tools" : "skills";
-  category =
-    section === "tools" ? "Agent Tools" : state.category || "All skills";
+  const isTools = scope === "tools";
+  const switching = isTools !== (section === "tools");
+  section = isTools ? "tools" : "skills";
+  category = isTools ? "Agent Tools" : state.category || "All skills";
   filter.value = category;
   query.value = state.term || "";
-  $(".filter").hidden = section === "tools";
-  $("#back-label").textContent = section === "tools" ? "Agent Tools" : "Skills";
-  $(".github").href = section === "tools" ? toolsRepo : repo;
+  query.placeholder = isTools ? "Search tools" : "Search skills";
+  query.setAttribute("aria-label", query.placeholder);
+  $(".filter").hidden = isTools;
+  $("#headline").textContent = isTools ? "Agent Tools" : "Agent Skills";
+  $("#subtitle").textContent = isTools
+    ? "Local tools for T3 Code, with dashboards and example chats."
+    : `${skills.length} open-source skills for coding agents. Pick one to try.`;
+  $("#tool-setup").hidden = !isTools;
+  $(".github").href = isTools ? toolsRepo : repo;
   for (const link of document.querySelectorAll("[data-section]")) {
     if (link.dataset.section === section)
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  render(id);
-  results.scrollTop = state.list || 0;
-  if (!state.list) keepVisible();
-  if (mobile.matches && !isDetail() && state.returnTo) {
-    const previous = [...results.children].find(
-      (row) => row.dataset.id === state.returnTo,
-    );
+
+  if (dialog.open) dialog.close();
+  if (!id && active && state.returnTo && !switching) {
+    closeDetail(state.returnTo === active.id ? state.scroll : undefined);
+    return;
+  }
+  collapse();
+  visible = filteredSkills();
+  render(!state.returnTo && !id);
+  if (visible.some((s) => s.id === id)) {
+    expand(id);
+    return;
+  }
+  if (state.returnTo) {
+    const previous = results.querySelector(`[data-id="${state.returnTo}"]`);
     previous?.focus({ preventScroll: true });
+  }
+  if (switching && !reducedMotion.matches && !state.returnTo) {
+    $("#headline").animate(
+      [
+        { opacity: 0.25, transform: "translateY(6px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      {
+        duration: 200,
+        easing: getComputedStyle(results).getPropertyValue("--ease-out"),
+      },
+    );
   }
   window.scrollTo(0, state.scroll || 0);
 }
+function closeDetail(scroll) {
+  const entry = detail.previousElementSibling;
+  collapse();
+  entry.querySelector("[data-id]").focus({ preventScroll: true });
+  if (scroll !== undefined) window.scrollTo(0, scroll);
+  const rect = entry.getBoundingClientRect();
+  if (rect.top < listTop() - 1 || rect.bottom > innerHeight + 1)
+    entry.scrollIntoView({ block: "center" });
+}
+
 function backToList() {
   if (history.state?.fromList) history.back();
   else {
-    history.replaceState(null, "", "#" + section);
-    route();
+    history.replaceState({ term: query.value, category }, "", "#" + section);
+    closeDetail();
   }
 }
-$("#back").onclick = backToList;
 function search() {
+  collapse();
+  visible = filteredSkills();
+  history.replaceState({ term: query.value, category }, "", "#" + section);
   render();
-  const url =
-    "#" + section + (!mobile.matches && active ? "/" + active.id : "");
-  history.replaceState({ term: query.value, category }, "", url);
-  window.scrollTo(0, 0);
+  if (window.scrollY > directoryTop()) $(".finder").scrollIntoView();
 }
 query.oninput = search;
 filter.onchange = () => {
@@ -359,38 +493,6 @@ $("#clear").onclick = () => {
   search();
   query.focus({ preventScroll: true });
 };
-mobile.onchange = () => {
-  const wasHidden = detail.hidden;
-  layout();
-  if (wasHidden && !detail.hidden) display();
-  keepVisible();
-  if (wasHidden !== detail.hidden) window.scrollTo(0, 0);
-};
-
-// A small exploded view of the site mark. The top plate carries the current skill.
-function fileArt(s) {
-  const plate = `<path d="M9 40 94 2Q100 -1 106 2L191 40Q200 44 191 48L106 86Q100 89 94 86L9 48Q0 44 9 40Z"/>`;
-  return `<svg class="blueprint" viewBox="0 0 200 150" aria-hidden="true">
-    <defs>
-      <linearGradient id="edge" x2="1" y2="0">
-        <stop stop-color="#aaaaaa"/><stop offset=".12" stop-color="#656565"/><stop offset=".46" stop-color="#959595"/><stop offset=".49" stop-color="#e8e8e8"/><stop offset=".53" stop-color="#525252"/><stop offset=".96" stop-color="#373737"/><stop offset="1" stop-color="#898989"/>
-      </linearGradient>
-      <linearGradient id="face" x2=".4" y2="1">
-        <stop stop-color="#fff"/><stop offset=".47" stop-color="#eeeeee"/><stop offset="1" stop-color="#bcbcbc"/>
-      </linearGradient>
-    </defs>
-    ${[2, 1, 0]
-      .map(
-        (i) => `<g transform="translate(0 ${4 + i * 24})">
-      <g transform="translate(0 7)" fill="url(#edge)">${plate}</g>
-      <path fill="url(#edge)" d="M4.5 44h191v7H4.5z"/>
-      <g fill="${i === 0 ? "url(#face)" : i === 1 ? "#777777" : "#414141"}" stroke="#eeeeee" stroke-opacity="${i ? 0.48 : 0.92}">${plate}</g>
-      ${i === 0 ? `<g transform="matrix(2.15 1.02 -2.15 1.02 100 18)" stroke="#212121" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">${shapes[s.symbol]}</g>` : ""}
-    </g>`,
-      )
-      .join("")}
-  </svg>`;
-}
 
 // Reserve space before loading the selected dashboard, including on direct links.
 const previewHeights = {
@@ -422,41 +524,66 @@ function rich(text) {
   );
 }
 function display() {
-  if (detail.hidden) return;
   const s = active;
-
-  if (!s) {
-    detail.innerHTML =
-      '<div class="empty">Try a different name, task or author.</div>';
-    return;
-  }
   const source =
     repo + "/blob/main/skills/" + s.author + "/" + s.id + "/SKILL.md";
 
   detail.innerHTML = `
-  <div class="intro">
-    <h1 tabindex="-1">${s.title}</h1>
-    <p>${s.description}</p>${fileArt(s)}
-  </div>
-  <div class="quick-install">${command(s)}
-    ${tool(s) ? `<div class="needs">${setup(s)}<span>Requires the CLI or MCP server</span></div>` : ""}
-  </div>
-  <div class="switcher">
-    ${tool(s) ? `<button data-tab="chat" aria-pressed="true">${icon("message-square", 16)} Example chat</button>` : "<h2>Example chat</h2>"}
-    ${tool(s) ? `<button data-tab="dashboard" aria-pressed="false">${icon("monitor", 16)} Dashboard</button>` : ""}
-    <button id="replay">${icon("rotate-ccw", 14)} Replay</button>
-  </div>
+  <div class="detail-body">
+    <section class="quick-install" aria-label="Install ${s.title}">
+      <p class="detail-description">${s.description}</p>
+      <div class="install-title"><h3>Install</h3>${download(s)}</div>
+      ${command(s)}
+      ${tool(s) ? `<div class="needs">${icon("book-open", 15)} ${setup(s)}</div>` : ""}
+    </section>
+    <section class="example" aria-label="Usage example">
+      <div class="example-bar">
+        ${
+          tool(s)
+            ? `<div class="switcher">
+          <button data-tab="chat" aria-pressed="true">Example</button>
+          <button data-tab="dashboard" aria-pressed="false">Dashboard</button>
+        </div>`
+            : "<h3>Example</h3>"
+        }
+        <button id="replay" title="Replay example" aria-label="Replay example">${icon("rotate-ccw", 15)} Replay</button>
+      </div>
   <div id="chat">
-    <div class="prompt"><button class="copy-prompt" data-copy="$${s.id} ${escapeText(s.prompt)}" title="Copy prompt" aria-label="Copy prompt">${icon("copy", 15)}</button><div>${rich(s.prompt)}</div></div>
+    <div class="prompt">
+      <span class="sr-only">You</span>
+      <p><code>$${s.id}</code> ${rich(s.prompt)}</p>
+      <button class="copy-prompt" data-copy="$${s.id} ${escapeText(s.prompt)}" title="Copy prompt" aria-label="Copy prompt">${icon("copy", 16)}</button>
+    </div>
     <div class="response">
-      <div class="agent"><span>${icon("terminal", 15)}</span> Agent</div>
+      <div class="speaker">${icon("terminal", 16)}<span class="sr-only">Agent</span></div>
       <div class="typing" hidden>•••</div>
       <div id="output"><p>${rich(s.reply)}</p>${demo(s.id)}</div>
     </div>
   </div>
   ${tool(s) ? `<div id="dashboard" hidden><button id="zoom" aria-label="Enlarge ${s.title} screenshot"><picture><source media="(max-width: 600px)"><img decoding="async" alt="${s.title} dashboard with fictional data"></picture></button><small>Dashboard preview with example data</small></div>` : ""}
-  <div class="credits"><span>By ${authors[s.author]}</span><div class="references">${external(source, "Source")}<button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)} Copy link</button></div></div>
-  <div class="pager">${visible.length > 1 ? `<button data-step="-1">${icon("arrow-left", 15)} Previous</button><button data-step="1">Next<span> · ${visible[(visible.indexOf(s) + 1) % visible.length].title}</span>${icon("arrow-right", 15)}</button>` : ""}</div>`;
+  </section>
+  </div>
+  <footer class="detail-footer">
+    <div class="credits">
+      <span>By ${authors[s.author]}</span>
+      ${external(source, "Source")}
+      <button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)} Copy link</button>
+    </div>
+  <div class="detail-nav">
+    <button id="collection">${icon("chevron-down", 16)} Collapse</button>
+    <div class="pager">
+      ${
+        visible.length > 1
+          ? `<button data-step="-1" title="Previous skill" aria-label="Previous skill">${icon("chevron-left", 18)}</button>
+      <span>${visible.indexOf(s) + 1} / ${visible.length}</span>
+      <button data-step="1" title="Next skill" aria-label="Next skill">${icon("chevron-right", 18)}</button>`
+          : ""
+      }
+    </div>
+  </div>
+  </footer>
+`;
+  $("#collection").onclick = backToList;
   if (section === "tools") showTab("dashboard");
   if ($("#threshold"))
     $("#threshold").onclick = (event) => {
@@ -507,7 +634,7 @@ async function replay() {
   dots.hidden = true;
   output.hidden = false;
 
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!reducedMotion.matches) {
     answer.textContent = "";
     for (const word of words) {
       if (!output.isConnected) return;
@@ -537,50 +664,90 @@ document.addEventListener("click", (e) => {
     return;
   if (data.id) {
     e.preventDefault();
-    select(data.id);
+    if (data.id === active?.id) backToList();
+    else select(data.id);
   }
   if (data.section) {
     e.preventDefault();
     savePosition();
-    history.pushState(null, "", "#" + data.section);
+    const scroll = Math.min(window.scrollY, directoryTop());
+    history.pushState({ scroll }, "", "#" + data.section);
     route();
   }
-  if (data.tab) showTab(data.tab);
+  if (data.tab) {
+    showTab(data.tab);
+    revealDetail(true);
+  }
   if (btn.id === "replay") replay();
   if (data.step) step(Number(data.step));
 });
 document.addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey || dialog.open || e.target === filter)
     return;
+  if (
+    active &&
+    (detail.contains(e.target) ||
+      e.target.closest("[aria-expanded=true]") ||
+      e.target === document.body) &&
+    ["ArrowRight", "ArrowLeft"].includes(e.key)
+  ) {
+    e.preventDefault();
+    return step(e.key === "ArrowRight" ? 1 : -1);
+  }
+  if (e.key === " " && e.target.matches("[data-id]")) {
+    e.preventDefault();
+    if (!e.repeat) e.target.click();
+    return;
+  }
   if (e.key === "/" && e.target !== query) {
     e.preventDefault();
-    if (!$("#index").hidden) query.focus();
+    query.focus();
   }
   if (e.key === "Escape") {
-    if (mobile.matches && !detail.hidden) backToList();
-    else if (e.target === query) {
+    if (active && e.target !== query) return backToList();
+    if (e.target === query) {
       if (query.value) {
         query.value = "";
         search();
       } else query.blur();
     }
   }
-  if (e.key === "Enter" && e.target === query && active) {
-    query.blur();
-    select(active.id);
-  }
-  if (
-    ["ArrowDown", "ArrowUp"].includes(e.key) &&
-    !mobile.matches &&
-    (e.target === query || e.target.closest(".entry"))
-  ) {
+  if (e.key === "Enter" && e.target === query && visible.length) {
+    // Firefox can otherwise activate the newly focused link a second time.
     e.preventDefault();
-    step(e.key === "ArrowDown" ? 1 : -1);
-    if (e.target.closest(".entry"))
-      results
-        .querySelector("[aria-current=true]")
-        ?.focus({ preventScroll: true });
+    query.blur();
+    select(visible[0].id);
+  }
+  if (e.key.startsWith("Arrow")) {
+    const item = e.target.closest("[data-id]");
+    if (!item && !(e.target === query && e.key === "ArrowDown")) return;
+    const links = [...results.querySelectorAll("[data-id]")];
+    const columns =
+      getComputedStyle(results).gridTemplateColumns.split(" ").length;
+    const delta = {
+      ArrowRight: 1,
+      ArrowLeft: -1,
+      ArrowDown: columns,
+      ArrowUp: -columns,
+    };
+    const i = item ? links.indexOf(item) + delta[e.key] : 0;
+    e.preventDefault();
+    if (i < 0) query.focus();
+    else if (links[i]) {
+      links[i].focus({ preventScroll: true });
+      const row = links[i].closest(".entry");
+      const bounds = row.getBoundingClientRect();
+      const top = listTop();
+      if (bounds.top < top) window.scrollBy(0, bounds.top - top);
+      else if (bounds.bottom > innerHeight)
+        window.scrollBy(0, bounds.bottom - innerHeight);
+    }
   }
 });
 window.addEventListener("popstate", route);
 route();
+
+const updateHeader = () =>
+  document.body.classList.toggle("scrolled", window.scrollY > 12);
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();

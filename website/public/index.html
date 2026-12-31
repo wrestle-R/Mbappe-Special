@@ -29,6 +29,7 @@
     <script defer src="icons.js"></script>
     <script defer src="skills.js"></script>
     <script defer src="app.js"></script>
+    <script defer src="landscape.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="The Mbappe Special" />
     <meta property="og:description" content="Russel’s collection of agent skills and tools, with examples from everyday coding tasks." />
@@ -44,24 +45,16 @@
     <meta name="twitter:image:alt" content="The Mbappe Special · Agent skills and tools for T3 Code" />
   </head>
   <body>
-    <a class="skip" href="#detail">Skip to example</a>
+    <a class="skip" href="#index">Skip to skills</a>
     <header>
       <div class="wrap bar">
-        <button id="back">
-          <span data-icon="arrow-left"></span
-          ><span id="back-label">Skills</span>
-        </button>
-        <a class="brand" href="./"
-          ><img src="mbappe.png" alt="" width="27" height="27" />The Mbappe
-          Special</a
-        >
-        <nav aria-label="Collections">
-          <a href="#skills" data-section="skills"
-            >Skills <span id="all-count"></span></a
-          ><a href="#tools" data-section="tools"
-            >Agent Tools <span id="tool-count"></span
-          ></a>
-        </nav>
+        <a class="brand" href="./">
+          <span class="sticker" aria-hidden="true">
+            <img src="mbappe.png" alt="" width="80" height="80" />
+            <span>MBaapre</span>
+          </span>
+          The Mbappe Special
+        </a>
         <div class="actions">
           <a
             class="github"
@@ -86,15 +79,46 @@
           <button id="theme" aria-label="Switch theme"></button>
           <button id="install" class="guide-button" aria-label="Install guide">
             <span data-icon="book-open"></span
-            ><span class="guide">Install</span> Guide
+            ><span class="guide">Install guide</span>
           </button>
         </div>
       </div>
     </header>
-    <main class="workspace wrap">
-      <aside id="index">
+    <main>
+      <section id="index" class="wrap" tabindex="-1" aria-label="Catalog">
+        <div class="hero">
+          <canvas class="landscape" aria-hidden="true"></canvas>
+          <button id="sun" aria-label="Switch theme" hidden></button>
+          <button id="motion" aria-label="Pause animation" hidden>
+            <svg
+              aria-hidden="true"
+              width="15"
+              height="15"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path d="M4 2h3v12H4zm5 0h3v12H9z" />
+              <path d="M4 2v12l10-6Z" />
+            </svg>
+          </button>
+          <div class="wrap">
+            <h1 id="headline">Agent Skills</h1>
+            <p id="subtitle"></p>
+            <button id="tool-setup">
+              <span data-icon="book-open"></span>Set up Agent Tools
+            </button>
+          </div>
+        </div>
         <div class="finder">
           <div class="search-row">
+            <nav aria-label="Collections">
+              <a href="#skills" data-section="skills"
+                >Skills <span id="all-count"></span></a
+              ><a href="#tools" data-section="tools"
+                >Agent Tools <span id="tool-count"></span
+              ></a>
+            </nav>
+
             <label class="search">
               <span data-icon="search"></span>
               <input
@@ -110,24 +134,41 @@
               <kbd>/</kbd>
             </label>
             <label class="filter" title="Filter by category">
-              <span data-icon="list-filter"></span>
+              <span data-icon="sliders-horizontal"></span>
+              <span id="category-label">All categories</span>
+              <span data-icon="chevron-down"></span>
               <select id="category" aria-label="Filter by category"></select>
             </label>
+            <div class="views" role="group" aria-label="View">
+              <button
+                data-view="list"
+                aria-label="List view"
+                title="List view"
+                data-icon="list"
+              ></button>
+              <button
+                data-view="grid"
+                aria-label="Grid view"
+                title="Grid view"
+                data-icon="layout-grid"
+              ></button>
+            </div>
           </div>
           <div class="result-line" hidden>
             <span id="result-count" role="status"></span>
             <button id="clear">Clear filters</button>
           </div>
         </div>
-        <div class="results" id="results" aria-label="Skill directory"></div>
-      </aside>
-      <section id="detail" tabindex="-1" aria-label="Selected skill"></section>
+        <div class="results" id="results"></div>
+      </section>
       <noscript
         ><a href="https://github.com/wrestle-R/Mbappe-Special"
           >Browse all skills on GitHub</a
         ></noscript
       >
     </main>
-    <dialog aria-labelledby="dialog-title"><div id="panel"></div></dialog>
+    <dialog id="guide" aria-labelledby="dialog-title">
+      <div id="panel"></div>
+    </dialog>
   </body>
 </html>
