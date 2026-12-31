@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { runInNewContext } from "node:vm";
 import {
   mkdirSync,
   readFileSync,
@@ -14,6 +16,22 @@ process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist/assets", { recursive: true });
 const read = (name) => readFileSync("public/" + name, "utf8");
+
+// Archive only committed files from the selected public skill. Ignored caches,
+// private notes and edits in the working tree must never enter downloads.
+mkdirSync("dist/downloads");
+const catalog = runInNewContext(read("skills.js") + "\n;skills");
+for (const { id, author } of catalog) {
+  execFileSync("git", [
+    "-C",
+    "..",
+    "archive",
+    "--format=zip",
+    `--prefix=${id}/`,
+    `--output=website/dist/downloads/${id}.zip`,
+    `HEAD:skills/${author}/${id}`,
+  ]);
+}
 
 // Give each immutable file its own URL so changing one skill won't evict fonts.
 function asset(name, data = readFileSync("public/" + name)) {
