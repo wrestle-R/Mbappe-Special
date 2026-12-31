@@ -454,7 +454,7 @@ function display() {
       <div id="output"><p>${rich(s.reply)}</p>${demo(s.id)}</div>
     </div>
   </div>
-  ${tool(s) ? `<div id="dashboard" hidden><button id="zoom" aria-label="Enlarge ${s.title} screenshot"><picture><source media="(max-width: 940px)"><img decoding="async" alt="${s.title} dashboard with fictional data"></picture></button><small>Dashboard preview with example data</small></div>` : ""}
+  ${tool(s) ? `<div id="dashboard" hidden><button id="zoom" aria-label="Enlarge ${s.title} screenshot"><picture><source media="(max-width: 600px)"><img decoding="async" alt="${s.title} dashboard with fictional data"></picture></button><small>Dashboard preview with example data</small></div>` : ""}
   <div class="credits"><span>By ${authors[s.author]}</span><div class="references">${external(source, "Source")}<button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)} Copy link</button></div></div>
   <div class="pager">${visible.length > 1 ? `<button data-step="-1">${icon("arrow-left", 15)} Previous</button><button data-step="1">Next<span> · ${visible[(visible.indexOf(s) + 1) % visible.length].title}</span>${icon("arrow-right", 15)}</button>` : ""}</div>`;
   if (section === "tools") showTab("dashboard");
@@ -470,7 +470,7 @@ function display() {
   if ($("#zoom"))
     $("#zoom").onclick = () =>
       mount(
-        `<h2 id="dialog-title">${s.title} dashboard</h2><div class="zoom-scroll"><img class="enlarged" src="${mobile.matches ? $("#zoom source").srcset : $("#zoom img").src}" alt="${s.title} dashboard with fictional data"></div>`,
+        `<h2 id="dialog-title">${s.title} dashboard</h2><div class="zoom-scroll"><img class="enlarged" src="${$("#zoom img").currentSrc}" alt="${s.title} dashboard with fictional data"></div>`,
       );
 }
 function showTab(name) {

@@ -45,7 +45,7 @@ add(
   "Agent Tools",
   "folder-lock",
   "Search saved .env files",
-  "Find a variable across repositories and saved .env files without revealing its value.",
+  "Find where an environment variable is saved without exposing its value.",
   "Where did I save DATABASE_URL? Check the store repo, including older versions.",
   "I found it in the latest API file and in version 2 of the worker file.",
 );
