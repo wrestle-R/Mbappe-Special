@@ -46,8 +46,8 @@ add(
   "folder-lock",
   "Search saved .env files",
   "Find where an environment variable is saved without exposing its value.",
-  "Where did I save DATABASE_URL? Check the store repo, including older versions.",
-  "I found it in the latest API file and in version 2 of the worker file.",
+  "Where is DATABASE_URL in the store repo? Check older versions too.",
+  "It’s in the current API file and version 2 of the worker file.",
 );
 add(
   "limits",

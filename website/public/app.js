@@ -9,9 +9,7 @@ const query = $("#query"),
   results = $("#results"),
   detail = document.createElement("section");
 detail.id = "detail";
-const tools = skills.filter((s) => s.category === "Agent Tools");
 let active,
-  section = "skills",
   category = "All skills",
   visible = skills;
 const escapeText = (text) =>
@@ -23,22 +21,25 @@ const escapeText = (text) =>
 const external = (url, label) =>
   `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 const tool = (s) => s.category === "Agent Tools";
-const setup = (s) =>
-  external(
-    toolsRepo + "/tree/main/" + s.title,
-    `Set up the ${s.title} CLI or MCP server`,
-  );
+const versionNote = (skill) =>
+  skill.author === "mattpocock"
+    ? "The command installs Matt Pocock’s original. The ZIP includes this collection’s edits."
+    : "";
+const setup = (s, label = `Set up the ${s.title} CLI or MCP server`) =>
+  external(toolsRepo + "/tree/main/" + s.title, label);
 
 for (const target of document.querySelectorAll("[data-icon]"))
   target.innerHTML = icon(target.dataset.icon);
-function command(skill) {
-  const text = installCommand(skill);
+function formatCommand(text) {
   // Keep the repository and skill flag intact when the command wraps.
-  const code = text
+  return escapeText(text)
     .replace(/(\S+\/\S+)/, "<span>$1</span>")
     .replace(/(--skill .+)$/, '<span class="option">$1</span>');
+}
+function command(skill) {
+  const text = installCommand(skill);
   return `<button class="command" data-copy="${text}" aria-label="Copy install command" title="Copy install command">
-    ${icon("terminal")}<code>${code}</code><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
+    ${icon("terminal")}<code>${formatCommand(text)}</code><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
 }
 function mount(content) {
   panel.innerHTML =
@@ -53,7 +54,8 @@ dialog.addEventListener("click", (event) => {
 
 async function copy(button) {
   const link = button.id === "permalink";
-  const feedback = button.querySelector(".copy-symbol") || button;
+  const feedback =
+    button.querySelector(".copy-symbol, .install-icon") || button;
   const original = feedback.innerHTML;
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
@@ -206,8 +208,8 @@ $("#sun").onclick = $("#theme").onclick = (event) => {
     root.style.removeProperty("--dawn");
   });
 };
-$("#all-count").textContent = skills.length;
-$("#tool-count").textContent = tools.length;
+$("#subtitle").textContent =
+  `${skills.length} open-source skills for coding agents. Pick one to try.`;
 
 function download(skill) {
   const label = `Download ${skill.title} ZIP from this collection`;
@@ -215,9 +217,8 @@ function download(skill) {
 }
 
 function howTo() {
-  const choices = section === "tools" ? tools : skills;
-  const selected = active || visible[0] || choices[0];
-  const options = choices
+  const selected = active || visible[0] || skills[0];
+  const options = skills
     .map(
       (s) =>
         `<option value="${s.id}" ${selected === s ? "selected" : ""}>${s.title}</option>`,
@@ -230,24 +231,19 @@ function howTo() {
     <div class="credits">${external(repo, "Skills on GitHub")}${external(repo + "/blob/main/upstream-sources.json", "Credits")}</div>`);
   const picker = $("#install-skill");
   const update = () => {
-    const skill = choices.find((s) => s.id === picker.value);
+    const skill = skills.find((s) => s.id === picker.value);
     $("#install-options").innerHTML = `
       <p>Run this command in your project’s terminal with Node.js and npm installed. Choose your coding agent when prompted.</p>
       ${command(skill)}
       ${tool(skill) ? `<p>${setup(skill)}.</p>` : ""}
       <div class="install-title"><h3>Manual install</h3>${download(skill)}</div>
-      <p>${skill.author === "mattpocock" ? "The command installs Matt Pocock’s original. The ZIP includes this collection’s changes. " : ""}Extract the <code>${skill.id}</code> folder into your agent’s skills directory.</p>
+      <p>${versionNote(skill)} Extract the <code>${skill.id}</code> folder into your agent’s skills directory.</p>
       <p>Start a new chat and type <code>$${skill.id}</code> to use the skill.</p>`;
   };
   picker.onchange = update;
   update();
 }
 $("#install").onclick = howTo;
-$("#tool-setup").onclick = () =>
-  mount(`<h2 id="dialog-title">Set up Agent Tools</h2>
-  <p>Choose a tool and follow its setup instructions to connect the CLI or MCP server to T3 Code.</p>
-  <div class="tool-links">${tools.map((s) => external(toolsRepo + "/tree/main/" + s.title, `<strong>${s.title}</strong><span>${s.summary}</span>`)).join("")}</div>
-  <p>Then install the matching skill so you can use the tool in a chat.</p>`);
 $(".skip").onclick = (event) => {
   event.preventDefault();
   query.focus({ preventScroll: true });
@@ -278,8 +274,16 @@ function listTop() {
   );
 }
 
+// Keep the same controls beside the list title or above the full-width grid preview.
+function positionInstall() {
+  const actions = $(".skill-actions");
+  if (results.dataset.view === "list")
+    detail.previousElementSibling.append(actions);
+  else detail.prepend(actions);
+}
 function setView(view) {
   results.dataset.view = view;
+  if (active) positionInstall();
   for (const button of document.querySelectorAll("button[data-view]"))
     button.setAttribute("aria-pressed", button.dataset.view === view);
 }
@@ -342,13 +346,10 @@ function filteredSkills() {
 
 function render(entering = false) {
   results.classList.toggle("entering", entering);
-  const narrowed =
-    (section === "skills" && category !== "All skills") || !!query.value.trim();
+  const narrowed = category !== "All skills" || !!query.value.trim();
   $(".result-line").hidden = !narrowed;
   $("#result-count").textContent =
-    (category !== "All skills" && section === "skills"
-      ? category + " · "
-      : "") +
+    (category !== "All skills" ? category + " · " : "") +
     visible.length +
     (visible.length === 1 ? " match" : " matches");
   $(".filter").classList.toggle("applied", category !== "All skills");
@@ -358,7 +359,7 @@ function render(entering = false) {
       .map(
         (s, index) =>
           `<article class="entry" style="--order:${Math.min(index, 5)}">
-      <a href="#${section}/${s.id}" data-id="${s.id}" aria-expanded="false">
+      <a href="#skills/${s.id}" data-id="${s.id}" aria-expanded="false">
         <h2>${s.title}</h2>
         <p class="summary">${s.summary}</p><p class="description">${s.description}</p>
         <span class="category" data-category="${s.category}">${s.category}</span>
@@ -391,7 +392,7 @@ function select(id) {
     category,
     fromList: !active || history.state?.fromList,
   };
-  const url = "#" + section + "/" + id;
+  const url = "#skills/" + id;
   if (active) history.replaceState(state, "", url);
   else history.pushState(state, "", url);
   expand(id, true);
@@ -401,13 +402,14 @@ function collapse() {
   const open = results.querySelector("[aria-expanded=true][data-id]");
   open?.setAttribute("aria-expanded", "false");
   open?.removeAttribute("aria-controls");
+  $(".skill-actions")?.remove();
   detail.remove();
   detail.replaceChildren();
   active = null;
   document.title = $("#headline").textContent + " · The Mbappe Special";
 }
 
-function expand(id, interactive = false) {
+function expand(id, interactive = false, dashboard = false) {
   const trigger = results.querySelector(`[data-id="${id}"]`);
   const entry = trigger.closest(".entry");
   const pager = detail.querySelector("[data-step]:focus")?.dataset.step;
@@ -415,10 +417,10 @@ function expand(id, interactive = false) {
   active = visible.find((s) => s.id === id);
   document.title = active.title + " · The Mbappe Special";
   trigger.setAttribute("aria-expanded", "true");
-  trigger.setAttribute("aria-controls", detail.id);
+  trigger.setAttribute("aria-controls", "skill-actions detail");
   detail.setAttribute("aria-label", active.title + " details");
   entry.after(detail);
-  display();
+  display(dashboard);
   const focus = pager && detail.querySelector(`[data-step="${pager}"]`);
   if (interactive) (focus || trigger).focus({ preventScroll: true });
 
@@ -460,29 +462,14 @@ function revealDetail(interactive, alignTop = false) {
 function route() {
   const [scope, id] = location.hash.slice(1).split("/");
   const state = history.state || {};
-  const isTools = scope === "tools";
-  const switching = isTools !== (section === "tools");
-  section = isTools ? "tools" : "skills";
-  category = isTools ? "Agent Tools" : state.category || "All skills";
+  // Old tool links open the category or a dashboard inside the shared catalog.
+  category =
+    state.category || (scope === "tools" && !id ? "Agent Tools" : "All skills");
   filter.value = category;
   query.value = state.term || "";
-  query.placeholder = isTools ? "Search tools" : "Search skills";
-  query.setAttribute("aria-label", query.placeholder);
-  $(".filter").hidden = isTools;
-  $("#headline").textContent = isTools ? "Agent Tools" : "Agent Skills";
-  $("#subtitle").textContent = isTools
-    ? "Local tools for T3 Code, with dashboards and example chats."
-    : `${skills.length} open-source skills for coding agents. Pick one to try.`;
-  $("#tool-setup").hidden = !isTools;
-  $(".github").href = isTools ? toolsRepo : repo;
-  for (const link of document.querySelectorAll("[data-section]")) {
-    if (link.dataset.section === section)
-      link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  }
 
   if (dialog.open) dialog.close();
-  if (!id && active && state.returnTo && !switching) {
+  if (!id && active && state.returnTo) {
     closeDetail(state.returnTo === active.id ? state.scroll : undefined);
     return;
   }
@@ -490,24 +477,12 @@ function route() {
   visible = filteredSkills();
   render(!state.returnTo && !id);
   if (visible.some((s) => s.id === id)) {
-    expand(id);
+    expand(id, false, scope === "tools");
     return;
   }
   if (state.returnTo) {
     const previous = results.querySelector(`[data-id="${state.returnTo}"]`);
     previous?.focus({ preventScroll: true });
-  }
-  if (switching && !reducedMotion.matches && !state.returnTo) {
-    $("#headline").animate(
-      [
-        { opacity: 0.25, transform: "translateY(6px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      {
-        duration: 200,
-        easing: getComputedStyle(results).getPropertyValue("--ease-out"),
-      },
-    );
   }
   window.scrollTo(0, state.scroll || 0);
 }
@@ -524,14 +499,14 @@ function closeDetail(scroll) {
 function backToList() {
   if (history.state?.fromList) history.back();
   else {
-    history.replaceState({ term: query.value, category }, "", "#" + section);
+    history.replaceState({ term: query.value, category }, "", "#skills");
     closeDetail();
   }
 }
 function search() {
   collapse();
   visible = filteredSkills();
-  history.replaceState({ term: query.value, category }, "", "#" + section);
+  history.replaceState({ term: query.value, category }, "", "#skills");
   render();
   if (window.scrollY > directoryTop()) $(".finder").scrollIntoView();
 }
@@ -542,7 +517,7 @@ filter.onchange = () => {
 };
 $("#clear").onclick = () => {
   query.value = "";
-  filter.value = category = section === "tools" ? "Agent Tools" : "All skills";
+  filter.value = category = "All skills";
   search();
   query.focus({ preventScroll: true });
 };
@@ -576,50 +551,58 @@ function rich(text) {
     "<code>$1</code>",
   );
 }
-function display() {
+function display(dashboard) {
   const s = active;
+  const install = installCommand(s);
+  const note = versionNote(s);
   const source =
     repo + "/blob/main/skills/" + s.author + "/" + s.id + "/SKILL.md";
 
   detail.innerHTML = `
-  <div class="detail-body">
-    <section class="quick-install" aria-label="Install ${s.title}">
-      <p class="detail-description">${s.description}</p>
-      <div class="install-title"><h3>Install</h3>${download(s)}</div>
-      ${command(s)}
-      ${tool(s) ? `<div class="needs">${icon("book-open", 15)} ${setup(s)}</div>` : ""}
-    </section>
-    <section class="example" aria-label="Usage example">
-      <div class="example-bar">
-        ${
-          tool(s)
-            ? `<div class="switcher">
-          <button data-tab="chat" aria-pressed="true">Example</button>
-          <button data-tab="dashboard" aria-pressed="false">Dashboard</button>
-        </div>`
-            : "<h3>Example</h3>"
-        }
-        <button id="replay" title="Replay example" aria-label="Replay example">${icon("rotate-ccw", 15)} Replay</button>
+  <div class="skill-actions" id="skill-actions" role="group" aria-label="Install ${s.title}"${note ? ' aria-describedby="version-note"' : ""}>
+    <button class="install-copy" data-copy="${install}" title="${install}" aria-label="Copy command to install ${s.title}">
+      <span class="install-icon">${icon("terminal", 17)}</span><span>Copy<span class="command-word"> command</span></span>
+    </button>
+    <button class="command-toggle" aria-label="Preview install command" title="Preview install command" aria-expanded="false" aria-controls="command-preview">${icon("chevron-down", 16)}</button>
+    ${download(s)}
+  </div>
+  ${note ? `<p id="version-note">${note}</p>` : ""}
+  <code id="command-preview" hidden>${formatCommand(install)}</code>
+  <section class="example" aria-label="Usage example">
+    <div class="example-bar">
+      ${
+        tool(s)
+          ? `<div class="switcher" role="group" aria-label="Preview">
+        <button data-tab="chat" aria-controls="chat" aria-pressed="true">Example</button>
+        <button data-tab="dashboard" aria-controls="dashboard" aria-pressed="false">Dashboard</button>
+      </div>`
+          : "<h3>Example</h3>"
+      }
+      <button id="replay" aria-label="Replay example">${icon("rotate-ccw", 15)} Replay</button>
+    </div>
+    <div id="chat">
+      <div class="conversation">
+        <div class="prompt">
+          <div class="speaker">You
+            <button class="copy-prompt" data-copy="$${s.id} ${escapeText(s.prompt)}" title="Copy prompt" aria-label="Copy prompt">${icon("copy", 15)}</button>
+          </div>
+          <p><code>$${s.id}</code> ${rich(s.prompt)}</p>
+        </div>
+        <div class="response">
+          <div class="speaker">Agent</div>
+          <div class="typing" hidden>•••</div>
+          <div id="output"><p>${rich(s.reply)}</p></div>
+        </div>
       </div>
-  <div id="chat">
-    <div class="prompt">
-      <span class="sr-only">You</span>
-      <p><code>$${s.id}</code> ${rich(s.prompt)}</p>
-      <button class="copy-prompt" data-copy="$${s.id} ${escapeText(s.prompt)}" title="Copy prompt" aria-label="Copy prompt">${icon("copy", 16)}</button>
+      ${demo(s.id)}
     </div>
-    <div class="response">
-      <div class="speaker">${icon("terminal", 16)}<span class="sr-only">Agent</span></div>
-      <div class="typing" hidden>•••</div>
-      <div id="output"><p>${rich(s.reply)}</p>${demo(s.id)}</div>
-    </div>
-  </div>
-  ${tool(s) ? `<div id="dashboard" hidden><button id="zoom" aria-label="Enlarge ${s.title} screenshot"><picture><source media="(max-width: 600px)"><img decoding="async" alt="${s.title} dashboard with fictional data"></picture></button><small>Dashboard preview with example data</small></div>` : ""}
+    ${tool(s) ? `<div id="dashboard" hidden><button id="zoom" aria-label="Enlarge ${s.title} screenshot"><picture><source media="(max-width: 600px)"><img decoding="async" alt="${s.title} dashboard with fictional data"></picture></button><small>Dashboard preview with example data</small></div>` : ""}
   </section>
-  </div>
   <footer class="detail-footer">
     <div class="credits">
       <span>By ${authors[s.author]}</span>
       ${external(source, "Source")}
+      ${tool(s) ? setup(s, "Setup") : ""}
       <button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)} Copy link</button>
     </div>
   <div class="detail-nav">
@@ -636,8 +619,14 @@ function display() {
   </div>
   </footer>
 `;
+  positionInstall();
+  $(".command-toggle").onclick = (event) => {
+    const preview = $("#command-preview");
+    preview.hidden = !preview.hidden;
+    event.currentTarget.setAttribute("aria-expanded", !preview.hidden);
+  };
   $("#collection").onclick = backToList;
-  if (section === "tools") showTab("dashboard");
+  if (dashboard && tool(s)) showTab("dashboard");
   if ($("#threshold"))
     $("#threshold").onclick = (event) => {
       const expand = event.target.getAttribute("aria-expanded") === "false";
@@ -676,10 +665,10 @@ async function replay() {
     answer = output.querySelector("p");
   const words = active.reply.split(" ");
   const text = answer.innerHTML;
-  const sample = output.querySelector(".sample");
+  const sample = $("#chat .sample");
   const response = output.parentElement;
   response.style.minHeight = response.getBoundingClientRect().height + "px";
-  if (sample) sample.hidden = true;
+  if (sample) sample.inert = true;
   output.hidden = true;
   dots.hidden = false;
   button.disabled = true;
@@ -696,7 +685,7 @@ async function replay() {
     }
   }
   answer.innerHTML = text;
-  if (sample) sample.hidden = false;
+  if (sample) sample.inert = false;
   response.style.minHeight = "";
   button.disabled = false;
 }
@@ -710,22 +699,11 @@ document.addEventListener("click", (e) => {
     data.copy = new URL("#" + scope + "/" + active.id, location.href).href;
   }
   if (data.copy) copy(btn);
-  if (
-    (data.id || data.section) &&
-    (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
-  )
-    return;
+  if (data.id && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
   if (data.id) {
     e.preventDefault();
     if (data.id === active?.id) backToList();
     else select(data.id);
-  }
-  if (data.section) {
-    e.preventDefault();
-    savePosition();
-    const scroll = Math.min(window.scrollY, directoryTop());
-    history.pushState({ scroll }, "", "#" + data.section);
-    route();
   }
   if (data.tab) {
     showTab(data.tab);
@@ -740,6 +718,7 @@ document.addEventListener("keydown", (e) => {
   if (
     active &&
     (detail.contains(e.target) ||
+      e.target.closest(".skill-actions") ||
       e.target.closest("[aria-expanded=true]") ||
       e.target === document.body) &&
     ["ArrowRight", "ArrowLeft"].includes(e.key)
