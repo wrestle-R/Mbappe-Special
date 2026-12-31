@@ -1724,6 +1724,28 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Daylight rises from below. Play the same horizon in reverse at dusk. */
+  @keyframes daylight {
+    from {
+      clip-path: var(--dusk);
+    }
+    to {
+      clip-path: var(--dawn);
+    }
+  }
+  .changing-theme::view-transition-old(root),
+  .changing-theme::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  .changing-theme.light::view-transition-new(root),
+  .changing-theme:not(.light)::view-transition-old(root) {
+    z-index: 1;
+    animation: daylight 500ms ease-in-out both;
+  }
+  .changing-theme:not(.light)::view-transition-old(root) {
+    animation-direction: reverse;
+  }
   @keyframes arrive {
     from {
       opacity: 0;

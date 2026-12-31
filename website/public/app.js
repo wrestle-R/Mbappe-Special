@@ -152,7 +152,60 @@ function switchTheme() {
   } catch {}
 }
 
-$("#sun").onclick = $("#theme").onclick = switchTheme;
+// Trace the same pixel ridge at both ends so the browser can interpolate
+// the two clip paths without moving or reflowing any of the content.
+function horizon(offset, size, amplitude) {
+  const points = ["0 100%", "100% 100%"];
+  for (let x = innerWidth; x > 0; x -= size) {
+    const t = x / innerWidth;
+    const wave = 0.75 * Math.cos(Math.PI * t) + 0.25 * Math.sin(9 * t);
+    const y = offset + size * Math.round((amplitude * wave) / size);
+    const left = x - size;
+    points.push(`${x}px ${y}px`);
+    // A detached square on alternate columns echoes the pixel art.
+    if (Math.round(x / size) % 2) {
+      points.push(
+        `${x}px ${y - 2 * size}px`,
+        `${left}px ${y - 2 * size}px`,
+        `${left}px ${y - size}px`,
+        `${x}px ${y - size}px`,
+        `${x}px ${y}px`,
+      );
+    }
+    points.push(`${left}px ${y}px`);
+  }
+  return `polygon(evenodd,${points.join(",")})`;
+}
+
+let themeTransition;
+$("#sun").onclick = $("#theme").onclick = (event) => {
+  if (!event.detail || !document.startViewTransition || reducedMotion.matches) {
+    themeTransition?.skipTransition();
+    switchTheme();
+    return;
+  }
+  const root = document.documentElement;
+  const size = Math.max(6, Math.ceil(innerWidth / 160));
+  const amplitude = Math.min(innerWidth * 0.14, innerHeight * 0.16);
+  const margin = Math.ceil(amplitude) + 3 * size;
+  root.style.setProperty(
+    "--dusk",
+    horizon(innerHeight + margin, size, amplitude),
+  );
+  root.style.setProperty("--dawn", horizon(-margin, size, amplitude));
+  const transition = document.startViewTransition(() => {
+    root.classList.add("changing-theme");
+    switchTheme();
+  });
+  themeTransition = transition;
+  transition.finished.finally(() => {
+    if (transition !== themeTransition) return;
+    themeTransition = null;
+    root.classList.remove("changing-theme");
+    root.style.removeProperty("--dusk");
+    root.style.removeProperty("--dawn");
+  });
+};
 $("#all-count").textContent = skills.length;
 $("#tool-count").textContent = tools.length;
 

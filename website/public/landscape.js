@@ -743,7 +743,13 @@
       build();
     positionSun();
     draw();
-    if (!reduced.matches && !paused && !document.querySelector("dialog[open]"))
+    // Keep the two landscapes aligned while the new palette sweeps in.
+    if (
+      !reduced.matches &&
+      !paused &&
+      !document.documentElement.classList.contains("changing-theme") &&
+      !document.querySelector("dialog[open]")
+    )
       frame = requestAnimationFrame(tick);
   }
   new MutationObserver(update).observe(document.documentElement, {
