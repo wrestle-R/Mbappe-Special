@@ -31,21 +31,27 @@ const setup = (s, label = `Set up the ${s.title} CLI or MCP server`) =>
 for (const target of document.querySelectorAll("[data-icon]"))
   target.innerHTML = icon(target.dataset.icon);
 function formatCommand(text) {
-  // Keep the repository and skill flag intact when the command wraps.
+  // Keep each slug intact when its flag needs a separate line.
   return escapeText(text)
     .replace(/(\S+\/\S+)/, "<span>$1</span>")
-    .replace(/(--skill .+)$/, '<span class="option">$1</span>');
+    .replace(/--skill (.+)$/, "<span>--skill <span>$1</span></span>");
 }
+// Reserve the larger label so copy feedback never shifts nearby controls.
+const copyLabel = (text) =>
+  `<span class="copy-label" aria-hidden="true"><span>${text}</span><span>Copied</span></span>`;
 function command(skill) {
   const text = installCommand(skill);
   return `<button class="command" data-copy="${text}" aria-label="Copy install command" title="Copy install command">
-    ${icon("terminal")}<code>${formatCommand(text)}</code><span class="copy-symbol">${icon("copy", 16)}<span>Copy</span></span></button>`;
+    ${icon("terminal")}<code>${formatCommand(text)}</code><span class="copy-symbol">${icon("copy", 16)}${copyLabel("Copy")}</span></button>`;
 }
-function mount(content) {
-  panel.innerHTML =
-    `<button id="close" aria-label="Close">${icon("x", 20)}</button>` + content;
+function mount(title, content) {
+  panel.innerHTML = `
+    <div class="dialog-heading">
+      <h2 id="dialog-title">${title}</h2>
+      <button id="close" aria-label="Close">${icon("x", 20)}</button>
+    </div>
+    ${content}`;
   if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
   $("#close").onclick = () => dialog.close();
 }
 dialog.addEventListener("click", (event) => {
@@ -53,41 +59,38 @@ dialog.addEventListener("click", (event) => {
 });
 
 async function copy(button) {
-  const link = button.id === "permalink";
-  const feedback =
-    button.querySelector(".copy-symbol, .install-icon") || button;
-  const original = feedback.innerHTML;
+  // Keep keyboard focus on the control while it shows confirmation.
+  if (button.hasAttribute("aria-disabled")) return;
+  button.setAttribute("aria-disabled", "true");
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
-    feedback.innerHTML =
-      icon("check", 16) +
-      (link
-        ? "Copied"
-        : button.matches(".command")
-          ? "<span>Copied</span>"
-          : "");
-    const toast = document.createElement("span");
-    toast.className = "toast";
-    toast.setAttribute("role", "status");
-    toast.textContent = link
+  } catch {
+    button.removeAttribute("aria-disabled");
+    window.prompt("Copy this text", button.dataset.copy);
+    return;
+  }
+  const symbol =
+    button.querySelector(".copy-symbol svg") || button.querySelector("svg");
+  const original = symbol.innerHTML;
+  symbol.innerHTML = shapes.check;
+  button.classList.add("copied");
+
+  // Only the live region inside the dialog is available while it is modal.
+  const status = dialog.open ? $("#guide-status") : $("#copy-status");
+  const announcement = document.createTextNode(
+    button.id === "permalink"
       ? "Link copied"
       : button.dataset.copy.startsWith("npx")
         ? "Install command copied"
-        : "Prompt copied";
-    const parent = dialog.open ? dialog : document.body;
-    parent.querySelector(".toast")?.remove();
-    parent.append(toast);
-    setTimeout(() => toast.remove(), 1600);
-    button.classList.add("copied");
-    button.disabled = true;
-    setTimeout(() => {
-      feedback.innerHTML = original;
-      button.classList.remove("copied");
-      button.disabled = false;
-    }, 1600);
-  } catch {
-    window.prompt("Copy this text", button.dataset.copy);
-  }
+        : "Prompt copied",
+  );
+  status.replaceChildren(announcement);
+  setTimeout(() => {
+    announcement.remove();
+    symbol.innerHTML = original;
+    button.classList.remove("copied");
+    button.removeAttribute("aria-disabled");
+  }, 1600);
 }
 function demo(id) {
   if (id === "varte")
@@ -163,18 +166,8 @@ function horizon(offset, size, amplitude) {
     const wave = 0.75 * Math.cos(Math.PI * t) + 0.25 * Math.sin(9 * t);
     const y = offset + size * Math.round((amplitude * wave) / size);
     const left = x - size;
-    points.push(`${x}px ${y}px`);
-    // A detached square on alternate columns echoes the pixel art.
-    if (Math.round(x / size) % 2) {
-      points.push(
-        `${x}px ${y - 2 * size}px`,
-        `${left}px ${y - 2 * size}px`,
-        `${left}px ${y - size}px`,
-        `${x}px ${y - size}px`,
-        `${x}px ${y}px`,
-      );
-    }
-    points.push(`${left}px ${y}px`);
+    // Keep the stepped silhouette continuous as it passes over text.
+    points.push(`${x}px ${y}px`, `${left}px ${y}px`);
   }
   return `polygon(evenodd,${points.join(",")})`;
 }
@@ -209,7 +202,7 @@ $("#sun").onclick = $("#theme").onclick = (event) => {
   });
 };
 $("#subtitle").textContent =
-  `${skills.length} open-source skills for coding agents. Pick one to try.`;
+  `${skills.length} open-source skills for\u00a0coding\u00a0agents. Pick one to try.`;
 
 function download(skill) {
   const label = `Download ${skill.title} ZIP from this collection`;
@@ -224,18 +217,25 @@ function howTo() {
         `<option value="${s.id}" ${selected === s ? "selected" : ""}>${s.title}</option>`,
     )
     .join("");
-  mount(`<h2 id="dialog-title">Install a skill</h2>
+  mount(
+    "Install a skill",
+    `<div class="dialog-body">
     <label for="install-skill">Choose a skill</label>
-    <select id="install-skill">${options}</select>
+    <div class="skill-picker">
+      <select id="install-skill">${options}</select>
+      ${icon("chevron-down", 16)}
+    </div>
     <div id="install-options"></div>
-    <div class="credits">${external(repo, "Skills on GitHub")}${external(repo + "/blob/main/upstream-sources.json", "Credits")}</div>`);
+    <div class="credits">${external(repo, "Skills on GitHub")}${external(repo + "/blob/main/upstream-sources.json", "Credits")}</div>
+  </div>`,
+  );
   const picker = $("#install-skill");
   const update = () => {
     const skill = skills.find((s) => s.id === picker.value);
     $("#install-options").innerHTML = `
       <p>Run this command in your project’s terminal with Node.js and npm installed. Choose your coding agent when prompted.</p>
       ${command(skill)}
-      ${tool(skill) ? `<p>${setup(skill)}.</p>` : ""}
+      ${tool(skill) ? `<p>${setup(skill)}</p>` : ""}
       <div class="install-title"><h3>Manual install</h3>${download(skill)}</div>
       <p>${versionNote(skill)} Extract the <code>${skill.id}</code> folder into your agent’s skills directory.</p>
       <p>Start a new chat and type <code>$${skill.id}</code> to use the skill.</p>`;
@@ -247,7 +247,7 @@ $("#install").onclick = howTo;
 $(".skip").onclick = (event) => {
   event.preventDefault();
   query.focus({ preventScroll: true });
-  $(".finder").scrollIntoView();
+  window.scrollTo(0, directoryTop());
 };
 const categories = ["All skills", ...new Set(skills.map((s) => s.category))];
 const filter = $("#category");
@@ -258,20 +258,23 @@ filter.innerHTML = categories
   )
   .join("");
 
+function stickyHeight(element) {
+  return getComputedStyle(element).position === "sticky"
+    ? element.offsetHeight
+    : 0;
+}
+
 // Use the rendered catalog boundary, including its top margin and border.
 function directoryTop() {
   return (
     window.scrollY +
     $(".hero").getBoundingClientRect().bottom -
-    $("header").offsetHeight
+    stickyHeight($("header"))
   );
 }
 
 function listTop() {
-  return Math.max(
-    $("header").offsetHeight,
-    $(".finder").getBoundingClientRect().bottom,
-  );
+  return stickyHeight($("header")) + stickyHeight($(".finder"));
 }
 
 // Keep the same controls beside the list title or above the full-width grid preview.
@@ -321,14 +324,14 @@ $(".views").onclick = (e) => {
   } catch {}
 };
 
-function filteredSkills() {
+function filteredSkills(scope = category) {
   const words = query.value
     .trim()
     .replace(/^\$/, "")
     .toLowerCase()
     .split(/[\s-]+/);
   return skills.filter((s) => {
-    if (category !== "All skills" && category !== s.category) return false;
+    if (scope !== "All skills" && scope !== s.category) return false;
     const text = [
       s.id,
       s.title,
@@ -344,6 +347,24 @@ function filteredSkills() {
   });
 }
 
+// Keep the disclosure arrow attached to the final word of wrapped titles.
+function skillHeading(skill) {
+  const label = skill.title.replace(
+    /\S+$/,
+    '<span class="title-end">$&</span>',
+  );
+  return `<h2>${icon(skill.symbol, 21)}<span>${label}</span></h2>`;
+}
+
+function noResults() {
+  const elsewhere =
+    category !== "All skills" && filteredSkills("All skills").length;
+  const action = elsewhere
+    ? `<button id="all-categories">Search all categories ${icon("arrow-right", 16)}</button>`
+    : "<p>Try a different skill, task or author.</p>";
+  return `<div class="empty">${icon("search", 26)}<h2>No matching skills</h2>${action}</div>`;
+}
+
 function render(entering = false) {
   results.classList.toggle("entering", entering);
   const narrowed = category !== "All skills" || !!query.value.trim();
@@ -352,23 +373,22 @@ function render(entering = false) {
     (category !== "All skills" ? category + " · " : "") +
     visible.length +
     (visible.length === 1 ? " match" : " matches");
-  $(".filter").classList.toggle("applied", category !== "All skills");
+  $(".filter").dataset.category = category;
   $("#category-label").textContent = filter.selectedOptions[0].text;
   results.innerHTML =
     visible
       .map(
         (s, index) =>
-          `<article class="entry" style="--order:${Math.min(index, 5)}">
+          `<article class="entry" data-category="${s.category}" style="--order:${Math.min(index, 5)}">
       <a href="#skills/${s.id}" data-id="${s.id}" aria-expanded="false">
-        <h2>${s.title}</h2>
+        ${skillHeading(s)}
         <p class="summary">${s.summary}</p><p class="description">${s.description}</p>
-        <span class="category" data-category="${s.category}">${s.category}</span>
+        <span class="category">${s.category}</span>
       </a>
-      <button class="quick-copy" data-copy="${installCommand(s)}" data-hint="Copy install command" aria-label="Copy install command for ${s.title}">${icon("copy", 17)}</button>
+      <button class="quick-copy" data-copy="${installCommand(s)}" data-hint="Copy install command" aria-label="Copy install command for ${s.title}">${icon("copy", 18)}</button>
     </article>`,
       )
-      .join("") ||
-    '<div class="empty"><h2>No results</h2><p>Try a different skill, task or author.</p></div>';
+      .join("") || noResults();
 }
 
 history.scrollRestoration = "manual";
@@ -441,10 +461,7 @@ window.addEventListener("resize", () => {
 
 function revealDetail(interactive, alignTop = false) {
   const entry = detail.previousElementSibling;
-  const finder = $(".finder");
-  const top =
-    $("header").offsetHeight +
-    (getComputedStyle(finder).position === "sticky" ? finder.offsetHeight : 0);
+  const top = listTop();
   const offset = entry.getBoundingClientRect().top - top;
   const margin = 24;
   const clipped = detail.getBoundingClientRect().bottom + margin - innerHeight;
@@ -508,19 +525,57 @@ function search() {
   visible = filteredSkills();
   history.replaceState({ term: query.value, category }, "", "#skills");
   render();
-  if (window.scrollY > directoryTop()) $(".finder").scrollIntoView();
+  // The sticky finder may already be pinned while the first results are above it.
+  const top = directoryTop();
+  const fits =
+    results.getBoundingClientRect().bottom + window.scrollY <= innerHeight;
+  if (fits) window.scrollTo(0, 0);
+  else if (window.scrollY > top) window.scrollTo(0, top);
 }
 query.oninput = search;
 filter.onchange = () => {
   category = filter.value;
   search();
 };
-$("#clear").onclick = () => {
-  query.value = "";
+function focusSearch() {
+  query.focus({ preventScroll: true });
+  const bar = $(".finder").getBoundingClientRect();
+  if (bar.top < stickyHeight($("header")) || bar.bottom > innerHeight)
+    window.scrollTo(0, directoryTop());
+}
+function resetCategory() {
   filter.value = category = "All skills";
   search();
-  query.focus({ preventScroll: true });
+  focusSearch();
+}
+$("#clear").onclick = () => {
+  query.value = "";
+  resetCategory();
 };
+
+// Native Tab navigation does not account for the sticky toolbar.
+results.addEventListener("focusin", ({ target }) => {
+  if (!target.matches(":focus-visible")) return;
+  const top = listTop();
+  const hint =
+    target.matches(".quick-copy") && matchMedia("(min-width: 1051px)").matches;
+  const control = target.getBoundingClientRect();
+  const card = target.closest(".entry")?.getBoundingClientRect();
+  // Keep the context of a focused skill in view. Short windows only have
+  // room for the control itself, or the title of a long card.
+  const available = innerHeight - top;
+  const bounds =
+    card && card.height <= available
+      ? card
+      : (target.querySelector("h2") || target).getBoundingClientRect();
+  const inset = Math.min(8, Math.max(0, (available - bounds.height) / 2));
+  const gap = bounds.top - top;
+  if (hint && control.top - top < 40)
+    window.scrollBy(0, control.top - top - 40);
+  else if (gap < -1) window.scrollBy(0, gap - inset);
+  else if (bounds.bottom > innerHeight && bounds.height <= available)
+    window.scrollBy(0, bounds.bottom - innerHeight + inset);
+});
 
 // Reserve space before loading the selected dashboard, including on direct links.
 const previewHeights = {
@@ -561,7 +616,7 @@ function display(dashboard) {
   detail.innerHTML = `
   <div class="skill-actions" id="skill-actions" role="group" aria-label="Install ${s.title}"${note ? ' aria-describedby="version-note"' : ""}>
     <button class="install-copy" data-copy="${install}" title="${install}" aria-label="Copy command to install ${s.title}">
-      <span class="install-icon">${icon("terminal", 17)}</span><span>Copy<span class="command-word"> command</span></span>
+      <span class="install-icon">${icon("terminal", 17)}</span>${copyLabel('Copy<span class="command-word"> command</span>')}
     </button>
     <button class="command-toggle" aria-label="Preview install command" title="Preview install command" aria-expanded="false" aria-controls="command-preview">${icon("chevron-down", 16)}</button>
     ${download(s)}
@@ -603,7 +658,7 @@ function display(dashboard) {
       <span>By ${authors[s.author]}</span>
       ${external(source, "Source")}
       ${tool(s) ? setup(s, "Setup") : ""}
-      <button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)} Copy link</button>
+      <button id="permalink" aria-label="Copy link to ${s.title}" title="Copy link to ${s.title}">${icon("link-2", 16)}${copyLabel("Copy link")}</button>
     </div>
   <div class="detail-nav">
     <button id="collection">${icon("chevron-down", 16)} Collapse</button>
@@ -637,10 +692,25 @@ function display(dashboard) {
       });
     };
   if ($("#zoom"))
-    $("#zoom").onclick = () =>
+    $("#zoom").onclick = () => {
       mount(
-        `<h2 id="dialog-title">${s.title} dashboard</h2><div class="zoom-scroll"><img class="enlarged" src="${$("#zoom img").currentSrc}" alt="${s.title} dashboard with fictional data"></div>`,
+        `${s.title}<span class="dashboard-label"> dashboard</span>`,
+        `<div class="zoom-scroll" tabindex="0" role="region" aria-labelledby="dialog-title">
+          <img class="enlarged" src="${$("#zoom img").currentSrc}" alt="${s.title} dashboard with fictional data">
+        </div>
+        <p class="pan-hint">Scroll up, down or sideways</p>`,
       );
+      const image = $(".enlarged");
+      const viewport = $(".zoom-scroll");
+      const revealRecord = () => {
+        // All three mobile screenshots start their first record at y=162.
+        if (image.naturalWidth !== 375) return;
+        const firstRecord = (162 * image.offsetWidth) / image.naturalWidth;
+        if (viewport.clientHeight < firstRecord) viewport.scrollTop = firstRecord;
+      };
+      if (image.complete) revealRecord();
+      else image.addEventListener("load", revealRecord, { once: true });
+    };
 }
 function showTab(name) {
   const chat = name === "chat";
@@ -694,6 +764,7 @@ document.addEventListener("click", (e) => {
   const btn = e.target.closest("a,button");
   if (!btn) return;
   const data = btn.dataset;
+  if (btn.id === "all-categories") resetCategory();
   if (btn.id === "permalink") {
     const scope = tool(active) && !$("#dashboard").hidden ? "tools" : "skills";
     data.copy = new URL("#" + scope + "/" + active.id, location.href).href;
@@ -733,7 +804,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "/" && e.target !== query) {
     e.preventDefault();
-    query.focus();
+    focusSearch();
   }
   if (e.key === "Escape") {
     if (active && e.target !== query) return backToList();
@@ -764,16 +835,8 @@ document.addEventListener("keydown", (e) => {
     };
     const i = item ? links.indexOf(item) + delta[e.key] : 0;
     e.preventDefault();
-    if (i < 0) query.focus();
-    else if (links[i]) {
-      links[i].focus({ preventScroll: true });
-      const row = links[i].closest(".entry");
-      const bounds = row.getBoundingClientRect();
-      const top = listTop();
-      if (bounds.top < top) window.scrollBy(0, bounds.top - top);
-      else if (bounds.bottom > innerHeight)
-        window.scrollBy(0, bounds.bottom - innerHeight);
-    }
+    if (i < 0) focusSearch();
+    else links[i]?.focus({ preventScroll: true });
   }
 });
 window.addEventListener("popstate", route);

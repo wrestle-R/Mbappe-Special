@@ -143,8 +143,9 @@
   function clouds(g) {
     // Irregular cloud banks with narrow, broken edges facing the sun.
     for (const [x, y, w, h] of [
-      [-sun * 0.94, 20, 102, 11],
-      [sun * 0.67, 29, 98, 14],
+      // Keep high clouds below the subtitle on narrow screens.
+      [-sun * 0.94, width < 920 ? 73 : 20, 102, 11],
+      [sun * 0.67, width < 920 ? 80 : 29, 98, 14],
       [-238, 80, 79, 16],
       [-153, 98, 74, 8],
       [-83, 119, 63, 3],
